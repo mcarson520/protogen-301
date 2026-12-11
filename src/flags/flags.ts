@@ -9,7 +9,7 @@ export interface Flag {
   detail: string
   action: string
   market: Market | null
-  target: { page: 'schedule' | 'inventory' | 'callbacks' | 'quotes'; id: string }
+  target: { page: 'jobs' | 'inventory' | 'callbacks' | 'quotes'; id: string }
 }
 
 export interface FlagResult {
@@ -39,7 +39,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `${job.client} starts at ${job.start} with nobody assigned.`,
         action: 'Assign a crew or a floater.',
         market: job.market,
-        target: { page: 'schedule', id: job.id },
+        target: { page: 'jobs', id: job.id },
       })
     } else {
       const available = data.people.filter((p) => p.crewId === job.crewId && p.status === 'available').length
@@ -51,7 +51,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
           detail: `${job.client} needs ${job.minCrew} installers. ${available} available.`,
           action: 'Move an installer from a crew with slack.',
           market: job.market,
-          target: { page: 'schedule', id: job.id },
+          target: { page: 'jobs', id: job.id },
         })
       }
     }
@@ -83,7 +83,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `Forecast high ${day.highF}°F. Minimum glass temperature is ${thresholds.exteriorMinGlassTempF}°F.`,
         action: 'Reschedule or confirm the cold-weather plan.',
         market: job.market,
-        target: { page: 'schedule', id: job.id },
+        target: { page: 'jobs', id: job.id },
       })
     }
   }
@@ -138,7 +138,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `${job.client} on ${job.date}.`,
         action: 'Call the site and mark access confirmed.',
         market: job.market,
-        target: { page: 'schedule', id: job.id },
+        target: { page: 'jobs', id: job.id },
       })
     }
   }
@@ -194,7 +194,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the crew and truck tonight.`,
       action: 'Confirm the crew is ready.',
       market: tomorrow.market,
-      target: { page: 'schedule', id: tomorrow.id },
+      target: { page: 'jobs', id: tomorrow.id },
     })
   }
 
@@ -208,7 +208,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `${job.client} on ${job.date}. Confirm a certified crew or a lift before the day.`,
         action: 'Check lift certification with the scheduler.',
         market: job.market,
-        target: { page: 'schedule', id: job.id },
+        target: { page: 'jobs', id: job.id },
       })
     }
   }

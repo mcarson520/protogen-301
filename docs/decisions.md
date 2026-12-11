@@ -42,4 +42,7 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 - Today's top row shows three KPIs only: Jobs today, Open callbacks, and Quotes to chase. Each has a plain-language hint. Blockers, warnings, and heads-ups stay in Act now, where each one has its own label and explanation.
 - Open callbacks counts every callback that is not closed, including scheduled ones. The hint counts open callbacks past the 7-day target.
 - On phones (under 768px), the KPI strip scrolls sideways with snap points, per brief §9.
-- Callbacks carry a market tag (residential, commercial, automotive), which drives the Callbacks market filter. People and Film are not filtered by market.
+- Callbacks carry a market tag (residential, commercial, automotive). People and Film are not filtered by market.
+- The market filter (All, Residential, Commercial, Auto) lives only on the Jobs page. It is not in the app bar. This overrides brief F6 and §9, which said the filter applies everywhere. Today, Quotes, and Callbacks show all markets.
+- Schedule became Jobs. Jobs is a 7-day time-grid calendar. Blocks are colored by the worst flag severity, and unassigned jobs are tinted. Clicking a block opens details and crew assignment. `/schedule` redirects to `/jobs`.
+- Automotive (Auto) is still in the data and the filter. The brief lists it, but the product owner says no car tints. Pending a decision.

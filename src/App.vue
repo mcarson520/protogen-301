@@ -33,21 +33,6 @@
               :text="item.title"
             />
           </v-tabs>
-          <v-btn-toggle
-            v-model="market"
-            mandatory
-            density="comfortable"
-            variant="outlined"
-            divided
-            aria-label="Market filter"
-          >
-            <v-btn
-              v-for="(label, value) in MARKET_LABELS"
-              :key="value"
-              :value="value"
-              :text="label"
-            />
-          </v-btn-toggle>
         </div>
         <v-alert
           v-if="status === 'error'"
@@ -90,11 +75,9 @@
 import { computed, onMounted } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useDemoData } from './data/useDemoData'
-import { MARKET_LABELS, useMarketFilter } from './composables/useMarketFilter'
 import { navItems } from './router'
 
 const { status, errorMessage, load, resetDemo } = useDemoData()
-const { market } = useMarketFilter()
 const { width } = useDisplay()
 const isPhone = computed(() => width.value < 768)
 

@@ -83,7 +83,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { useDemoData } from '../data/useDemoData'
-import { inMarket, MARKET_LABELS } from '../composables/useMarketFilter'
+import { MARKET_LABELS } from '../composables/useMarketFilter'
 import { daysBetween, formatDay } from '../utils/dates'
 
 const { data, updateRecord } = useDemoData()
@@ -101,7 +101,7 @@ const view = computed(() => {
   const today = d.company.demoNow.slice(0, 10)
   const { quoteNoResponseDays } = d.company.thresholds
   const rows = d.quotes
-    .filter((q) => q.status === 'open' && !q.followedUp && inMarket(q.market))
+    .filter((q) => q.status === 'open' && !q.followedUp)
     .map((q) => {
       const quietDays = daysBetween(q.sentOn, today)
       return {

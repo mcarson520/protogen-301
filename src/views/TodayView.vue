@@ -93,7 +93,7 @@
         </v-card-title>
         <v-card-text>
           <p v-if="view.yesterdayJobs.length === 0">
-            No jobs were scheduled yesterday for this market.
+            No jobs were scheduled yesterday.
           </p>
           <p v-else>
             <span class="num">{{ view.doneYesterday.length }}</span> jobs closed,
@@ -267,7 +267,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDemoData } from '../data/useDemoData'
-import { inMarket } from '../composables/useMarketFilter'
 import { computeFlags, type Flag, type Severity } from '../flags/flags'
 
 const { data } = useDemoData()
@@ -307,7 +306,7 @@ function flagLink(flag: Flag) {
   return { path: `/${flag.target.page}`, query: { id: flag.target.id } }
 }
 
-// Reads the market filter through inMarket, so this recomputes when the filter changes.
+// Today always shows every market.
 const view = computed(() => {
   const d = data.value
   if (!d) return null
@@ -316,9 +315,9 @@ const view = computed(() => {
   const yesterday = shiftDate(today, -1)
   const weekEnd = shiftDate(today, 6)
 
-  const flags = computeFlags(d, today).flags.filter((f) => inMarket(f.market))
+  const flags = computeFlags(d, today).flags
 
-  const jobsToday = d.jobs.filter((j) => j.date === today && j.status !== 'done' && inMarket(j.market))
+  const jobsToday = d.jobs.filter((j) => j.date === today && j.status !== 'done')
   const jobRows = jobsToday.map((job) => {
     const crew = d.crews.find((c) => c.id === job.crewId)
     const available = d.people.filter((p) => p.crewId === job.crewId && p.status === 'available').length
@@ -330,12 +329,12 @@ const view = computed(() => {
     }
   })
 
-  const yesterdayJobs = d.jobs.filter((j) => j.date === yesterday && inMarket(j.market))
+  const yesterdayJobs = d.jobs.filter((j) => j.date === yesterday)
   const doneYesterday = yesterdayJobs.filter((j) => j.status === 'done')
   const partialYesterday = yesterdayJobs.filter((j) => j.status === 'partial')
   const sqftYesterday = doneYesterday.reduce((sum, j) => sum + j.sqft, 0)
 
-  // Film is shared across markets, so these counts are not filtered.
+  // Film is shared across all jobs, so these counts are not split by market.
   const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date >= today && j.date <= weekEnd)
   const filmRows = d.skus.map((s) => {
     const needed = activeWeek.reduce((sum, j) => sum + (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0), 0)
@@ -352,12 +351,12 @@ const view = computed(() => {
     .map((c) => ({ ...c, daysOpen: daysBetween(c.openedOn, today) }))
 
   const quotes = d.quotes
-    .filter((q) => q.status === 'open' && !q.followedUp && inMarket(q.market))
+    .filter((q) => q.status === 'open' && !q.followedUp)
     .sort((a, b) => a.expiresOn.localeCompare(b.expiresOn))
 
   const nextDate =
     d.jobs
-      .filter((j) => j.date > today && j.status !== 'done' && inMarket(j.market))
+      .filter((j) => j.date > today && j.status !== 'done')
       .map((j) => j.date)
       .sort()[0] ?? null
 
@@ -386,7 +385,7 @@ const view = computed(() => {
         label: 'Jobs today',
         value: jobsToday.length,
         hint: `${jobsStaffed} of ${jobsToday.length} fully staffed`,
-        to: '/schedule',
+        to: '/jobs',
       },
       {
         label: 'Open callbacks',
