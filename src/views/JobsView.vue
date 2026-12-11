@@ -34,7 +34,7 @@
         <v-text-field
           v-model="search"
           class="filter-search"
-          label="Search job ID, client, crew, or notes"
+          label="Search job ID, client, person, or notes"
           density="compact"
           variant="outlined"
           hide-details
@@ -130,7 +130,7 @@
       no-data-text="No jobs match these filters"
     >
       <template #[`item.date`]="{ item }">
-        {{ formatDay(item.date) }}
+        {{ item.date ? formatDay(item.date) : 'No date yet' }}
       </template>
       <template #[`item.client`]="{ item }">
         <div class="font-weight-medium">
@@ -164,7 +164,7 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDemoData } from '../data/useDemoData'
-import type { Job, JobStatus } from '../data/types'
+import type { JobStatus } from '../data/types'
 import { matchesMarket, MARKET_LABELS, type MarketChoice } from '../composables/useMarketFilter'
 import { formatDay } from '../utils/dates'
 
@@ -187,8 +187,8 @@ const STATUS_ITEMS = [
   { title: 'Open (not closed)', value: 'open' },
   { title: 'Closed', value: 'closed' },
 ]
-const STATUS_LABEL: Record<JobStatus, string> = { scheduled: 'Scheduled', partial: 'Partial', done: 'Closed' }
-const STATUS_COLOR: Record<JobStatus, string | undefined> = { scheduled: 'primary', partial: '#8A4B00', done: undefined }
+const STATUS_LABEL: Record<JobStatus, string> = { sold: 'Sold, no date', scheduled: 'Scheduled', partial: 'Partial', done: 'Closed' }
+const STATUS_COLOR: Record<JobStatus, string | undefined> = { sold: '#8A4B00', scheduled: 'primary', partial: '#8A4B00', done: undefined }
 
 const HEADERS = [
   { title: 'Date', key: 'date' },
@@ -196,7 +196,7 @@ const HEADERS = [
   { title: 'Market', key: 'market' },
   { title: 'Sq ft', key: 'sqft', align: 'end' as const },
   { title: 'Film', key: 'filmLabel', sortable: false },
-  { title: 'Crew', key: 'crewName' },
+  { title: 'People', key: 'personNames' },
   { title: 'Total billed', key: 'total', align: 'end' as const },
   { title: 'Status', key: 'status' },
 ]
@@ -208,10 +208,6 @@ function toNumber(value: string | null): number | null {
   if (value === null || value === '') return null
   const n = Number(value)
   return Number.isFinite(n) ? n : null
-}
-
-function jobTotal(job: Job): number {
-  return job.materialCostUsd + job.laborCostUsd + job.markupUsd
 }
 
 const filmItems = computed(() =>
@@ -241,32 +237,35 @@ const rows = computed(() => {
   const maxTotal = toNumber(totalMax.value)
 
   return d.jobs
-    .map((job) => ({ job, crew: d.crews.find((c) => c.id === job.crewId) }))
-    .filter(({ job, crew }) => {
-      const total = jobTotal(job)
-      const haystack = [job.id, job.client, job.notes, crew?.name, job.product, job.install, ...job.film.map((f) => f.sku)]
+    .map((job) => ({
+      job,
+      people: d.people.filter((p) => job.assignedPeopleIds.includes(p.id)).map((p) => p.name),
+    }))
+    .filter(({ job, people }) => {
+      const total = job.valueUsd
+      const haystack = [job.id, job.client, job.notes, ...people, job.product, job.install, ...job.film.map((f) => f.sku)]
         .join(' ')
         .toLowerCase()
       return (!q || haystack.includes(q))
         && matchesMarket(market.value, job.market)
         && (status.value === 'all' || (status.value === 'closed') === (job.status === 'done'))
-        && (!dateFrom.value || job.date >= dateFrom.value)
-        && (!dateTo.value || job.date <= dateTo.value)
+        && (!dateFrom.value || (job.date !== null && job.date >= dateFrom.value))
+        && (!dateTo.value || (job.date !== null && job.date <= dateTo.value))
         && (minSq === null || job.sqft >= minSq)
         && (maxSq === null || job.sqft <= maxSq)
         && (minTotal === null || total >= minTotal)
         && (maxTotal === null || total <= maxTotal)
         && (films.value.length === 0 || job.film.some((f) => films.value.includes(f.sku)))
     })
-    .map(({ job, crew }) => ({
+    .map(({ job, people }) => ({
       id: job.id,
       date: job.date,
       client: job.client,
       market: job.market,
       sqft: job.sqft,
       filmLabel: job.film.map((f) => `${f.sku} ×${f.rolls}`).join(', ') || '—',
-      crewName: crew?.name ?? 'Unassigned',
-      total: jobTotal(job),
+      personNames: people.length > 0 ? people.join(' + ') : 'Unassigned',
+      total: job.valueUsd,
       status: job.status,
     }))
 })

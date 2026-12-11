@@ -2,19 +2,19 @@
 
 > Protogen P301 · Operational dashboard · Owner: Megan · Build window: Dec 10–15, 2026
 >
-> **Status:** v2 (Dec 10): look and feel chosen. Items marked **[CHECK]** are assumptions to confirm with an industry operations manager before they shape the build.
+> **Status:** v3 (Dec 11): updated from an industry operations manager interview. Items marked **[CHECK]** are still assumptions to confirm before they shape the build.
 
 ---
 
 ## 1. The company (fictional)
 
-**Harbor & Pine Window Film** is a made-up, family-run window film and glass coatings installer based in West Michigan, with a second crew base on the east side of the state. ~14 field staff, 5 install crews, one shop/warehouse.
+**Harbor & Pine Window Film** is a made-up, family-run window film and glass coatings installer based in West Michigan, with a second base on the east side of the state. ~14 field staff (a small full-time team plus an on-call pool for busy weeks), 1–2 people per site, and one shop/warehouse.
 
-They sell and install three kinds of film across three markets:
+They sell and install three kinds of film across two markets:
 
 | Product line | What it does | Typical customer |
 |---|---|---|
-| **Solar / heat control** (dyed, carbon, ceramic) | Cuts heat, glare and UV | Homes, offices, storefronts, cars |
+| Solar / heat control (dyed, carbon, ceramic) | Cuts heat, glare and UV | Homes, offices, storefronts |
 | **Safety & security** (4, 8, 14 mil) | Holds broken glass together; slows break-ins | Schools, banks, retail, government |
 | **Decorative & privacy** (frosted, gradient, printed) | Privacy, branding, style | Offices, clinics, homes |
 
@@ -22,7 +22,7 @@ They sell and install three kinds of film across three markets:
 |---|---|---|
 | **Residential** | 50–400 sq ft, half a day | Scheduled weeks out |
 | **Commercial** | 300–8,000+ sq ft, 1–10 days | Site access, lifts, after-hours work |
-| **Automotive** | 1 vehicle, 1–3 hours, done at the shop | Walk-ins and same-day bookings |
+
 
 No real company names, logos, customers, prices or film brands appear anywhere in this project. All film product names are invented.
 
@@ -32,10 +32,12 @@ No real company names, logos, customers, prices or film brands appear anywhere i
 
 **Dana Ruiz, Operations Manager** (fictional persona)
 
-- Arrives at the shop around **6:45 AM**, before crews roll out at 7:30.
-- Has ~30 minutes to make sure every crew has a job, the right film, the right truck and a safe plan for the day.
-- Today she works from a whiteboard, a shared calendar, a spreadsheet for inventory and a pile of texts. Problems show up when a crew is already on site.
+- Arrives at the shop around **6:45 AM**, before the team heads out at 7:30.
+- Has ~30 minutes to make sure every person has work, the right film, the right truck and a safe plan for the day.
+- Today she works from a whiteboard, a shared calendar, a spreadsheet for inventory and a pile of texts. Problems show up when a person is already on site.
 - Uses a **desktop monitor at the shop** in the morning and her **phone** the rest of the day. **[CHECK]** Is the morning check done at a desk, on a tablet in the warehouse, or on a phone in the truck?
+
+Her morning starts with three things: a calendar of everything happening today, quotes nobody has responded to, and new work that hasn't been assigned yet.
 
 **What a good morning looks like for Dana:** in 2 minutes she knows what is wrong today, and in 10 minutes she has fixed or delegated it.
 
@@ -46,14 +48,17 @@ No real company names, logos, customers, prices or film brands appear anywhere i
 Ranked by urgency. The layout follows this order.
 
 1. **Is anything going to go wrong today?** (one list of flags, most serious first)
-2. **Is every job today covered?** Which crew, which site, what time, what's being installed.
-3. **Do we have the film?** For today's jobs, and for the rest of the week. What needs reordering.
-4. **Can exterior and cold-weather jobs go ahead?** Michigan winter: film adhesive needs a minimum glass temperature. **[CHECK]** what minimum temperature they actually use, and whether interior installs are affected by cold glass.
-5. **What did we finish yesterday?** Jobs closed, square feet installed, anything left unfinished.
-6. **Which warranty callbacks are open or overdue?**
-7. **Which quotes need a nudge?** Aging quotes, big quotes about to expire.
+2. **Who needs me to do something today?** Personal asks from the owner, regional manager and office manager (approvals, reports, meetings, replies), summarized from email. These are to-dos, not job problems, so they stay separate from flags.
+3. **Is any work unassigned?** Jobs today or later this week with no person on them.
+4. **Is every job today covered?** Which person, which site, what time, what's being installed.
+5. **Do we have the film?** For today's jobs and tomorrow's pull list: what's needed, what's on hand, and which box it's in (need, have, box). Then the rest of the week, and what needs reordering.
+6. **Can exterior and cold-weather jobs go ahead?** Nothing can be installed outside below freezing (32°F). Interior glass can frost too (sunrooms, storefronts, unheated rooms). **[CHECK]** At what interior temperature does glass frost in practice?
+7. **How are this week's numbers?** Leads, dollars quoted, quotes sold, jobs installing, and dollars scheduled, each one clickable.
+8. **What did we finish yesterday?** Jobs closed, square feet installed, anything left unfinished.
+9. **Which warranty callbacks are open or overdue, and is there a pattern?** Callbacks counted by issue type (bubbles, edge lift, haze or curing, dust under film, peeling, scratch).
+10. **Which quotes need a nudge?** Quotes nobody has responded to, aging quotes, big quotes about to expire.
 
-Questions 1–4 are "act now". 5–7 are "keep an eye on". This split drives the layout (see §7).
+Questions 1–6 are "act now". 7–10 are "keep an eye on". This split drives the layout (see §7).
 
 ---
 
@@ -62,11 +67,18 @@ Questions 1–4 are "act now". 5–7 are "keep an eye on". This split drives the
 | # | Flow | Steps | Done when |
 |---|---|---|---|
 | F1 | **Morning scan** | Open dashboard → read the Today summary → read the flags list | Dana can name today's top problem without clicking anything |
-| F2 | **Fix a flagged job** | Click a flag (e.g. "Crew 3 is short one installer") → job detail opens → see crew, film, site notes → reassign an installer from a crew with slack → flag clears | Flag count goes down; change is visible on the schedule |
+| F2 | **Fix a flagged job** | Click a flag (e.g. "Job today is one person short") → job detail opens → see people, film, site notes → move an installer who has spare time onto it → flag clears | Flag count goes down; change is visible on the calendar |
 | F3 | **Check film for the week** | Open Inventory → see on-hand vs. needed this week → filter "short" → mark a roll as "Reorder requested" | Status changes to Reordered; the related job flag shows "Reorder requested" instead of "Short" |
-| F4 | **Follow up a callback** | Open Callbacks → sort by days open → open an overdue one → schedule a crew/date → status becomes Scheduled | Overdue count goes down |
+| F4 | **Follow up a callback** | Open Callbacks → sort by days open → open an overdue one → schedule a person and date → status becomes Scheduled | Overdue count goes down |
 | F5 | **Chase a quote** | Open Quotes → filter "No response 10+ days" → mark "Followed up" with a note | Quote moves out of the aging list |
-| F6 | **Filter by market** | Toggle Residential / Commercial / Automotive anywhere | All numbers and lists update together |
+| F6 | **Filter by market** | On the All jobs page, toggle Residential / Commercial | All jobs numbers and the table update together |
+| F7 | **Assign work from the calendar** | Open Calendar → click an open slot → choose a job from the unassigned list → pick a person → save | The job shows on that person's day; the Unassigned count goes down |
+| F8 | **Assign work from the job** | Open an unassigned job → pick a date → pick a person → save | The job leaves the Unassigned group and appears on the calendar |
+| F9 | **Drill into a weekly number** | On the This-week strip, click "Sold" → list of sold quotes by date, newest first → click a quote | The list shows the quotes behind the number, and the count matches |
+| F10 | **Handle a request** | In "Who needs you today", open a request → mark it done, or snooze it to a day you pick | Done requests leave today's list; snoozed ones return on the chosen day |
+| F11 | **Stage tomorrow's film** | Open Film inventory → Tomorrow's pull list → check each roll as pulled → see need, have, box, and which jobs need it | Every line is checked off or marked short |
+| F12 | **Spot a callback pattern** | Open Callbacks → view the chart of callbacks by issue type → click a bar → see those callbacks | Dana can name the most common issue type within 10 seconds |
+| F13 | **Confirm a site** | Open a flagged job (site not confirmed) → call the site → mark Confirmed, or Reschedule with a note | The flag clears on Confirmed; a Reschedule note shows on the job and the job moves on the calendar |
 
 Changes made in the demo are saved in the browser only (no real database). A **"Reset demo"** control restores the starting data so every reviewer sees the same story.
 
@@ -78,11 +90,19 @@ Flags are computed from the data, not typed in. Three severity levels:
 
 | Severity | Meaning | Example rules |
 |---|---|---|
-| **Blocker** (red) | Today's job cannot happen as planned | Crew below minimum size for the job · film needed today not in stock · exterior install with forecast glass temp below minimum · no crew assigned |
-| **Warning** (amber) | Will become a problem this week if ignored | Film for a job later this week is short · roll stock below reorder point · callback open past target (7 days) · commercial job missing site-access confirmation |
+| **Blocker** (red) | Today's job cannot happen as planned | Job below its minimum people count · film needed today not in stock · exterior install with forecast temperature below freezing · job today with no person assigned · job today with site not confirmed |
+| **Warning** (amber) | Will become a problem this week if ignored | Film for a job later this week is short · roll stock below reorder point · callback open past target (7 days) · job tomorrow with site not confirmed (call ahead) · frost-prone interior glass (sunrooms, storefronts, unheated rooms) with forecast below freezing · job later this week with no person assigned |
 | **Heads-up** (neutral) | Worth knowing | Quote over $10k with no response in 10+ days · quote expiring within 5 days · tomorrow's first job starts before 7:00 |
 
-**[CHECK]** Real thresholds: how many days is "too long" for a callback? What counts as a big quote? Does each film have its own reorder point?
+**Unassigned** is its own group in the flag list. A job today with no person is a Blocker. A job later this week with no person is a Warning.
+
+**Cold weather** works on freezing, not a glass-temperature minimum. Exterior installs are blocked when the forecast is below 32°F. Frost-prone interior glass gets a Warning on freezing mornings.
+
+**Personal requests are not flags.** Asks from the owner, regional manager and office manager appear under "Who needs you today" in the Act now zone (§7).
+
+**Confirmed:** a callback should be scheduled within 7 days. That's the target flagged in the Warning rule.
+
+**[CHECK]** Real thresholds: what counts as a big quote? Does each film have its own reorder point? At what interior temperature does frost-prone glass become a real risk?
 
 ---
 
@@ -93,8 +113,12 @@ Flags are computed from the data, not typed in. Three severity levels:
 | **No flags** | A calm "All clear for today" message with the count of jobs checked, not a blank box |
 | **No jobs today** (Sunday, holiday) | "No installs scheduled today" + the next scheduled day and a link to it |
 | **No callbacks / no aging quotes** | Short positive message ("No open callbacks — nice.") |
-| **Filter returns nothing** | "No automotive jobs today" + a one-click "Clear filter" |
-| **Job with no crew assigned** | Shown in the schedule with an "Unassigned" pill and counted as a Blocker |
+| **No unassigned work** | "Everyone has work. Nothing is waiting for a person." |
+| **Slow sales week** | "No quotes sold this week yet." The leads and open quotes stay visible below it, not a row of zeros |
+| **Nothing to pull for tomorrow** | "Nothing to pull for tomorrow. No film needed." with a link to tomorrow's jobs |
+| **Too few callbacks for a chart** | A short note with the count so far and the minimum needed to show a pattern. The minimum is 5 callbacks. |
+| **Filter returns nothing** | "No commercial jobs match this filter" + a one-click "Clear filter" |
+| **Job with no person assigned** | Shown on the calendar with an "Unassigned" pill, and counted as a Blocker when it's today |
 | **Very long customer / site names** | Truncate with full name on hover/tap |
 | **Huge commercial job (multi-day)** | Shows "Day 2 of 4" instead of repeating as a new job |
 | **Data failed to load** | Plain-language error + Retry button |
@@ -106,19 +130,21 @@ A hidden **demo switcher** (e.g. `?scenario=empty`) loads the empty-day data so 
 
 ## 7. Information layout
 
-**Navigation:** Today · Schedule · People · Film inventory · Callbacks · Quotes. A market filter (Residential / Commercial / Auto) applies everywhere.
+**Navigation:** Today · Calendar · People · Film inventory · Callbacks · Quotes & sales · All jobs. A market filter (Residential / Commercial) applies only on the All jobs page.
 
-**The Today page has two clearly separate zones:**
+**The Today page has three clearly separate parts:**
 
-- **Act now.** Problems that need a decision before crews roll out, most serious first. Each one says what's wrong, where, and the one thing to do about it.
-- **For review.** Everything that's just good to know: yesterday's output, who's where, film levels, callbacks and quotes. Visually quieter, so it never competes with the problems.
+- **Act now.** Problems that need a decision before the team rolls out, most serious first. Each one says what's wrong, where, and the one thing to do about it. Also here: **"Who needs you today,"** the personal requests from the owner, regional manager and office manager.
+- **Today's calendar.** Its own section, right under Act now: everything happening today, with who's where and any unassigned jobs marked.
+- **For review.** Everything that's just good to know, visually quieter so it never competes with the problems: the This-week strip, tomorrow's film pull list, film levels, weather (below-freezing days marked), callbacks with the issue-type chart, quotes and sales, and yesterday's output.
 
 Within "For review", **people/jobs and film inventory are separate sections**, so it's always obvious whether you're looking at who's working or what's on the shelf.
 
 Design decisions:
 - **Problems before numbers.** Dana's first question is "what's wrong", not "how are we doing".
 - **A hard line between "act" and "review".** If everything looks equally urgent, nothing is.
-- **People, not crews.** Dana moves individual installers between sites (for example, a floater covering for someone out sick), so she needs to see each person and where they are. **[CHECK]** how many people typically work one site.
+- **People, not teams.** Nobody is locked to a team. Jobs are assigned to individual people, and they move between sites (for example, a floater covering for someone out sick), so Dana needs to see each person and where they are. A site typically has 1–2 people.
+- **Personal asks are not job problems.** They sit in their own list, so they never hide a real job flag.
 
 ---
 
@@ -130,6 +156,7 @@ Design decisions:
 - **Color means something.** Red and orange are only for problems, always with a text label too. Accent colors help tell the sections apart.
 - **Plain, highly readable type** with numbers that line up in columns.
 - **Accessible:** WCAG AA contrast, large touch targets, readable text on phones.
+- **Soft depth:** rounded corners, gentle shadows and subtle hover motion, kept light so the page still feels calm.
 
 Visual details (exact colors, fonts, spacing) will be fine-tuned during the build and recorded in `docs/decisions.md`.
 
@@ -140,52 +167,61 @@ Visual details (exact colors, fonts, spacing) will be fine-tuned during the buil
 | Width | Layout |
 |---|---|
 | Desktop (≥1200px) | Act now on top, full width; people and film side by side below |
-| Tablet (768–1199px) | Single column: Act now, KPIs, People, Film; tables scroll sideways with names pinned |
-| Phone (<768px) | Flags as stacked cards; people list becomes cards grouped by site; nav moves to a bottom bar; KPI strip scrolls sideways |
+| Tablet (768–1199px) | Single column: Act now, this-week strip, People, Film; tables scroll sideways with names pinned |
+| Phone (<768px) | Flags as stacked cards; people list becomes cards grouped by site; nav moves to a bottom bar; this-week strip scrolls sideways |
 
 ---
 
 ## 10. Scope
 
-**In scope (must ship by Dec 15):** Today page, Schedule (week list), People, Film inventory, Callbacks, Quotes; flags engine; flows F1–F6; empty/edge states; responsive layout; password-protected deploy; README, LICENSE, AI scaffolding.
+**In scope (must ship by Dec 15):** Today page, Calendar (assign from a slot or from the job), People, Film inventory with tomorrow's pull list, Callbacks with the issue-type chart, Quotes & sales with the weekly drill-downs, "Who needs you today" (mock summaries); flags engine; flows F1–F12; empty/edge states; responsive layout; password-protected deploy; README, LICENSE, AI scaffolding.
 
-**Nice to have (only if time allows):** print-friendly "crew sheet", dark/light toggle, simple chart of sq ft installed per day over the last 2 weeks, keyboard shortcuts.
+**Nice to have (only if time allows):** print-friendly daily assignment sheet, dark/light toggle, simple chart of sq ft installed per day over the last 2 weeks, keyboard shortcuts.
 
 **Tech:** Vue 3 + Vite + TypeScript, Vue Router, Vuetify 3, Chart.js; hosted on Vercel behind a password gate (see `docs/decisions.md`).
 
-**Out of scope:** real login/accounts, real database, real weather API, editing customers or creating new quotes, invoicing, mapping/routing.
+**Out of scope:** real login/accounts, real database, real weather API, reading real email, editing customers or creating new quotes, invoicing, mapping/routing.
 
 ---
 
 ## 11. Data
 
-Mock JSON lives in `/data`. Demo "today" is frozen at **Tuesday, Dec 15, 2026, 6:45 AM** so the story is always the same. `scripts/make-mock-data.py` regenerates the files and prints which shortages the data produces.
+Mock JSON lives in `/data`. Demo "today" is frozen at **Tuesday, Dec 15, 2026, 6:45 AM** so the story is always the same. The JSON files are the source of truth; edit them directly.
 
 | File | Contents |
 |---|---|
 | `company.json` | Fictional company, bases, goals, thresholds |
-| `crews.json` | 5 crews, 14 people, trucks, skills, who's out today |
-| `jobs.json` | Yesterday + this week's jobs across all 3 markets |
-| `film-inventory.json` | Invented film SKUs, rolls on hand, reorder points |
-| `quotes.json` | Open quotes and their age |
-| `callbacks.json` | Warranty callbacks |
-| `weather.json` | Mock 5-day forecast for both bases |
+| `people.json` | 11 people: 5 full-time, 6 on-call. Base (1–2 per site), lift certification, who's out today |
+| `jobs.json` | Yesterday, this week and tomorrow's jobs across both markets, each with its assigned person (or none) |
+| `film-inventory.json` | Invented film SKUs, rolls on hand, box location per roll, reorder points |
+| `quotes.json` | Open and sold quotes, their age, and sold dates |
+| `leads.json` | Leads this week |
+| `callbacks.json` | Warranty callbacks, each with an issue type |
+| `requests.json` | Mock personal requests from the owner, regional manager and office manager (summaries, not real email) |
+| `weather.json` | Mock 5-day forecast for both bases, with below-freezing days marked |
 | `scenario-empty.json` | A quiet day for testing empty states |
 
 The story baked into the data (what a reviewer should discover):
 
 | Flag | Severity | Where it comes from | How Dana fixes it |
 |---|---|---|---|
-| Crew 2 has 2 of 3 installers for the school security job (Luis out sick) | Blocker | `crews.json` P06 + `jobs.json` J-1042 | Move floater Grace Kim (East) onto Crew 2 |
-| Lindqvist frosted privacy job at 1 PM has no crew | Blocker | J-1044 `crewId: null` | Assign Crew 3 after their morning job, or Derek + a partner |
+| School security job is down to 1 person (one out sick). That meets the 1-person minimum, so it's a Warning, not a Blocker. | Warning | `people.json` P06 + `jobs.json` J-1042 | Move floater Grace Kim (East) onto the job |
+| Lindqvist frosted privacy job at 1 PM has no person | Blocker | J-1044 unassigned | Assign a free installer, or Derek + a partner |
 | 14 mil security film: need 4 rolls Thu, have 3 | Warning | J-1052 + SEC-14CL-60 | Mark reorder requested |
 | Credit union job Thu: early site access not confirmed | Warning | J-1052 `siteAccessConfirmed: false` | Mark confirmed after calling |
-| Thursday storefront exterior install: forecast high 19°F | Warning | J-1051 exterior + `weather.json` | Reschedule or confirm plan |
-| Saturday EV needs windshield film; last roll used today | Warning | J-1047 + J-1060 + AUTO-CER70-40 | Reorder |
+| Thursday storefront exterior install: forecast high 19°F (below freezing) | Blocker | J-1051 exterior + `weather.json` | Reschedule; exterior work can't go ahead below freezing |
 | 8 mil security film will drop below reorder point | Warning | J-1042 + SEC-8CL-60 | Reorder |
-| Vasquez bubbling callback open 11 days (target 7) | Warning | CB-208 | Schedule a crew |
+| Vasquez bubbling callback open 11 days (target 7) | Warning | CB-208 | Schedule a person |
 | Riverbend Office Tower $48.6k quote quiet 16 days, expires in 5 | Heads-up | Q-3117 | Mark followed up |
-| Library stairwell carry-over (from yesterday's partial job) needs a lift; Crew 4 isn't lift-certified | Open design question | J-1038 / J-1058 | Decide if skill mismatch should be a flag |
+| Library stairwell carry-over (from yesterday's partial job) needs a lift; no free installer is lift-certified | Open design question | J-1038 / J-1058 | Decide if skill mismatch should be a flag |
+| Two jobs later this week have no person | Warning | `jobs.json` (unassigned) | Assign from the calendar or the job |
+| Owner asks for a quote approval; office manager asks for a weekly report | Personal request (not a flag) | `requests.json` | Mark done or snooze |
+| Wednesday's jobs need 1 roll of decorative frost film; 2 on hand, box shown | Act now (tomorrow's pull list) | Wed jobs + DEC-FROST-30 | Pull and check off |
+| Four of six open callbacks this month are bubbling | Review (callback chart) | `callbacks.json` | Show in the issue-type chart |
+| Thursday sunroom job, forecast below freezing | Warning (frost-prone interior glass) | interior job + `weather.json` | Confirm the glass plan |
+| Weekly strip: quotes sold and dollars quoted this week, beside leads and dollars scheduled | Review | `quotes.json`, `leads.json`, `jobs.json` | Click "Sold" to see the list |
+
+The rows after the Library stairwell are planned demo additions for the data build.
 
 ---
 
@@ -194,13 +230,17 @@ The story baked into the data (what a reviewer should discover):
 - A first-time reviewer can say what the top problem is within 10 seconds of opening the site.
 - Every flag leads to a screen where it can be resolved in 3 clicks or fewer.
 - Every list has a designed empty state.
+- Every number on the This-week strip opens its list in one click.
 - Works at 375px, 768px and 1440px wide.
 
 ## 13. Open questions
 
-See `docs/questions-for-industry-expert.md`.
+Interview notes and what each answer changed: `docs/industry-expert-notes.md`. Open items: `docs/questions-for-industry-expert.md`.
 
 ## 14. Change log
 
 - **Dec 10** — v1 drafted (demo date set to Tue Dec 15 so "yesterday" is a normal workday): user, questions, flows, flags, states, layout, 3 design directions, mock data.
 - **Dec 10 (later)** — v2: chose a light "clear glass" look with teal and sun-yellow accents; split Today into Act now / For review; show individual people instead of crews; added People page.
+- **Dec 11** — v3, from an industry operations manager interview: staffing is 1–2 people per site with no fixed crews, and jobs are assigned to people; added a Calendar with assign-from-slot and assign-from-job flows; added "Who needs you today" (personal requests kept separate from flags); added the This-week strip with drill-downs and a Quotes & sales page; added tomorrow's film pull list (need, have, box); added callback issue types and a chart; changed the cold rule to below freezing (32°F) and added frost-prone interior glass; added an Unassigned flag group and new empty states; nav now Today, Calendar, People, Film inventory, Callbacks, Quotes & sales. Details in `docs/industry-expert-notes.md`.
+- **Dec 11 (later)** — v3.1, from the same interview: a site-ready / access-confirmed check on every job. Blocker if the job is today, Warning if tomorrow so there's time to call ahead. Added flow F13 (Confirm a site). Replaced the commercial-only site-access warning.
+- **Dec 11 (simplify)** — v3.2: dropped the cost breakdown (one dollar value per job), removed the generator script (JSON is the source of truth), removed the auto tint tech so the team is 11 installers, and cut three flag rules the brief doesn't list (one person out, sold with no date, lift heads-up).

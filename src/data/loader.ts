@@ -1,4 +1,4 @@
-import type { Callback, Company, Crew, DemoData, FilmSku, Job, Person, Quote, Weather } from './types'
+import type { Callback, Company, DemoData, FilmSku, Job, Lead, Person, Quote, Request, Weather } from './types'
 
 const files = import.meta.glob<unknown>('../../data/*.json', { import: 'default' })
 
@@ -19,24 +19,27 @@ export async function loadDemoData(scenario: Scenario = 'default'): Promise<Demo
     return readFile<DemoData>('scenario-empty.json')
   }
 
-  const [company, crewFile, jobFile, inventory, quoteFile, callbackFile, weather] = await Promise.all([
+  const [company, peopleFile, jobFile, inventory, quoteFile, callbackFile, leadFile, requestFile, weather] = await Promise.all([
     readFile<Company>('company.json'),
-    readFile<{ crews: Crew[]; people: Person[] }>('crews.json'),
+    readFile<{ people: Person[] }>('people.json'),
     readFile<{ jobs: Job[] }>('jobs.json'),
     readFile<{ skus: FilmSku[] }>('film-inventory.json'),
     readFile<{ quotes: Quote[] }>('quotes.json'),
     readFile<{ callbacks: Callback[] }>('callbacks.json'),
+    readFile<{ leads: Lead[] }>('leads.json'),
+    readFile<{ requests: Request[] }>('requests.json'),
     readFile<Weather>('weather.json'),
   ])
 
   return {
     company,
-    crews: crewFile.crews,
-    people: crewFile.people,
+    people: peopleFile.people,
     jobs: jobFile.jobs,
     skus: inventory.skus,
     quotes: quoteFile.quotes,
     callbacks: callbackFile.callbacks,
+    leads: leadFile.leads,
+    requests: requestFile.requests,
     weather,
   }
 }

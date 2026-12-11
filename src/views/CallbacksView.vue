@@ -50,9 +50,9 @@
 
       <v-card-actions class="flex-wrap ga-2">
         <v-select
-          v-model="drafts[row.id].crewId"
-          :items="crewItems"
-          label="Crew"
+          v-model="drafts[row.id].personId"
+          :items="personItems"
+          label="Person"
           density="compact"
           hide-details
           style="max-width: 240px"
@@ -68,7 +68,7 @@
         <v-btn
           variant="tonal"
           color="primary"
-          :disabled="!drafts[row.id].crewId || !drafts[row.id].date"
+          :disabled="!drafts[row.id].personId || !drafts[row.id].date"
           @click="schedule(row.id)"
         >
           Schedule
@@ -94,13 +94,13 @@ const { data, updateRecord } = useDemoData()
 const route = useRoute()
 const focusId = computed(() => (typeof route.query.id === 'string' ? route.query.id : null))
 
-const drafts = reactive<Record<string, { crewId: string | null; date: string }>>({})
+const drafts = reactive<Record<string, { personId: string | null; date: string }>>({})
 
-const crewItems = computed(() => data.value?.crews.map((c) => ({ title: `${c.name} (${c.id})`, value: c.id })) ?? [])
+const personItems = computed(() => data.value?.people.map((p) => ({ title: p.name, value: p.id })) ?? [])
 
 function schedule(id: string): void {
   const draft = drafts[id]
-  updateRecord('callbacks', id, { status: 'scheduled', crewId: draft.crewId, scheduledFor: draft.date })
+  updateRecord('callbacks', id, { status: 'scheduled', personId: draft.personId, scheduledFor: draft.date })
 }
 
 function close(id: string): void {
@@ -121,7 +121,7 @@ const view = computed(() => {
     .filter((c) => c.status !== 'closed')
     .map((c) => {
       const daysOpen = daysBetween(c.openedOn, today)
-      drafts[c.id] ??= { crewId: c.crewId, date: c.scheduledFor ?? '' }
+      drafts[c.id] ??= { personId: c.personId, date: c.scheduledFor ?? '' }
       return {
         ...c,
         daysOpen,

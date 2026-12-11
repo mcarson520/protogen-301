@@ -1,6 +1,7 @@
 export type Market = 'residential' | 'commercial'
 export type Line = 'solar' | 'safety' | 'decorative'
-export type JobStatus = 'scheduled' | 'partial' | 'done'
+export type JobStatus = 'sold' | 'scheduled' | 'partial' | 'done'
+export type IssueType = 'bubbles' | 'edge_lift' | 'haze_curing' | 'contamination' | 'peeling' | 'scratch'
 
 export interface Base {
   id: string
@@ -14,31 +15,25 @@ export interface Company {
   bases: Base[]
   thresholds: {
     callbackTargetDays: number
+    callbackChartMinimum: number
     bigQuoteUsd: number
     quoteNoResponseDays: number
     quoteExpiryWarningDays: number
     earlyStartTime: string
     exteriorMinGlassTempF: number
+    frostRiskLowF: number
   }
   assumptions: string[]
-}
-
-export interface Crew {
-  id: string
-  name: string
-  baseId: string
-  truck: string
-  lift: boolean
-  skills: string[]
 }
 
 export interface Person {
   id: string
   name: string
-  crewId: string | null
+  employment: 'full_time' | 'on_call'
+  role: 'installer'
   baseId: string
-  role: 'lead' | 'installer' | 'floater'
-  status: 'available' | 'out'
+  liftCertified: boolean
+  todayStatus: 'available' | 'booked' | 'unavailable' | 'out_sick'
   note: string
 }
 
@@ -54,20 +49,19 @@ export interface Job {
   product: Line
   install: 'interior' | 'exterior'
   sqft: number
-  date: string
-  start: string
+  date: string | null
+  start: string | null
   end: string | null
   baseId: string
-  crewId: string | null
-  minCrew: number
+  assignedPeopleIds: string[]
+  minPeople: number
   status: JobStatus
   lift: boolean
-  siteAccessRequired: boolean
   siteAccessConfirmed: boolean | null
+  accessNote: string
+  glassCanFrost: boolean
   film: JobFilm[]
-  materialCostUsd: number
-  laborCostUsd: number
-  markupUsd: number
+  valueUsd: number
   filmNeededBy: string | null
   dayCount: number
   carryOverFrom: string | null
@@ -79,6 +73,7 @@ export interface FilmSku {
   sku: string
   name: string
   line: Line
+  box: string
   onHand: number
   reorderPoint: number
   reorderRequested?: boolean
@@ -93,6 +88,7 @@ export interface Quote {
   sentOn: string
   expiresOn: string
   status: 'open' | 'won' | 'lost'
+  soldDate?: string
   lastContactOn: string | null
   followedUp: boolean
   followUpNote?: string
@@ -105,10 +101,33 @@ export interface Callback {
   market: Market
   openedOn: string
   issue: string
+  issueType: IssueType
   status: 'open' | 'scheduled' | 'closed'
-  crewId: string | null
+  personId: string | null
   scheduledFor: string | null
   closedOn: string | null
+}
+
+export interface Lead {
+  id: string
+  client: string
+  market: Market
+  line: Line
+  createdOn: string
+  source: string
+  status: 'new' | 'contacted' | 'quoted'
+  assignedTo: string | null
+}
+
+export interface Request {
+  id: string
+  from: 'owner' | 'regional_manager' | 'office_manager'
+  kind: 'approval' | 'report' | 'meeting' | 'reply'
+  title: string
+  detail: string
+  dueOn: string
+  status: 'open' | 'done' | 'snoozed'
+  snoozedUntil: string | null
 }
 
 export interface ForecastDay {
@@ -125,11 +144,12 @@ export interface Weather {
 
 export interface DemoData {
   company: Company
-  crews: Crew[]
   people: Person[]
   jobs: Job[]
   skus: FilmSku[]
   quotes: Quote[]
   callbacks: Callback[]
+  leads: Lead[]
+  requests: Request[]
   weather: Weather
 }

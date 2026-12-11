@@ -93,7 +93,7 @@ const view = computed(() => {
   if (!d) return null
   const today = d.company.demoNow.slice(0, 10)
   const weekEnd = shiftDate(today, 6)
-  const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date >= today && j.date <= weekEnd)
+  const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date !== null && j.date >= today && j.date <= weekEnd)
 
   const all = d.skus.map((s) => {
     const needed = activeWeek.reduce((sum, j) => sum + (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0), 0)

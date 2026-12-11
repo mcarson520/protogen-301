@@ -6,16 +6,16 @@ const files = import.meta.glob('../../data/*.json', { eager: true, import: 'defa
 const read = <T>(name: string): T => files[`../../data/${name}`] as T
 
 function loadDemo(): DemoData {
-  const crews = read<{ crews: DemoData['crews']; people: DemoData['people'] }>('crews.json')
   const inventory = read<{ skus: DemoData['skus'] }>('film-inventory.json')
   return {
     company: read('company.json'),
-    crews: crews.crews,
-    people: crews.people,
+    people: read<{ people: DemoData['people'] }>('people.json').people,
     jobs: read<{ jobs: DemoData['jobs'] }>('jobs.json').jobs,
     skus: inventory.skus,
     quotes: read<{ quotes: DemoData['quotes'] }>('quotes.json').quotes,
     callbacks: read<{ callbacks: DemoData['callbacks'] }>('callbacks.json').callbacks,
+    leads: read<{ leads: DemoData['leads'] }>('leads.json').leads,
+    requests: read<{ requests: DemoData['requests'] }>('requests.json').requests,
     weather: read('weather.json'),
   }
 }
@@ -27,20 +27,30 @@ describe('computeFlags on the demo data', () => {
   const { flags } = computeFlags(data, TODAY)
   const ids = flags.map((f) => f.id)
 
-  it('raises the two blockers from the brief', () => {
-    expect(ids).toContain('short-crew-J-1042')
-    expect(ids).toContain('no-crew-J-1044')
-    expect(flags.filter((f) => f.severity === 'blocker')).toHaveLength(2)
+  it('raises the blocker for the job with no one assigned today', () => {
+    expect(ids).not.toContain('short-J-1042')
+    expect(flags.find((f) => f.id === 'unassigned-J-1044')?.severity).toBe('blocker')
   })
 
-  it('heads up on the library lift job when the crew is not lift-certified', () => {
-    expect(ids).toContain('lift-J-1058')
-    expect(flags.find((f) => f.id === 'lift-J-1058')?.severity).toBe('headsUp')
+  it('blocks today when the site is not confirmed and warns tomorrow', () => {
+    expect(flags.find((f) => f.id === 'site-J-1046')?.severity).toBe('blocker')
+    expect(flags.find((f) => f.id === 'site-J-1052')?.severity).toBe('warning')
   })
 
-  it('raises the film, site access, callback, and quote flags', () => {
+  it('blocks an exterior install when the forecast high is below freezing', () => {
+    expect(flags.find((f) => f.id === 'exterior-temp-J-1051')?.severity).toBe('blocker')
+  })
+
+  it('warns about frost-prone interior glass on a cold night', () => {
+    expect(flags.find((f) => f.id === 'frost-J-1054')?.severity).toBe('warning')
+  })
+
+  it('warns about unassigned work later in the week', () => {
+    expect(flags.find((f) => f.id === 'unassigned-J-1055')?.severity).toBe('warning')
+  })
+
+  it('raises the film, callback, and quote flags', () => {
     expect(ids).toContain('film-short-SEC-14CL-60')
-    expect(ids).toContain('site-access-J-1052')
     expect(ids).toContain('callback-CB-208')
     expect(ids).toContain('quote-Q-3117')
   })
@@ -68,13 +78,24 @@ describe('computeFlags thresholds', () => {
     expect(ids).not.toContain('quote-Q-B')
   })
 
-  it('flags an exterior job in a cold forecast as a blocker on the day', () => {
+  it('flags an exterior job when the forecast high is below 32°F', () => {
     const data = loadDemo()
     const job = data.jobs.find((j) => j.install === 'exterior')
     if (!job) throw new Error('fixture needs an exterior job')
     job.date = TODAY
-    data.weather.forecast[job.baseId] = [{ date: TODAY, highF: 19, lowF: 8, condition: 'snow' }]
+    data.weather.forecast[job.baseId] = [{ date: TODAY, highF: 28, lowF: 8, condition: 'snow' }]
     const flag = computeFlags(data, TODAY).flags.find((f) => f.id === `exterior-temp-${job.id}`)
+    expect(flag?.severity).toBe('blocker')
+  })
+
+  it('counts an out-sick person as not present and blocks when below the minimum', () => {
+    const data = loadDemo()
+    const job = data.jobs.find((j) => j.id === 'J-1041')
+    if (!job) throw new Error('fixture needs J-1041')
+    job.assignedPeopleIds = ['P01', 'P06']
+    job.minPeople = 2
+    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
+    const flag = computeFlags(data, TODAY).flags.find((f) => f.id === 'short-J-1041')
     expect(flag?.severity).toBe('blocker')
   })
 })

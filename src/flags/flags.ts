@@ -1,4 +1,4 @@
-import type { DemoData, Market } from '../data/types'
+import type { DemoData, Job, Market } from '../data/types'
 
 export type Severity = 'blocker' | 'warning' | 'headsUp'
 
@@ -27,33 +27,36 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
   const { thresholds } = data.company
   const flags: Flag[] = []
   const active = data.jobs.filter((j) => j.status !== 'done')
-  const jobsToday = active.filter((j) => j.date === today)
-  const upcoming = active.filter((j) => j.date > today)
+  const dated = active.filter((j): j is Job & { date: string } => j.date !== null)
+  const jobsToday = dated.filter((j) => j.date === today)
+  const upcoming = dated.filter((j) => j.date > today)
+  const tomorrowDate = new Date(Date.parse(`${today}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+  const personById = new Map(data.people.map((p) => [p.id, p]))
 
   for (const job of jobsToday) {
-    if (job.crewId === null) {
+    const assigned = job.assignedPeopleIds.map((id) => personById.get(id)).filter((p) => p !== undefined)
+    const present = assigned.filter((p) => p.todayStatus !== 'out_sick' && p.todayStatus !== 'unavailable').length
+
+    if (assigned.length === 0) {
       flags.push({
-        id: `no-crew-${job.id}`,
+        id: `unassigned-${job.id}`,
         severity: 'blocker',
-        title: `${job.id} has no crew`,
-        detail: `${job.client} starts at ${job.start} with nobody assigned.`,
-        action: 'Assign a crew or a floater.',
+        title: `${job.id} has no one assigned`,
+        detail: `${job.client} starts at ${job.start} with nobody on it.`,
+        action: 'Assign a person from the calendar.',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
-    } else {
-      const available = data.people.filter((p) => p.crewId === job.crewId && p.status === 'available').length
-      if (available < job.minCrew) {
-        flags.push({
-          id: `short-crew-${job.id}`,
-          severity: 'blocker',
-          title: `${job.crewId} is short for ${job.id}`,
-          detail: `${job.client} needs ${job.minCrew} installers. ${available} available.`,
-          action: 'Move an installer from a crew with slack.',
-          market: job.market,
-          target: { page: 'jobs', id: job.id },
-        })
-      }
+    } else if (present < job.minPeople) {
+      flags.push({
+        id: `short-${job.id}`,
+        severity: 'blocker',
+        title: `${job.id} is short a person`,
+        detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
+        action: 'Move someone from a job with slack or call on-call.',
+        market: job.market,
+        target: { page: 'jobs', id: job.id },
+      })
     }
 
     for (const need of job.film) {
@@ -64,7 +67,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
           severity: 'blocker',
           title: `${sku.sku} not in stock for ${job.id}`,
           detail: `Needs ${need.rolls}, on hand ${sku.onHand}.`,
-          action: 'Get the film before the crew leaves the shop.',
+          action: 'Get the film before the installers leave the shop.',
           market: job.market,
           target: { page: 'inventory', id: sku.sku },
         })
@@ -72,16 +75,59 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     }
   }
 
-  // Exterior jobs below the minimum glass temperature: blocker on the day, warning before it
-  for (const job of active.filter((j) => j.install === 'exterior' && j.date >= today)) {
+  // Site ready / access confirmed: blocker today, warning tomorrow so there is time to call ahead
+  for (const job of dated.filter((j) => j.date === today || j.date === tomorrowDate)) {
+    if (job.siteAccessConfirmed === true) continue
+    const isToday = job.date === today
+    flags.push({
+      id: `site-${job.id}`,
+      severity: isToday ? 'blocker' : 'warning',
+      title: `${job.id} site not confirmed`,
+      detail: job.accessNote || `${job.client} has not confirmed the site is ready for installers.`,
+      action: 'Call the site and mark Confirmed or Reschedule.',
+      market: job.market,
+      target: { page: 'jobs', id: job.id },
+    })
+  }
+
+  for (const job of upcoming.filter((j) => j.assignedPeopleIds.length === 0)) {
+    flags.push({
+      id: `unassigned-${job.id}`,
+      severity: 'warning',
+      title: `${job.id} has no one assigned`,
+      detail: `${job.client} on ${job.date}.`,
+      action: 'Assign a person.',
+      market: job.market,
+      target: { page: 'jobs', id: job.id },
+    })
+  }
+
+  // Exterior jobs below freezing: blocker at any date the forecast shows it
+  for (const job of dated.filter((j) => j.install === 'exterior' && j.date >= today)) {
     const day = data.weather.forecast[job.baseId]?.find((f) => f.date === job.date)
     if (day && day.highF < thresholds.exteriorMinGlassTempF) {
       flags.push({
         id: `exterior-temp-${job.id}`,
-        severity: job.date === today ? 'blocker' : 'warning',
-        title: `${job.id} exterior install is too cold`,
-        detail: `Forecast high ${day.highF}°F. Minimum glass temperature is ${thresholds.exteriorMinGlassTempF}°F.`,
+        severity: 'blocker',
+        title: `${job.id} exterior install is below freezing`,
+        detail: `Forecast high ${day.highF}°F. Exterior work needs ${thresholds.exteriorMinGlassTempF}°F or warmer.`,
         action: 'Reschedule or confirm the cold-weather plan.',
+        market: job.market,
+        target: { page: 'jobs', id: job.id },
+      })
+    }
+  }
+
+  // Interior glass that can frost: warning when the overnight low reaches the frost-risk line
+  for (const job of upcoming.concat(jobsToday).filter((j) => j.install === 'interior' && j.glassCanFrost)) {
+    const night = data.weather.forecast[job.baseId]?.find((f) => f.date === job.date)
+    if (night && night.lowF <= thresholds.frostRiskLowF) {
+      flags.push({
+        id: `frost-${job.id}`,
+        severity: 'warning',
+        title: `${job.id} glass may frost`,
+        detail: `Forecast low ${night.lowF}°F on ${job.date}. Frost-prone interior glass at ${job.client}.`,
+        action: 'Check the room is heated and the film can go on.',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
@@ -129,20 +175,6 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     }
   }
 
-  for (const job of upcoming) {
-    if (job.siteAccessRequired && job.siteAccessConfirmed === false) {
-      flags.push({
-        id: `site-access-${job.id}`,
-        severity: 'warning',
-        title: `${job.id} site access not confirmed`,
-        detail: `${job.client} on ${job.date}.`,
-        action: 'Call the site and mark access confirmed.',
-        market: job.market,
-        target: { page: 'jobs', id: job.id },
-      })
-    }
-  }
-
   for (const cb of data.callbacks) {
     if (cb.status !== 'open') continue
     const age = daysBetween(cb.openedOn, today)
@@ -152,7 +184,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         severity: 'warning',
         title: `${cb.id} open ${age} days`,
         detail: `${cb.client}: ${cb.issue}. Target is ${thresholds.callbackTargetDays} days.`,
-        action: 'Schedule a crew and date.',
+        action: 'Schedule a person and date.',
         market: null,
         target: { page: 'callbacks', id: cb.id },
       })
@@ -183,34 +215,19 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     }
   }
 
-  const tomorrow = active
-    .filter((j) => daysBetween(today, j.date) === 1)
-    .sort((a, b) => a.start.localeCompare(b.start))[0]
-  if (tomorrow && tomorrow.start < thresholds.earlyStartTime) {
+  const tomorrow = dated
+    .filter((j) => j.date === tomorrowDate && j.start !== null)
+    .sort((a, b) => (a.start ?? '').localeCompare(b.start ?? ''))[0]
+  if (tomorrow && tomorrow.start !== null && tomorrow.start < thresholds.earlyStartTime) {
     flags.push({
       id: `early-start-${tomorrow.id}`,
       severity: 'headsUp',
       title: `${tomorrow.id} starts at ${tomorrow.start} tomorrow`,
-      detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the crew and truck tonight.`,
-      action: 'Confirm the crew is ready.',
+      detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the people and truck tonight.`,
+      action: 'Confirm the people are ready.',
       market: tomorrow.market,
       target: { page: 'jobs', id: tomorrow.id },
     })
-  }
-
-  for (const job of upcoming) {
-    const crew = data.crews.find((c) => c.id === job.crewId)
-    if (job.lift && crew && !crew.lift) {
-      flags.push({
-        id: `lift-${job.id}`,
-        severity: 'headsUp',
-        title: `${job.id} needs a lift, ${crew.id} is not lift-certified`,
-        detail: `${job.client} on ${job.date}. Confirm a certified crew or a lift before the day.`,
-        action: 'Check lift certification with the scheduler.',
-        market: job.market,
-        target: { page: 'jobs', id: job.id },
-      })
-    }
   }
 
   flags.sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity])

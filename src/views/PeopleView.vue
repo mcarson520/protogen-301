@@ -4,7 +4,7 @@
       People
     </h1>
     <p class="text-body-2 mb-4">
-      {{ view.availableCount }} available · {{ view.outCount }} out. Move someone to another crew or mark them out.
+      {{ view.availableCount }} available today · {{ view.outCount }} out sick or unavailable. Set each person's status for today.
     </p>
 
     <section
@@ -31,19 +31,20 @@
           <div class="d-flex align-center flex-wrap ga-2">
             <span class="text-subtitle-1 font-weight-medium">{{ person.name }}</span>
             <v-chip
+              v-if="person.liftCertified"
               size="small"
               label
             >
-              {{ ROLE_LABEL[person.role] }}
+              Lift certified
             </v-chip>
             <v-chip
-              v-if="person.status === 'out'"
+              v-if="person.todayStatus === 'out_sick' || person.todayStatus === 'unavailable'"
               size="small"
               label
               color="#8A4B00"
               variant="flat"
             >
-              Out
+              {{ STATUS_LABEL[person.todayStatus] }}
             </v-chip>
           </div>
           <div
@@ -55,22 +56,13 @@
         </v-card-item>
         <v-card-actions class="flex-wrap ga-2">
           <v-select
-            :model-value="person.crewId"
-            :items="crewItems"
-            label="Crew"
+            :model-value="person.todayStatus"
+            :items="statusItems"
+            label="Today"
             density="compact"
             hide-details
             style="max-width: 240px"
-            @update:model-value="(value) => moveTo(person.id, value)"
-          />
-          <v-switch
-            :model-value="person.status === 'available'"
-            :label="person.status === 'available' ? 'Available' : 'Out today'"
-            color="primary"
-            density="compact"
-            hide-details
-            inset
-            @update:model-value="(value) => setAvailable(person.id, Boolean(value))"
+            @update:model-value="(value) => setStatus(person.id, value)"
           />
         </v-card-actions>
       </v-card>
@@ -81,38 +73,34 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useDemoData } from '../data/useDemoData'
+import type { Person } from '../data/types'
 
 const { data, updateRecord } = useDemoData()
 
-const ROLE_LABEL = { lead: 'Lead', installer: 'Installer', floater: 'Floater' } as const
+const STATUS_LABEL = {
+  available: 'Available',
+  booked: 'Booked',
+  unavailable: 'Unavailable',
+  out_sick: 'Out sick',
+} as const
 
-const crewItems = computed(() => [
-  { title: 'Unassigned', value: null },
-  ...(data.value?.crews.map((c) => ({ title: `${c.name} (${c.id})`, value: c.id })) ?? []),
-])
+const statusItems = Object.entries(STATUS_LABEL).map(([value, title]) => ({ title, value }))
 
-function moveTo(personId: string, crewId: string | null): void {
-  updateRecord('people', personId, { crewId })
-}
-
-function setAvailable(personId: string, available: boolean): void {
-  updateRecord('people', personId, { status: available ? 'available' : 'out' })
+function setStatus(personId: string, todayStatus: Person['todayStatus']): void {
+  updateRecord('people', personId, { todayStatus })
 }
 
 const view = computed(() => {
   const d = data.value
   if (!d) return null
-  const groups = d.crews.map((crew) => ({
-    key: crew.id,
-    title: `${crew.name} · ${crew.id}`,
-    people: d.people.filter((p) => p.crewId === crew.id),
-  }))
-  const unassigned = d.people.filter((p) => p.crewId === null)
-  if (unassigned.length > 0) groups.push({ key: 'unassigned', title: 'Unassigned', people: unassigned })
+  const groups = [
+    { key: 'full-time', title: 'Full-time', people: d.people.filter((p) => p.employment === 'full_time') },
+    { key: 'on-call', title: 'On-call pool', people: d.people.filter((p) => p.employment === 'on_call') },
+  ]
   return {
     groups,
-    availableCount: d.people.filter((p) => p.status === 'available').length,
-    outCount: d.people.filter((p) => p.status === 'out').length,
+    availableCount: d.people.filter((p) => p.todayStatus === 'available').length,
+    outCount: d.people.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable').length,
   }
 })
 </script>

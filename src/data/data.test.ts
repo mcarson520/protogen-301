@@ -23,8 +23,9 @@ describe('getScenario', () => {
 describe('loadDemoData', () => {
   it('assembles the full week from the split files', async () => {
     const data = await loadDemoData('default')
-    expect(data.crews).toHaveLength(5)
-    expect(data.people).toHaveLength(14)
+    expect(data.people).toHaveLength(11)
+    expect(data.leads).toHaveLength(18)
+    expect(data.requests.length).toBeGreaterThan(0)
     expect(data.quotes.length).toBeGreaterThan(0)
   })
 
@@ -38,9 +39,8 @@ describe('loadDemoData', () => {
 describe('demo edits', () => {
   const data = {
     company: {},
-    crews: [],
     people: [],
-    jobs: [{ id: 'J-1044', crewId: null }, { id: 'J-1041', crewId: 'C1' }],
+    jobs: [{ id: 'J-1044', assignedPeopleIds: [] }, { id: 'J-1041', assignedPeopleIds: ['P01'] }],
     skus: [{ sku: 'SEC-8CL-60', onHand: 4 }],
     quotes: [],
     callbacks: [],
@@ -48,9 +48,9 @@ describe('demo edits', () => {
   } as unknown as DemoData
 
   it('merges a recorded edit onto the matching record only', () => {
-    const edits = recordEdit({}, 'jobs', 'J-1044', { crewId: 'C3' })
+    const edits = recordEdit({}, 'jobs', 'J-1044', { assignedPeopleIds: ['P02'] })
     const merged = applyEdits(data, edits)
-    expect(merged.jobs[0]).toEqual({ id: 'J-1044', crewId: 'C3' })
+    expect(merged.jobs[0]).toEqual({ id: 'J-1044', assignedPeopleIds: ['P02'] })
     expect(merged.jobs[1]).toBe(data.jobs[1])
   })
 
@@ -63,8 +63,8 @@ describe('demo edits', () => {
 
   it('round-trips through storage and treats corrupt storage as no edits', () => {
     const storage = memoryStorage()
-    writeEdits(recordEdit({}, 'jobs', 'J-1044', { crewId: 'C3' }), storage)
-    expect(readEdits(storage).jobs?.['J-1044']).toEqual({ crewId: 'C3' })
+    writeEdits(recordEdit({}, 'jobs', 'J-1044', { assignedPeopleIds: ['P02'] }), storage)
+    expect(readEdits(storage).jobs?.['J-1044']).toEqual({ assignedPeopleIds: ['P02'] })
 
     clearEdits(storage)
     expect(storage.getItem(EDITS_KEY)).toBeNull()

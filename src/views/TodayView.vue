@@ -38,7 +38,7 @@
         type="success"
         variant="tonal"
         title="All clear for today"
-        text="Nothing needs a decision before crews roll out."
+        text="Nothing needs a decision before installers head out."
       />
       <v-card
         v-for="flag in view.flags"
@@ -134,8 +134,8 @@
             <thead>
               <tr>
                 <th>Job</th>
-                <th>Crew</th>
-                <th>Installers</th>
+                <th>People</th>
+                <th>Available</th>
               </tr>
             </thead>
             <tbody>
@@ -157,10 +157,10 @@
                   >
                     Unassigned
                   </v-chip>
-                  <span v-else>{{ row.crewName }}</span>
+                  <span v-else>{{ row.personNames }}</span>
                 </td>
                 <td class="num">
-                  {{ row.available }} of {{ row.job.minCrew }} needed
+                  {{ row.available }} of {{ row.job.minPeople }} needed
                 </td>
               </tr>
             </tbody>
@@ -319,13 +319,12 @@ const view = computed(() => {
 
   const jobsToday = d.jobs.filter((j) => j.date === today && j.status !== 'done')
   const jobRows = jobsToday.map((job) => {
-    const crew = d.crews.find((c) => c.id === job.crewId)
-    const available = d.people.filter((p) => p.crewId === job.crewId && p.status === 'available').length
+    const assigned = d.people.filter((p) => job.assignedPeopleIds.includes(p.id))
     return {
       job,
-      crewName: crew?.name ?? 'Unassigned',
-      unassigned: job.crewId === null,
-      available,
+      personNames: assigned.length > 0 ? assigned.map((p) => p.name).join(' + ') : 'Unassigned',
+      unassigned: assigned.length === 0,
+      available: assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length,
     }
   })
 
@@ -335,7 +334,7 @@ const view = computed(() => {
   const sqftYesterday = doneYesterday.reduce((sum, j) => sum + j.sqft, 0)
 
   // Film is shared across all jobs, so these counts are not split by market.
-  const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date >= today && j.date <= weekEnd)
+  const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date !== null && j.date >= today && j.date <= weekEnd)
   const filmRows = d.skus.map((s) => {
     const needed = activeWeek.reduce((sum, j) => sum + (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0), 0)
     const left = s.onHand - needed
@@ -356,11 +355,10 @@ const view = computed(() => {
 
   const nextDate =
     d.jobs
-      .filter((j) => j.date > today && j.status !== 'done')
-      .map((j) => j.date)
+      .flatMap((j) => (j.date !== null && j.date > today && j.status !== 'done' ? [j.date] : []))
       .sort()[0] ?? null
 
-  const jobsStaffed = jobRows.filter((r) => !r.unassigned && r.available >= r.job.minCrew).length
+  const jobsStaffed = jobRows.filter((r) => !r.unassigned && r.available >= r.job.minPeople).length
   const callbacksOverdue = callbacks.filter((c) => c.status === 'open' && c.daysOpen > d.company.thresholds.callbackTargetDays).length
   const quotesExpiring = quotes.filter(
     (q) => daysBetween(today, q.expiresOn) <= d.company.thresholds.quoteExpiryWarningDays,
@@ -379,7 +377,7 @@ const view = computed(() => {
     filmRows,
     callbacks,
     quotes,
-    outPeople: d.people.filter((p) => p.status === 'out'),
+    outPeople: d.people.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable'),
     kpis: [
       {
         label: 'Jobs today',

@@ -71,6 +71,58 @@
       "status": "open",
       "lastContactOn": null,
       "followedUp": false
+    },
+    {
+      "id": "Q-3079",
+      "client": "Harbor Pet Clinic",
+      "market": "commercial",
+      "line": "solar",
+      "amountUsd": 6800,
+      "sentOn": "2026-12-01",
+      "expiresOn": "2026-12-31",
+      "status": "won",
+      "soldDate": "2026-12-10",
+      "lastContactOn": "2026-12-08",
+      "followedUp": true
+    },
+    {
+      "id": "Q-3081",
+      "client": "Juniper residence",
+      "market": "residential",
+      "line": "decorative",
+      "amountUsd": 1900,
+      "sentOn": "2026-12-03",
+      "expiresOn": "2026-12-24",
+      "status": "won",
+      "soldDate": "2026-12-12",
+      "lastContactOn": "2026-12-09",
+      "followedUp": true
+    },
+    {
+      "id": "Q-3084",
+      "client": "Stonebridge Dental",
+      "market": "commercial",
+      "line": "safety",
+      "amountUsd": 2400,
+      "sentOn": "2026-12-04",
+      "expiresOn": "2026-12-28",
+      "status": "won",
+      "soldDate": "2026-12-14",
+      "lastContactOn": "2026-12-11",
+      "followedUp": true
+    },
+    {
+      "id": "Q-3061",
+      "client": "Pell residence",
+      "market": "residential",
+      "line": "solar",
+      "amountUsd": 3100,
+      "sentOn": "2026-11-02",
+      "expiresOn": "2026-11-30",
+      "status": "won",
+      "soldDate": "2026-11-10",
+      "lastContactOn": "2026-11-08",
+      "followedUp": true
     }
   ]
 }

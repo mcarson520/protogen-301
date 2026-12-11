@@ -1,0 +1,114 @@
+{
+  "people": [
+    {
+      "id": "P01",
+      "name": "Ana Torres",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": true,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "name": "Mike Doyle",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "name": "Pat Owens",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P07",
+      "name": "Derek Vance",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": true,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P10",
+      "name": "Tara Nguyen",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "east",
+      "liftCertified": true,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "name": "Jordan Blake",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "name": "Luis Herrera",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "out_sick",
+      "note": "Out sick today"
+    },
+    {
+      "id": "P08",
+      "name": "Nico Brandt",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "name": "Owen Park",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P11",
+      "name": "Eli Warren",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "east",
+      "liftCertified": false,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P14",
+      "name": "Grace Kim",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "east",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
+    }
+  ]
+}

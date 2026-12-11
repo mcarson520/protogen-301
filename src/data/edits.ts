@@ -2,16 +2,17 @@ import type { DemoData } from './types'
 
 export const EDITS_KEY = 'morning-ops-board:demo-edits'
 
-export type Collection = 'crews' | 'people' | 'jobs' | 'skus' | 'quotes' | 'callbacks'
+export type Collection = 'people' | 'jobs' | 'skus' | 'quotes' | 'callbacks' | 'leads' | 'requests'
 
 // Each collection's record key. Film SKUs are keyed by `sku`, everything else by `id`.
 const KEY_FIELD: Record<Collection, string> = {
-  crews: 'id',
   people: 'id',
   jobs: 'id',
   skus: 'sku',
   quotes: 'id',
   callbacks: 'id',
+  leads: 'id',
+  requests: 'id',
 }
 
 export type Edits = Partial<Record<Collection, Record<string, Record<string, unknown>>>>

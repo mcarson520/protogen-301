@@ -47,3 +47,12 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 - Schedule and Jobs are two pages. Schedule (`/schedule`) is a 7-day time-grid calendar with no market filter. Blocks are colored by the worst flag severity, and unassigned jobs are tinted. Clicking a block opens details and crew assignment. All jobs (`/jobs`) is a searchable table of every job, open and closed, sorted by date. It has the market toggle and filters for search text, status, date range, sq ft range, total billed range, and film used. Crew assignment and flag rows are on the Schedule dialog, not this table.
 - "Total billed" means material cost + labor cost + markup. The demo uses a flat 25% markup on cost. The 12 closed jobs from Oct to Dec 2026 (J-0961 to J-0972) are invented demo history, added so search and filters have closed jobs to find.
 - Automotive was removed from the product per the product owner ("we don't do car tints"). Its jobs, quote, film SKU, and market option are gone. Crew 5 is kept with no specialties. This overrides the Automotive market listed in the brief.
+
+## Ops manager interview (Dec 11)
+
+- **People, not crews.** Staffing is 1–2 people per site with an on-call pool. Jobs are assigned to individual people. Full notes in [industry-expert-notes.md](industry-expert-notes.md).
+- **Personal requests are separate from flags.** "Who needs you today" (owner, regional manager, office manager) sits in Act now but is never a job flag. The demo uses mock summaries.
+- **Exterior cold rule is below freezing (32°F).** Interior glass that can frost (sunrooms, storefronts, unheated rooms) is a warning.
+- **Film pull list uses need, have, box** for tomorrow's jobs, with the jobs that need each film.
+- **Callbacks track issue type** (bubbles, edge lift, haze/curing, dust under film, peeling, scratch) and show a chart by type.
+- **Navigation:** Today, Calendar, People, Film inventory, Callbacks, Quotes & sales. This is the brief's list. The app still has All jobs in the nav, which is open.

@@ -1,0 +1,64 @@
+{
+  "requests": [
+    {
+      "id": "R-01",
+      "from": "owner",
+      "kind": "approval",
+      "title": "Approve a 5% discount on Riverbend",
+      "detail": "Riverbend Office Tower wants a price break before they sign. Needs a yes or no before the quote expires.",
+      "dueOn": "2026-12-18",
+      "status": "open",
+      "snoozedUntil": null
+    },
+    {
+      "id": "R-02",
+      "from": "regional_manager",
+      "kind": "meeting",
+      "title": "Check-in call on Thursday",
+      "detail": "Thirty-minute call to review the east side schedule and the on-call pool.",
+      "dueOn": "2026-12-17",
+      "status": "open",
+      "snoozedUntil": null
+    },
+    {
+      "id": "R-03",
+      "from": "office_manager",
+      "kind": "report",
+      "title": "Weekly callbacks summary",
+      "detail": "Send the open and closed callbacks for the week, with the issue types.",
+      "dueOn": "2026-12-16",
+      "status": "open",
+      "snoozedUntil": null
+    },
+    {
+      "id": "R-04",
+      "from": "owner",
+      "kind": "reply",
+      "title": "Reply about the van lease terms",
+      "detail": "The lease company asked for a yes or no on the three-year option.",
+      "dueOn": "2026-12-19",
+      "status": "open",
+      "snoozedUntil": null
+    },
+    {
+      "id": "R-05",
+      "from": "regional_manager",
+      "kind": "approval",
+      "title": "Approve overtime for the Summit install",
+      "detail": "The four-day Summit install may run past 5 pm on Thursday. Needs sign-off on the overtime hours.",
+      "dueOn": "2026-12-16",
+      "status": "open",
+      "snoozedUntil": null
+    },
+    {
+      "id": "R-06",
+      "from": "office_manager",
+      "kind": "approval",
+      "title": "Approve the holiday shift schedule",
+      "detail": "Confirm who covers the shop on December 23 and 24.",
+      "dueOn": "2026-12-22",
+      "status": "open",
+      "snoozedUntil": null
+    }
+  ]
+}

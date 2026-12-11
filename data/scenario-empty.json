@@ -19,467 +19,143 @@
     ],
     "thresholds": {
       "callbackTargetDays": 7,
+      "callbackChartMinimum": 5,
       "bigQuoteUsd": 10000,
       "quoteNoResponseDays": 10,
       "quoteExpiryWarningDays": 5,
       "earlyStartTime": "07:00",
-      "exteriorMinGlassTempF": 40
+      "exteriorMinGlassTempF": 32,
+      "frostRiskLowF": 32
     },
     "assumptions": [
-      "[CHECK] Exterior minimum glass temperature is assumed to be 40\u00b0F.",
+      "Exterior minimum glass temperature is 32°F (below freezing), from the ops manager interview.",
+      "[CHECK] Frost-risk overnight low for interior glass is assumed to be 32°F.",
       "[CHECK] Callback target is assumed to be 7 days.",
       "[CHECK] A big quote is assumed to be $10,000 or more.",
       "[CHECK] Reorder points per film SKU are assumed, not confirmed.",
       "[CHECK] Whether the morning check happens on desktop or phone is open.",
-      "[CHECK] Number of people per site is assumed."
+      "People per site is 1 to 2, with a minimum of 1 for security (safety) jobs and 2 for install jobs in the mock data."
     ]
   },
-  "crews": [
-    {
-      "id": "C1",
-      "name": "Crew 1",
-      "baseId": "west",
-      "truck": "Truck 1",
-      "lift": true,
-      "skills": [
-        "residential",
-        "commercial",
-        "solar",
-        "safety"
-      ]
-    },
-    {
-      "id": "C2",
-      "name": "Crew 2",
-      "baseId": "west",
-      "truck": "Truck 2",
-      "lift": false,
-      "skills": [
-        "residential",
-        "commercial",
-        "safety"
-      ]
-    },
-    {
-      "id": "C3",
-      "name": "Crew 3",
-      "baseId": "west",
-      "truck": "Truck 3",
-      "lift": true,
-      "skills": [
-        "residential",
-        "commercial",
-        "solar",
-        "decorative"
-      ]
-    },
-    {
-      "id": "C4",
-      "name": "Crew 4",
-      "baseId": "east",
-      "truck": "Truck 4",
-      "lift": false,
-      "skills": [
-        "residential",
-        "commercial",
-        "decorative"
-      ]
-    },
-    {
-      "id": "C5",
-      "name": "Crew 5",
-      "baseId": "shop",
-      "truck": "Shop van",
-      "lift": false,
-      "skills": []
-    }
-  ],
   "people": [
     {
       "id": "P01",
       "name": "Ana Torres",
-      "crewId": "C1",
+      "employment": "full_time",
+      "role": "installer",
       "baseId": "west",
-      "role": "lead",
-      "status": "available",
+      "liftCertified": true,
+      "todayStatus": "booked",
       "note": ""
     },
     {
       "id": "P02",
       "name": "Mike Doyle",
-      "crewId": "C1",
-      "baseId": "west",
+      "employment": "full_time",
       "role": "installer",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P03",
-      "name": "Sam Pike",
-      "crewId": "C1",
       "baseId": "west",
-      "role": "installer",
-      "status": "available",
+      "liftCertified": false,
+      "todayStatus": "booked",
       "note": ""
     },
     {
       "id": "P04",
       "name": "Pat Owens",
-      "crewId": "C2",
-      "baseId": "west",
-      "role": "lead",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P05",
-      "name": "Jordan Blake",
-      "crewId": "C2",
-      "baseId": "west",
+      "employment": "full_time",
       "role": "installer",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P06",
-      "name": "Luis Herrera",
-      "crewId": "C2",
       "baseId": "west",
-      "role": "installer",
-      "status": "out",
-      "note": "Out sick today"
+      "liftCertified": false,
+      "todayStatus": "booked",
+      "note": ""
     },
     {
       "id": "P07",
       "name": "Derek Vance",
-      "crewId": "C3",
-      "baseId": "west",
-      "role": "lead",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P08",
-      "name": "Nico Brandt",
-      "crewId": "C3",
-      "baseId": "west",
+      "employment": "full_time",
       "role": "installer",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P09",
-      "name": "Owen Park",
-      "crewId": "C3",
       "baseId": "west",
-      "role": "installer",
-      "status": "available",
+      "liftCertified": true,
+      "todayStatus": "booked",
       "note": ""
     },
     {
       "id": "P10",
       "name": "Tara Nguyen",
-      "crewId": "C4",
+      "employment": "full_time",
+      "role": "installer",
       "baseId": "east",
-      "role": "lead",
-      "status": "available",
+      "liftCertified": true,
+      "todayStatus": "booked",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "name": "Jordan Blake",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "name": "Luis Herrera",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "out_sick",
+      "note": "Out sick today"
+    },
+    {
+      "id": "P08",
+      "name": "Nico Brandt",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "name": "Owen Park",
+      "employment": "on_call",
+      "role": "installer",
+      "baseId": "west",
+      "liftCertified": false,
+      "todayStatus": "booked",
       "note": ""
     },
     {
       "id": "P11",
       "name": "Eli Warren",
-      "crewId": "C4",
+      "employment": "on_call",
+      "role": "installer",
       "baseId": "east",
-      "role": "installer",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P12",
-      "name": "Ray Kowalski",
-      "crewId": "C5",
-      "baseId": "shop",
-      "role": "lead",
-      "status": "available",
-      "note": ""
-    },
-    {
-      "id": "P13",
-      "name": "Hannah Lee",
-      "crewId": "C5",
-      "baseId": "shop",
-      "role": "installer",
-      "status": "available",
+      "liftCertified": false,
+      "todayStatus": "booked",
       "note": ""
     },
     {
       "id": "P14",
       "name": "Grace Kim",
-      "crewId": null,
+      "employment": "on_call",
+      "role": "installer",
       "baseId": "east",
-      "role": "floater",
-      "status": "available",
-      "note": "Floater, not assigned to a crew"
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
     }
   ],
-  "jobs": [
-    {
-      "id": "J-1048",
-      "materialCostUsd": 180,
-      "laborCostUsd": 550,
-      "markupUsd": 180,
-      "client": "Ostrander residence",
-      "market": "residential",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 260,
-      "date": "2026-12-16",
-      "start": "06:30",
-      "end": "09:00",
-      "baseId": "west",
-      "crewId": "C1",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "SOL-DYE-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1050",
-      "materialCostUsd": 150,
-      "laborCostUsd": 440,
-      "markupUsd": 150,
-      "client": "Hartley residence",
-      "market": "residential",
-      "product": "decorative",
-      "install": "interior",
-      "sqft": 190,
-      "date": "2026-12-16",
-      "start": "08:00",
-      "end": "12:00",
-      "baseId": "west",
-      "crewId": "C3",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "DEC-GRAD-30",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1052",
-      "materialCostUsd": 1200,
-      "laborCostUsd": 26400,
-      "markupUsd": 6900,
-      "client": "Summit Credit Union",
-      "market": "commercial",
-      "product": "safety",
-      "install": "interior",
-      "sqft": 3800,
-      "date": "2026-12-16",
-      "start": "09:30",
-      "end": "16:00",
-      "baseId": "west",
-      "crewId": "C1",
-      "minCrew": 3,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": true,
-      "siteAccessConfirmed": false,
-      "film": [
-        {
-          "sku": "SEC-14CL-60",
-          "rolls": 4
-        }
-      ],
-      "filmNeededBy": "2026-12-17",
-      "dayCount": 4,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": "Four-day install. Early site access is needed before Thursday's start."
-    },
-    {
-      "id": "J-1058",
-      "materialCostUsd": 0,
-      "laborCostUsd": 1760,
-      "markupUsd": 440,
-      "client": "Eastwood Library stairwell (return)",
-      "market": "commercial",
-      "product": "safety",
-      "install": "interior",
-      "sqft": 1400,
-      "date": "2026-12-16",
-      "start": "08:00",
-      "end": "14:00",
-      "baseId": "east",
-      "crewId": "C4",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": true,
-      "siteAccessRequired": true,
-      "siteAccessConfirmed": true,
-      "film": [],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": "J-1038",
-      "carryOverTo": null,
-      "notes": "Needs a lift."
-    },
-    {
-      "id": "J-1051",
-      "materialCostUsd": 780,
-      "laborCostUsd": 880,
-      "markupUsd": 415,
-      "client": "Corner Cafe storefront",
-      "market": "commercial",
-      "product": "solar",
-      "install": "exterior",
-      "sqft": 640,
-      "date": "2026-12-17",
-      "start": "08:00",
-      "end": "13:00",
-      "baseId": "west",
-      "crewId": "C3",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "SOL-CER-50",
-          "rolls": 3
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1054",
-      "materialCostUsd": 140,
-      "laborCostUsd": 770,
-      "markupUsd": 230,
-      "client": "Pine Ridge Office",
-      "market": "commercial",
-      "product": "decorative",
-      "install": "interior",
-      "sqft": 520,
-      "date": "2026-12-17",
-      "start": "10:00",
-      "end": "14:00",
-      "baseId": "east",
-      "crewId": "C4",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": true,
-      "siteAccessConfirmed": true,
-      "film": [
-        {
-          "sku": "DEC-FROST-30",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1055",
-      "materialCostUsd": 360,
-      "laborCostUsd": 550,
-      "markupUsd": 230,
-      "client": "Mendez residence",
-      "market": "residential",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 330,
-      "date": "2026-12-18",
-      "start": "08:00",
-      "end": "12:00",
-      "baseId": "west",
-      "crewId": "C2",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "SOL-DYE-40",
-          "rolls": 2
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1056",
-      "materialCostUsd": 260,
-      "laborCostUsd": 550,
-      "markupUsd": 200,
-      "client": "Kowal residence",
-      "market": "residential",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 280,
-      "date": "2026-12-18",
-      "start": "08:00",
-      "end": "12:00",
-      "baseId": "west",
-      "crewId": "C3",
-      "minCrew": 2,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "SOL-CER-50",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    }
-  ],
+  "jobs": [],
   "skus": [
     {
       "sku": "SOL-DYE-40",
       "name": "Dyed solar 40",
       "line": "solar",
+      "box": "B-01",
       "onHand": 12,
       "reorderPoint": 4
     },
@@ -487,6 +163,7 @@
       "sku": "SOL-CER-50",
       "name": "Ceramic solar 50",
       "line": "solar",
+      "box": "B-02",
       "onHand": 10,
       "reorderPoint": 3
     },
@@ -494,6 +171,7 @@
       "sku": "SEC-4CL-60",
       "name": "4 mil clear security 60",
       "line": "safety",
+      "box": "B-03",
       "onHand": 6,
       "reorderPoint": 2
     },
@@ -501,6 +179,7 @@
       "sku": "SEC-8CL-60",
       "name": "8 mil clear security 60",
       "line": "safety",
+      "box": "B-04",
       "onHand": 4,
       "reorderPoint": 3
     },
@@ -508,6 +187,7 @@
       "sku": "SEC-14CL-60",
       "name": "14 mil clear security 60",
       "line": "safety",
+      "box": "B-05",
       "onHand": 3,
       "reorderPoint": 2
     },
@@ -515,19 +195,23 @@
       "sku": "DEC-FROST-30",
       "name": "Frosted privacy 30",
       "line": "decorative",
-      "onHand": 5,
-      "reorderPoint": 2
+      "box": "B-06",
+      "onHand": 4,
+      "reorderPoint": 1
     },
     {
       "sku": "DEC-GRAD-30",
       "name": "Gradient decorative 30",
       "line": "decorative",
+      "box": "B-07",
       "onHand": 3,
       "reorderPoint": 1
     }
   ],
   "quotes": [],
   "callbacks": [],
+  "leads": [],
+  "requests": [],
   "weather": {
     "updatedAt": "2026-12-15T06:45:00-05:00",
     "forecast": {

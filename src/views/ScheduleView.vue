@@ -54,7 +54,7 @@
           >
             <span class="cal-job-id">{{ block.row.job.id }} · {{ block.row.job.client }}</span>
             <span class="cal-job-meta">
-              {{ timeRange(block.row.job) }} · {{ block.row.crewName }}
+              {{ timeRange(block.row.job) }} · {{ block.row.personNames }}
             </span>
           </button>
         </div>
@@ -74,14 +74,14 @@
         </v-card-title>
         <v-card-text>
           <p class="mb-2">
-            {{ formatDay(selected.job.date) }} · {{ timeRange(selected.job) }} · {{ selected.job.sqft }} sq ft
+            {{ formatDay(selected.job.date ?? '') }} · {{ timeRange(selected.job) }} · {{ selected.job.sqft }} sq ft
           </p>
           <p class="mb-2">
             {{ selected.job.install }} {{ selected.job.product }}
             <span v-if="selected.job.dayCount > 1">· {{ selected.job.dayCount }}-day job</span>
           </p>
           <p class="mb-2">
-            Available installers: {{ selected.available }} of {{ selected.job.minCrew }} needed
+            Available today: {{ selected.available }} of {{ selected.job.minPeople }} needed
           </p>
           <p
             v-if="selected.job.notes"
@@ -99,12 +99,14 @@
           </p>
           <v-select
             class="mt-3"
-            :model-value="selected.job.crewId"
-            :items="crewItems"
-            label="Crew"
+            :model-value="selected.job.assignedPeopleIds"
+            :items="peopleItems"
+            label="People (1 to 2)"
+            multiple
+            chips
             density="compact"
             hide-details
-            @update:model-value="(value) => selected && assignCrew(selected.job.id, value)"
+            @update:model-value="(value: string[]) => selected && assignPeople(selected.job.id, value)"
           />
         </v-card-text>
         <v-card-actions>
@@ -159,13 +161,10 @@ const isDialogOpen = computed({
   },
 })
 
-const crewItems = computed(() => [
-  { title: 'Unassigned', value: null },
-  ...(data.value?.crews.map((c) => ({ title: `${c.name} (${c.id})`, value: c.id })) ?? []),
-])
+const peopleItems = computed(() => data.value?.people.map((p) => ({ title: p.name, value: p.id })) ?? [])
 
-function assignCrew(jobId: string, crewId: string | null): void {
-  updateRecord('jobs', jobId, { crewId })
+function assignPeople(jobId: string, assignedPeopleIds: string[]): void {
+  updateRecord('jobs', jobId, { assignedPeopleIds })
 }
 
 function hhmm(minutes: number): string {
@@ -173,7 +172,7 @@ function hhmm(minutes: number): string {
 }
 
 function timeRange(job: Job): string {
-  return job.end ? `${job.start}–${job.end}` : job.start
+  return job.end ? `${job.start}–${job.end}` : (job.start ?? '')
 }
 
 function toMinutes(time: string): number {
@@ -206,9 +205,10 @@ const rows = computed(() => {
   const today = d.company.demoNow.slice(0, 10)
   const { flags } = computeFlags(d, today)
   return d.jobs
+    .filter((j): j is Job & { date: string; start: string } => j.date !== null && j.start !== null)
     .filter((j) => j.date >= today && j.date <= shiftDate(today, 6) && j.status !== 'done')
     .map((job) => {
-      const crew = d.crews.find((c) => c.id === job.crewId)
+      const assigned = d.people.filter((p) => job.assignedPeopleIds.includes(p.id))
       const jobFlags: Flag[] = flags.filter((f) => f.id.includes(job.id) || f.title.includes(job.id))
       const worst = jobFlags.reduce<Severity | null>(
         (acc, f) => (acc === null || SEVERITY_RANK[f.severity] < SEVERITY_RANK[acc] ? f.severity : acc),
@@ -218,10 +218,9 @@ const rows = computed(() => {
       const endMin = job.end ? toMinutes(job.end) : startMin + DEFAULT_LENGTH_MIN
       return {
         job,
-        crewName: crew?.name ?? 'Unassigned',
-        unassigned: job.crewId === null,
-        available:
-          job.crewId === null ? 0 : d.people.filter((p) => p.crewId === job.crewId && p.status === 'available').length,
+        personNames: assigned.length > 0 ? assigned.map((p) => p.name).join(' + ') : 'Unassigned',
+        unassigned: assigned.length === 0,
+        available: assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length,
         flags: jobFlags,
         severity: worst,
         startMin: Math.max(startMin, GRID_START),
