@@ -1,0 +1,603 @@
+{
+  "jobs": [
+    {
+      "id": "J-1036",
+      "client": "Okafor residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 220,
+      "date": "2026-12-14",
+      "start": "07:30",
+      "end": "11:30",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 2,
+      "status": "done",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1037",
+      "client": "Ruiz sedan",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-14",
+      "start": "09:00",
+      "end": "11:00",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "done",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1038",
+      "client": "Eastwood Library stairwell",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 1400,
+      "date": "2026-12-14",
+      "start": "08:00",
+      "end": "16:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "partial",
+      "lift": true,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": "J-1058",
+      "notes": "Partial: stairwell glazing left for a lift on the return visit."
+    },
+    {
+      "id": "J-1039",
+      "client": "Holt residence",
+      "market": "residential",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 180,
+      "date": "2026-12-14",
+      "start": "09:00",
+      "end": "12:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "done",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "DEC-FROST-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1040",
+      "client": "Brightline Dental",
+      "market": "commercial",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 650,
+      "date": "2026-12-14",
+      "start": "13:00",
+      "end": "15:30",
+      "baseId": "west",
+      "crewId": "C2",
+      "minCrew": 2,
+      "status": "done",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [
+        {
+          "sku": "DEC-FROST-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1041",
+      "client": "Pruitt residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 300,
+      "date": "2026-12-15",
+      "start": "07:30",
+      "end": "10:00",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1042",
+      "client": "Lakeshore Elementary",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 2100,
+      "date": "2026-12-15",
+      "start": "08:00",
+      "end": "12:30",
+      "baseId": "west",
+      "crewId": "C2",
+      "minCrew": 3,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [
+        {
+          "sku": "SEC-8CL-60",
+          "rolls": 2
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": "Security film on entry glass."
+    },
+    {
+      "id": "J-1043",
+      "client": "Marsh sedan",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-15",
+      "start": "09:00",
+      "end": "10:30",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1044",
+      "client": "Lindqvist residence",
+      "market": "residential",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 240,
+      "date": "2026-12-15",
+      "start": "13:00",
+      "end": "15:00",
+      "baseId": "west",
+      "crewId": null,
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "DEC-FROST-30",
+          "rolls": 2
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": "Frosted privacy for the bathroom and side office."
+    },
+    {
+      "id": "J-1045",
+      "client": "Gale residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 410,
+      "date": "2026-12-15",
+      "start": "07:30",
+      "end": "11:30",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1046",
+      "client": "Northgate Pharmacy",
+      "market": "commercial",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 1100,
+      "date": "2026-12-15",
+      "start": "10:00",
+      "end": "15:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [
+        {
+          "sku": "SOL-CER-50",
+          "rolls": 2
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1048",
+      "client": "Ostrander residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 260,
+      "date": "2026-12-16",
+      "start": "06:30",
+      "end": "09:00",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1050",
+      "client": "Hartley residence",
+      "market": "residential",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 190,
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "DEC-GRAD-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1052",
+      "client": "Summit Credit Union",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 3800,
+      "date": "2026-12-16",
+      "start": "09:30",
+      "end": "16:00",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 3,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": false,
+      "film": [
+        {
+          "sku": "SEC-14CL-60",
+          "rolls": 4
+        }
+      ],
+      "filmNeededBy": "2026-12-17",
+      "dayCount": 4,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": "Four-day install. Early site access is needed before Thursday's start."
+    },
+    {
+      "id": "J-1058",
+      "client": "Eastwood Library stairwell (return)",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 1400,
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "14:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": true,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": "J-1038",
+      "carryOverTo": null,
+      "notes": "Needs a lift."
+    },
+    {
+      "id": "J-1051",
+      "client": "Corner Cafe storefront",
+      "market": "commercial",
+      "product": "solar",
+      "install": "exterior",
+      "sqft": 640,
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "13:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-CER-50",
+          "rolls": 3
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1054",
+      "client": "Pine Ridge Office",
+      "market": "commercial",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 520,
+      "date": "2026-12-17",
+      "start": "10:00",
+      "end": "14:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [
+        {
+          "sku": "DEC-FROST-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1055",
+      "client": "Mendez residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 330,
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C2",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 2
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1056",
+      "client": "Kowal residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 280,
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-CER-50",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1047",
+      "client": "Ortiz SUV",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-19",
+      "start": "09:00",
+      "end": "11:00",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1060",
+      "client": "Lee pickup",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-19",
+      "start": "13:00",
+      "end": "15:00",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    }
+  ]
+}

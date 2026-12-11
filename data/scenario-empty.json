@@ -1,0 +1,643 @@
+{
+  "company": {
+    "name": "Harbor & Pine Window Film",
+    "tagline": "Window film and glass coatings across West Michigan and the east side",
+    "demoNow": "2026-12-15T06:45:00-05:00",
+    "bases": [
+      {
+        "id": "west",
+        "name": "West Michigan base"
+      },
+      {
+        "id": "east",
+        "name": "East side base"
+      },
+      {
+        "id": "shop",
+        "name": "Shop and warehouse"
+      }
+    ],
+    "thresholds": {
+      "callbackTargetDays": 7,
+      "bigQuoteUsd": 10000,
+      "quoteNoResponseDays": 10,
+      "quoteExpiryWarningDays": 5,
+      "earlyStartTime": "07:00",
+      "exteriorMinGlassTempF": 40
+    },
+    "assumptions": [
+      "[CHECK] Exterior minimum glass temperature is assumed to be 40\u00b0F.",
+      "[CHECK] Callback target is assumed to be 7 days.",
+      "[CHECK] A big quote is assumed to be $10,000 or more.",
+      "[CHECK] Reorder points per film SKU are assumed, not confirmed.",
+      "[CHECK] Whether the morning check happens on desktop or phone is open.",
+      "[CHECK] Number of people per site is assumed."
+    ]
+  },
+  "crews": [
+    {
+      "id": "C1",
+      "name": "Crew 1",
+      "baseId": "west",
+      "truck": "Truck 1",
+      "lift": true,
+      "skills": [
+        "residential",
+        "commercial",
+        "solar",
+        "safety"
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Crew 2",
+      "baseId": "west",
+      "truck": "Truck 2",
+      "lift": false,
+      "skills": [
+        "residential",
+        "commercial",
+        "safety"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Crew 3",
+      "baseId": "west",
+      "truck": "Truck 3",
+      "lift": true,
+      "skills": [
+        "residential",
+        "commercial",
+        "solar",
+        "decorative"
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Crew 4",
+      "baseId": "east",
+      "truck": "Truck 4",
+      "lift": false,
+      "skills": [
+        "residential",
+        "commercial",
+        "decorative"
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Crew 5",
+      "baseId": "shop",
+      "truck": "Shop van",
+      "lift": false,
+      "skills": [
+        "automotive"
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "P01",
+      "name": "Ana Torres",
+      "crewId": "C1",
+      "baseId": "west",
+      "role": "lead",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P02",
+      "name": "Mike Doyle",
+      "crewId": "C1",
+      "baseId": "west",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P03",
+      "name": "Sam Pike",
+      "crewId": "C1",
+      "baseId": "west",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P04",
+      "name": "Pat Owens",
+      "crewId": "C2",
+      "baseId": "west",
+      "role": "lead",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P05",
+      "name": "Jordan Blake",
+      "crewId": "C2",
+      "baseId": "west",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P06",
+      "name": "Luis Herrera",
+      "crewId": "C2",
+      "baseId": "west",
+      "role": "installer",
+      "status": "out",
+      "note": "Out sick today"
+    },
+    {
+      "id": "P07",
+      "name": "Derek Vance",
+      "crewId": "C3",
+      "baseId": "west",
+      "role": "lead",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P08",
+      "name": "Nico Brandt",
+      "crewId": "C3",
+      "baseId": "west",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P09",
+      "name": "Owen Park",
+      "crewId": "C3",
+      "baseId": "west",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P10",
+      "name": "Tara Nguyen",
+      "crewId": "C4",
+      "baseId": "east",
+      "role": "lead",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P11",
+      "name": "Eli Warren",
+      "crewId": "C4",
+      "baseId": "east",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P12",
+      "name": "Ray Kowalski",
+      "crewId": "C5",
+      "baseId": "shop",
+      "role": "lead",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P13",
+      "name": "Hannah Lee",
+      "crewId": "C5",
+      "baseId": "shop",
+      "role": "installer",
+      "status": "available",
+      "note": ""
+    },
+    {
+      "id": "P14",
+      "name": "Grace Kim",
+      "crewId": null,
+      "baseId": "east",
+      "role": "floater",
+      "status": "available",
+      "note": "Floater, not assigned to a crew"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J-1048",
+      "client": "Ostrander residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 260,
+      "date": "2026-12-16",
+      "start": "06:30",
+      "end": "09:00",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1050",
+      "client": "Hartley residence",
+      "market": "residential",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 190,
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "DEC-GRAD-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1052",
+      "client": "Summit Credit Union",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 3800,
+      "date": "2026-12-16",
+      "start": "09:30",
+      "end": "16:00",
+      "baseId": "west",
+      "crewId": "C1",
+      "minCrew": 3,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": false,
+      "film": [
+        {
+          "sku": "SEC-14CL-60",
+          "rolls": 4
+        }
+      ],
+      "filmNeededBy": "2026-12-17",
+      "dayCount": 4,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": "Four-day install. Early site access is needed before Thursday's start."
+    },
+    {
+      "id": "J-1058",
+      "client": "Eastwood Library stairwell (return)",
+      "market": "commercial",
+      "product": "safety",
+      "install": "interior",
+      "sqft": 1400,
+      "date": "2026-12-16",
+      "start": "08:00",
+      "end": "14:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": true,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": "J-1038",
+      "carryOverTo": null,
+      "notes": "Needs a lift."
+    },
+    {
+      "id": "J-1051",
+      "client": "Corner Cafe storefront",
+      "market": "commercial",
+      "product": "solar",
+      "install": "exterior",
+      "sqft": 640,
+      "date": "2026-12-17",
+      "start": "08:00",
+      "end": "13:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-CER-50",
+          "rolls": 3
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1054",
+      "client": "Pine Ridge Office",
+      "market": "commercial",
+      "product": "decorative",
+      "install": "interior",
+      "sqft": 520,
+      "date": "2026-12-17",
+      "start": "10:00",
+      "end": "14:00",
+      "baseId": "east",
+      "crewId": "C4",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": true,
+      "siteAccessConfirmed": true,
+      "film": [
+        {
+          "sku": "DEC-FROST-30",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1055",
+      "client": "Mendez residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 330,
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C2",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-DYE-40",
+          "rolls": 2
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1056",
+      "client": "Kowal residence",
+      "market": "residential",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 280,
+      "date": "2026-12-18",
+      "start": "08:00",
+      "end": "12:00",
+      "baseId": "west",
+      "crewId": "C3",
+      "minCrew": 2,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "SOL-CER-50",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1047",
+      "client": "Ortiz SUV",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-19",
+      "start": "09:00",
+      "end": "11:00",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    },
+    {
+      "id": "J-1060",
+      "client": "Lee pickup",
+      "market": "automotive",
+      "product": "solar",
+      "install": "interior",
+      "sqft": 0,
+      "date": "2026-12-19",
+      "start": "13:00",
+      "end": "15:00",
+      "baseId": "shop",
+      "crewId": "C5",
+      "minCrew": 1,
+      "status": "scheduled",
+      "lift": false,
+      "siteAccessRequired": false,
+      "siteAccessConfirmed": null,
+      "film": [
+        {
+          "sku": "AUTO-CER70-40",
+          "rolls": 1
+        }
+      ],
+      "filmNeededBy": null,
+      "dayCount": 1,
+      "carryOverFrom": null,
+      "carryOverTo": null,
+      "notes": ""
+    }
+  ],
+  "skus": [
+    {
+      "sku": "SOL-DYE-40",
+      "name": "Dyed solar 40",
+      "line": "solar",
+      "onHand": 12,
+      "reorderPoint": 4
+    },
+    {
+      "sku": "SOL-CER-50",
+      "name": "Ceramic solar 50",
+      "line": "solar",
+      "onHand": 10,
+      "reorderPoint": 3
+    },
+    {
+      "sku": "SEC-4CL-60",
+      "name": "4 mil clear security 60",
+      "line": "safety",
+      "onHand": 6,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "SEC-8CL-60",
+      "name": "8 mil clear security 60",
+      "line": "safety",
+      "onHand": 4,
+      "reorderPoint": 3
+    },
+    {
+      "sku": "SEC-14CL-60",
+      "name": "14 mil clear security 60",
+      "line": "safety",
+      "onHand": 3,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "DEC-FROST-30",
+      "name": "Frosted privacy 30",
+      "line": "decorative",
+      "onHand": 5,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "DEC-GRAD-30",
+      "name": "Gradient decorative 30",
+      "line": "decorative",
+      "onHand": 3,
+      "reorderPoint": 1
+    },
+    {
+      "sku": "AUTO-CER70-40",
+      "name": "Automotive ceramic 70 (40 in)",
+      "line": "automotive",
+      "onHand": 1,
+      "reorderPoint": 1
+    }
+  ],
+  "quotes": [],
+  "callbacks": [],
+  "weather": {
+    "updatedAt": "2026-12-15T06:45:00-05:00",
+    "forecast": {
+      "west": [
+        {
+          "date": "2026-12-15",
+          "highF": 31,
+          "lowF": 22,
+          "condition": "Flurries"
+        },
+        {
+          "date": "2026-12-16",
+          "highF": 27,
+          "lowF": 15,
+          "condition": "Cloudy"
+        },
+        {
+          "date": "2026-12-17",
+          "highF": 19,
+          "lowF": 9,
+          "condition": "Clear"
+        },
+        {
+          "date": "2026-12-18",
+          "highF": 33,
+          "lowF": 21,
+          "condition": "Sunny"
+        },
+        {
+          "date": "2026-12-19",
+          "highF": 36,
+          "lowF": 25,
+          "condition": "Partly cloudy"
+        }
+      ],
+      "east": [
+        {
+          "date": "2026-12-15",
+          "highF": 29,
+          "lowF": 19,
+          "condition": "Snow showers"
+        },
+        {
+          "date": "2026-12-16",
+          "highF": 25,
+          "lowF": 12,
+          "condition": "Cloudy"
+        },
+        {
+          "date": "2026-12-17",
+          "highF": 21,
+          "lowF": 6,
+          "condition": "Clear"
+        },
+        {
+          "date": "2026-12-18",
+          "highF": 30,
+          "lowF": 18,
+          "condition": "Sunny"
+        },
+        {
+          "date": "2026-12-19",
+          "highF": 34,
+          "lowF": 22,
+          "condition": "Partly cloudy"
+        }
+      ]
+    }
+  }
+}

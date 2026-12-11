@@ -1,0 +1,88 @@
+{
+  "quotes": [
+    {
+      "id": "Q-3117",
+      "client": "Riverbend Office Tower",
+      "market": "commercial",
+      "line": "solar",
+      "amountUsd": 48600,
+      "sentOn": "2026-11-29",
+      "expiresOn": "2026-12-20",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3088",
+      "client": "Ridgeway Lofts",
+      "market": "commercial",
+      "line": "solar",
+      "amountUsd": 11900,
+      "sentOn": "2026-12-09",
+      "expiresOn": "2026-12-30",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3125",
+      "client": "Mill Street Shoe Co",
+      "market": "commercial",
+      "line": "safety",
+      "amountUsd": 9400,
+      "sentOn": "2026-12-05",
+      "expiresOn": "2026-12-22",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3102",
+      "client": "Eastbrook Clinic",
+      "market": "commercial",
+      "line": "decorative",
+      "amountUsd": 3200,
+      "sentOn": "2026-12-01",
+      "expiresOn": "2026-12-31",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3094",
+      "client": "Carver residence",
+      "market": "residential",
+      "line": "solar",
+      "amountUsd": 2600,
+      "sentOn": "2026-12-02",
+      "expiresOn": "2027-01-01",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3110",
+      "client": "Ahern residence",
+      "market": "residential",
+      "line": "decorative",
+      "amountUsd": 1800,
+      "sentOn": "2026-12-10",
+      "expiresOn": "2027-01-09",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    },
+    {
+      "id": "Q-3130",
+      "client": "Ruiz sedan (ceramic)",
+      "market": "automotive",
+      "line": "solar",
+      "amountUsd": 420,
+      "sentOn": "2026-12-14",
+      "expiresOn": "2027-01-13",
+      "status": "open",
+      "lastContactOn": null,
+      "followedUp": false
+    }
+  ]
+}

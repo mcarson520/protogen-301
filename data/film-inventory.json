@@ -1,0 +1,60 @@
+{
+  "skus": [
+    {
+      "sku": "SOL-DYE-40",
+      "name": "Dyed solar 40",
+      "line": "solar",
+      "onHand": 12,
+      "reorderPoint": 4
+    },
+    {
+      "sku": "SOL-CER-50",
+      "name": "Ceramic solar 50",
+      "line": "solar",
+      "onHand": 10,
+      "reorderPoint": 3
+    },
+    {
+      "sku": "SEC-4CL-60",
+      "name": "4 mil clear security 60",
+      "line": "safety",
+      "onHand": 6,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "SEC-8CL-60",
+      "name": "8 mil clear security 60",
+      "line": "safety",
+      "onHand": 4,
+      "reorderPoint": 3
+    },
+    {
+      "sku": "SEC-14CL-60",
+      "name": "14 mil clear security 60",
+      "line": "safety",
+      "onHand": 3,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "DEC-FROST-30",
+      "name": "Frosted privacy 30",
+      "line": "decorative",
+      "onHand": 5,
+      "reorderPoint": 2
+    },
+    {
+      "sku": "DEC-GRAD-30",
+      "name": "Gradient decorative 30",
+      "line": "decorative",
+      "onHand": 3,
+      "reorderPoint": 1
+    },
+    {
+      "sku": "AUTO-CER70-40",
+      "name": "Automotive ceramic 70 (40 in)",
+      "line": "automotive",
+      "onHand": 1,
+      "reorderPoint": 1
+    }
+  ]
+}

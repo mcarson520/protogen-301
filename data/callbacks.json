@@ -1,0 +1,48 @@
+{
+  "callbacks": [
+    {
+      "id": "CB-208",
+      "client": "Vasquez residence",
+      "baseId": "west",
+      "openedOn": "2026-12-04",
+      "issue": "Bubbling film at the bottom edge of the pane",
+      "status": "open",
+      "crewId": null,
+      "scheduledFor": null,
+      "closedOn": null
+    },
+    {
+      "id": "CB-211",
+      "client": "Bell residence",
+      "baseId": "west",
+      "openedOn": "2026-12-12",
+      "issue": "Scratch on film edge",
+      "status": "open",
+      "crewId": null,
+      "scheduledFor": null,
+      "closedOn": null
+    },
+    {
+      "id": "CB-205",
+      "client": "Harbor Bakery",
+      "baseId": "west",
+      "openedOn": "2026-12-09",
+      "issue": "Lifting corner on the front door glass",
+      "status": "scheduled",
+      "crewId": "C2",
+      "scheduledFor": "2026-12-16",
+      "closedOn": null
+    },
+    {
+      "id": "CB-199",
+      "client": "Oakes Dental",
+      "baseId": "west",
+      "openedOn": "2026-11-24",
+      "issue": "Edge peel on operatory window",
+      "status": "closed",
+      "crewId": "C2",
+      "scheduledFor": "2026-11-26",
+      "closedOn": "2026-11-30"
+    }
+  ]
+}

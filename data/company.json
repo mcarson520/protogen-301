@@ -1,0 +1,35 @@
+{
+  "name": "Harbor & Pine Window Film",
+  "tagline": "Window film and glass coatings across West Michigan and the east side",
+  "demoNow": "2026-12-15T06:45:00-05:00",
+  "bases": [
+    {
+      "id": "west",
+      "name": "West Michigan base"
+    },
+    {
+      "id": "east",
+      "name": "East side base"
+    },
+    {
+      "id": "shop",
+      "name": "Shop and warehouse"
+    }
+  ],
+  "thresholds": {
+    "callbackTargetDays": 7,
+    "bigQuoteUsd": 10000,
+    "quoteNoResponseDays": 10,
+    "quoteExpiryWarningDays": 5,
+    "earlyStartTime": "07:00",
+    "exteriorMinGlassTempF": 40
+  },
+  "assumptions": [
+    "[CHECK] Exterior minimum glass temperature is assumed to be 40\u00b0F.",
+    "[CHECK] Callback target is assumed to be 7 days.",
+    "[CHECK] A big quote is assumed to be $10,000 or more.",
+    "[CHECK] Reorder points per film SKU are assumed, not confirmed.",
+    "[CHECK] Whether the morning check happens on desktop or phone is open.",
+    "[CHECK] Number of people per site is assumed."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-12-15T06:45:00-05:00",
+  "forecast": {
+    "west": [
+      {
+        "date": "2026-12-15",
+        "highF": 31,
+        "lowF": 22,
+        "condition": "Flurries"
+      },
+      {
+        "date": "2026-12-16",
+        "highF": 27,
+        "lowF": 15,
+        "condition": "Cloudy"
+      },
+      {
+        "date": "2026-12-17",
+        "highF": 19,
+        "lowF": 9,
+        "condition": "Clear"
+      },
+      {
+        "date": "2026-12-18",
+        "highF": 33,
+        "lowF": 21,
+        "condition": "Sunny"
+      },
+      {
+        "date": "2026-12-19",
+        "highF": 36,
+        "lowF": 25,
+        "condition": "Partly cloudy"
+      }
+    ],
+    "east": [
+      {
+        "date": "2026-12-15",
+        "highF": 29,
+        "lowF": 19,
+        "condition": "Snow showers"
+      },
+      {
+        "date": "2026-12-16",
+        "highF": 25,
+        "lowF": 12,
+        "condition": "Cloudy"
+      },
+      {
+        "date": "2026-12-17",
+        "highF": 21,
+        "lowF": 6,
+        "condition": "Clear"
+      },
+      {
+        "date": "2026-12-18",
+        "highF": 30,
+        "lowF": 18,
+        "condition": "Sunny"
+      },
+      {
+        "date": "2026-12-19",
+        "highF": 34,
+        "lowF": 22,
+        "condition": "Partly cloudy"
+      }
+    ]
+  }
+}
