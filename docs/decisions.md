@@ -33,3 +33,13 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 - `?scenario=empty` loads `scenario-empty.json`.
 - Demo edits are stored per record in localStorage under `morning-ops-board:demo-edits` and merged over the loaded data. "Reset demo" clears them.
 - A failed load shows a plain-language error with Retry.
+
+## Design direction
+
+- Vuetify 3 (3.13.8). Global defaults set rounded corners on cards, sheets, and alerts (xl), and pill buttons, in [vuetify.ts](../src/plugins/vuetify.ts).
+- Cards and tables have soft shadows. Clickable cards lift on hover with a teal glow. Buttons press down slightly on click.
+- Hover and press motion is turned off when the user prefers reduced motion.
+- Today's top row shows three KPIs only: Jobs today, Open callbacks, and Quotes to chase. Each has a plain-language hint. Blockers, warnings, and heads-ups stay in Act now, where each one has its own label and explanation.
+- Open callbacks counts every callback that is not closed, including scheduled ones. The hint counts open callbacks past the 7-day target.
+- On phones (under 768px), the KPI strip scrolls sideways with snap points, per brief §9.
+- Callbacks carry a market tag (residential, commercial, automotive), which drives the Callbacks market filter. People and Film are not filtered by market.

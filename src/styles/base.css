@@ -6,6 +6,77 @@
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
+.v-main {
+  background: linear-gradient(180deg, #DDEDED 0, #F4F8F8 320px);
+}
+
+.v-app-bar {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(16, 42, 48, 0.08), 0 6px 20px -12px rgba(16, 42, 48, 0.25);
+}
+
+.v-card,
+.v-sheet,
+.v-table {
+  box-shadow: 0 1px 2px rgba(16, 42, 48, 0.06), 0 8px 24px -10px rgba(16, 42, 48, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.v-table {
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.lift:hover,
+a.v-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 2px 4px rgba(16, 42, 48, 0.08), 0 18px 36px -12px rgba(0, 97, 107, 0.35);
+}
+
+.v-btn {
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.v-btn:hover {
+  box-shadow: 0 6px 16px -6px rgba(0, 97, 107, 0.45);
+}
+
+.v-btn:active {
+  transform: scale(0.97);
+}
+
+.kpi-strip {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+@media (max-width: 767px) {
+  .kpi-strip {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .kpi-strip > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-card,
+  .v-btn,
+  .lift:hover,
+  a.v-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
 .v-btn,
 .v-list-item {
   min-height: 44px;

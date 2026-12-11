@@ -3,6 +3,12 @@ import { createVuetify } from 'vuetify'
 import { colors } from '../theme/tokens'
 
 export default createVuetify({
+  defaults: {
+    VCard: { rounded: 'xl' },
+    VSheet: { rounded: 'xl' },
+    VAlert: { rounded: 'xl' },
+    VBtn: { rounded: 'pill' },
+  },
   theme: {
     defaultTheme: 'clearGlass',
     themes: {

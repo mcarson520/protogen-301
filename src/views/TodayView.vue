@@ -4,24 +4,23 @@
       Today · {{ formatDate(view.today) }}
     </h1>
 
-    <div class="kpi-strip d-flex flex-wrap ga-3 mb-6">
-      <v-sheet
+    <div class="kpi-strip mb-8">
+      <v-card
         v-for="kpi in view.kpis"
         :key="kpi.label"
-        class="pa-3 rounded"
-        border
-        min-width="150"
+        :to="kpi.to"
+        class="kpi-card lift pa-5"
       >
-        <div class="text-body-2">
+        <div class="text-overline text-medium-emphasis">
           {{ kpi.label }}
         </div>
-        <div
-          class="text-h5 num"
-          :style="kpi.color ? { color: kpi.color } : undefined"
-        >
+        <div class="text-h3 num font-weight-bold my-1">
           {{ kpi.value }}
         </div>
-      </v-sheet>
+        <div class="text-body-2 text-medium-emphasis">
+          {{ kpi.hint }}
+        </div>
+      </v-card>
     </div>
 
     <section
@@ -44,8 +43,8 @@
       <v-card
         v-for="flag in view.flags"
         :key="flag.id"
-        class="mb-3"
-        variant="outlined"
+        class="mb-4 lift"
+        :style="{ borderInlineStart: `6px solid ${SEVERITY_COLOR[flag.severity]}` }"
       >
         <v-card-item>
           <div class="d-flex align-center flex-wrap ga-2 mb-1">
@@ -363,9 +362,10 @@ const view = computed(() => {
       .sort()[0] ?? null
 
   const jobsStaffed = jobRows.filter((r) => !r.unassigned && r.available >= r.job.minCrew).length
-  const blockers = flags.filter((f) => f.severity === 'blocker').length
-  const warnings = flags.filter((f) => f.severity === 'warning').length
-  const headsUp = flags.filter((f) => f.severity === 'headsUp').length
+  const callbacksOverdue = callbacks.filter((c) => c.status === 'open' && c.daysOpen > d.company.thresholds.callbackTargetDays).length
+  const quotesExpiring = quotes.filter(
+    (q) => daysBetween(today, q.expiresOn) <= d.company.thresholds.quoteExpiryWarningDays,
+  ).length
 
   return {
     today,
@@ -382,13 +382,24 @@ const view = computed(() => {
     quotes,
     outPeople: d.people.filter((p) => p.status === 'out'),
     kpis: [
-      { label: 'Jobs today', value: jobsToday.length, color: undefined },
-      { label: 'Jobs fully staffed', value: `${jobsStaffed} of ${jobsToday.length}`, color: undefined },
-      { label: 'Blockers', value: blockers, color: blockers ? SEVERITY_COLOR.blocker : undefined },
-      { label: 'Warnings', value: warnings, color: warnings ? SEVERITY_COLOR.warning : undefined },
-      { label: 'Heads-up', value: headsUp, color: undefined },
-      { label: 'Open callbacks', value: callbacks.length, color: undefined },
-      { label: 'Quotes to chase', value: quotes.length, color: undefined },
+      {
+        label: 'Jobs today',
+        value: jobsToday.length,
+        hint: `${jobsStaffed} of ${jobsToday.length} fully staffed`,
+        to: '/schedule',
+      },
+      {
+        label: 'Open callbacks',
+        value: callbacks.length,
+        hint: `${callbacksOverdue} past the ${d.company.thresholds.callbackTargetDays}-day target`,
+        to: '/callbacks',
+      },
+      {
+        label: 'Quotes to chase',
+        value: quotes.length,
+        hint: `${quotesExpiring} expiring within ${d.company.thresholds.quoteExpiryWarningDays} days`,
+        to: '/quotes',
+      },
     ],
   }
 })
