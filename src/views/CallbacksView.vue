@@ -88,6 +88,7 @@
 import { computed, reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDemoData } from '../data/useDemoData'
+import { inMarket } from '../composables/useMarketFilter'
 import { daysBetween } from '../utils/dates'
 
 const { data, updateRecord } = useDemoData()
@@ -118,7 +119,7 @@ const view = computed(() => {
   const today = d.company.demoNow.slice(0, 10)
   const target = d.company.thresholds.callbackTargetDays
   const rows = d.callbacks
-    .filter((c) => c.status !== 'closed')
+    .filter((c) => c.status !== 'closed' && inMarket(c.market))
     .map((c) => {
       const daysOpen = daysBetween(c.openedOn, today)
       drafts[c.id] ??= { crewId: c.crewId, date: c.scheduledFor ?? '' }

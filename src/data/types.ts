@@ -99,6 +99,7 @@ export interface Callback {
   id: string
   client: string
   baseId: string
+  market: Market
   openedOn: string
   issue: string
   status: 'open' | 'scheduled' | 'closed'

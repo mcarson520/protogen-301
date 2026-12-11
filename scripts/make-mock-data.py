@@ -186,13 +186,13 @@ quotes = {
 
 callbacks = {
     "callbacks": [
-        {"id": "CB-208", "client": "Vasquez residence", "baseId": "west", "openedOn": d(-11), "issue": "Bubbling film at the bottom edge of the pane",
+        {"id": "CB-208", "client": "Vasquez residence", "baseId": "west", "market": "residential", "openedOn": d(-11), "issue": "Bubbling film at the bottom edge of the pane",
          "status": "open", "crewId": None, "scheduledFor": None, "closedOn": None},
-        {"id": "CB-211", "client": "Bell residence", "baseId": "west", "openedOn": d(-3), "issue": "Scratch on film edge",
+        {"id": "CB-211", "client": "Bell residence", "baseId": "west", "market": "residential", "openedOn": d(-3), "issue": "Scratch on film edge",
          "status": "open", "crewId": None, "scheduledFor": None, "closedOn": None},
-        {"id": "CB-205", "client": "Harbor Bakery", "baseId": "west", "openedOn": d(-6), "issue": "Lifting corner on the front door glass",
+        {"id": "CB-205", "client": "Harbor Bakery", "baseId": "west", "market": "commercial", "openedOn": d(-6), "issue": "Lifting corner on the front door glass",
          "status": "scheduled", "crewId": "C2", "scheduledFor": d(1), "closedOn": None},
-        {"id": "CB-199", "client": "Oakes Dental", "baseId": "west", "openedOn": d(-21), "issue": "Edge peel on operatory window",
+        {"id": "CB-199", "client": "Oakes Dental", "baseId": "west", "market": "commercial", "openedOn": d(-21), "issue": "Edge peel on operatory window",
          "status": "closed", "crewId": "C2", "scheduledFor": d(-19), "closedOn": d(-15)},
     ]
 }
