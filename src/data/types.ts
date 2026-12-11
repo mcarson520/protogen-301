@@ -65,6 +65,9 @@ export interface Job {
   siteAccessRequired: boolean
   siteAccessConfirmed: boolean | null
   film: JobFilm[]
+  materialCostUsd: number
+  laborCostUsd: number
+  markupUsd: number
   filmNeededBy: string | null
   dayCount: number
   carryOverFrom: string | null

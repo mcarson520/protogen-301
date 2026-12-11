@@ -9,7 +9,7 @@ import QuotesView from '../views/QuotesView.vue'
 export const navItems = [
   { path: '/', title: 'Today' },
   { path: '/schedule', title: 'Schedule' },
-  { path: '/jobs', title: 'Jobs' },
+  { path: '/jobs', title: 'All jobs' },
   { path: '/people', title: 'People' },
   { path: '/inventory', title: 'Film inventory' },
   { path: '/callbacks', title: 'Callbacks' },

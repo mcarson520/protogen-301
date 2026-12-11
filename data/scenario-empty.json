@@ -225,6 +225,9 @@
   "jobs": [
     {
       "id": "J-1048",
+      "materialCostUsd": 180,
+      "laborCostUsd": 550,
+      "markupUsd": 180,
       "client": "Ostrander residence",
       "market": "residential",
       "product": "solar",
@@ -254,6 +257,9 @@
     },
     {
       "id": "J-1050",
+      "materialCostUsd": 150,
+      "laborCostUsd": 440,
+      "markupUsd": 150,
       "client": "Hartley residence",
       "market": "residential",
       "product": "decorative",
@@ -283,6 +289,9 @@
     },
     {
       "id": "J-1052",
+      "materialCostUsd": 1200,
+      "laborCostUsd": 26400,
+      "markupUsd": 6900,
       "client": "Summit Credit Union",
       "market": "commercial",
       "product": "safety",
@@ -312,6 +321,9 @@
     },
     {
       "id": "J-1058",
+      "materialCostUsd": 0,
+      "laborCostUsd": 1760,
+      "markupUsd": 440,
       "client": "Eastwood Library stairwell (return)",
       "market": "commercial",
       "product": "safety",
@@ -336,6 +348,9 @@
     },
     {
       "id": "J-1051",
+      "materialCostUsd": 780,
+      "laborCostUsd": 880,
+      "markupUsd": 415,
       "client": "Corner Cafe storefront",
       "market": "commercial",
       "product": "solar",
@@ -365,6 +380,9 @@
     },
     {
       "id": "J-1054",
+      "materialCostUsd": 140,
+      "laborCostUsd": 770,
+      "markupUsd": 230,
       "client": "Pine Ridge Office",
       "market": "commercial",
       "product": "decorative",
@@ -394,6 +412,9 @@
     },
     {
       "id": "J-1055",
+      "materialCostUsd": 360,
+      "laborCostUsd": 550,
+      "markupUsd": 230,
       "client": "Mendez residence",
       "market": "residential",
       "product": "solar",
@@ -423,6 +444,9 @@
     },
     {
       "id": "J-1056",
+      "materialCostUsd": 260,
+      "laborCostUsd": 550,
+      "markupUsd": 200,
       "client": "Kowal residence",
       "market": "residential",
       "product": "solar",
