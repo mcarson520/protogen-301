@@ -91,9 +91,7 @@
       "baseId": "shop",
       "truck": "Shop van",
       "lift": false,
-      "skills": [
-        "automotive"
-      ]
+      "skills": []
     }
   ],
   "people": [
@@ -451,64 +449,6 @@
       "carryOverFrom": null,
       "carryOverTo": null,
       "notes": ""
-    },
-    {
-      "id": "J-1047",
-      "client": "Ortiz SUV",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-19",
-      "start": "09:00",
-      "end": "11:00",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1060",
-      "client": "Lee pickup",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-19",
-      "start": "13:00",
-      "end": "15:00",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
     }
   ],
   "skus": [
@@ -559,13 +499,6 @@
       "name": "Gradient decorative 30",
       "line": "decorative",
       "onHand": 3,
-      "reorderPoint": 1
-    },
-    {
-      "sku": "AUTO-CER70-40",
-      "name": "Automotive ceramic 70 (40 in)",
-      "line": "automotive",
-      "onHand": 1,
       "reorderPoint": 1
     }
   ],

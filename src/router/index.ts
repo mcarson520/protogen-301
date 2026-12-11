@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import JobsView from '../views/JobsView.vue'
+import ScheduleView from '../views/ScheduleView.vue'
 import PeopleView from '../views/PeopleView.vue'
 import InventoryView from '../views/InventoryView.vue'
 import CallbacksView from '../views/CallbacksView.vue'
@@ -7,6 +8,7 @@ import QuotesView from '../views/QuotesView.vue'
 
 export const navItems = [
   { path: '/', title: 'Today' },
+  { path: '/schedule', title: 'Schedule' },
   { path: '/jobs', title: 'Jobs' },
   { path: '/people', title: 'People' },
   { path: '/inventory', title: 'Film inventory' },
@@ -23,7 +25,7 @@ export const router = createRouter({
       component: () => import('../views/TodayView.vue'),
     },
     { path: '/jobs', name: 'Jobs', component: JobsView },
-    { path: '/schedule', redirect: '/jobs' },
+    { path: '/schedule', name: 'Schedule', component: ScheduleView },
     { path: '/people', name: 'People', component: PeopleView },
     { path: '/inventory', name: 'Film inventory', component: InventoryView },
     { path: '/callbacks', name: 'Callbacks', component: CallbacksView },

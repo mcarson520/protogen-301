@@ -48,13 +48,6 @@
       "line": "decorative",
       "onHand": 3,
       "reorderPoint": 1
-    },
-    {
-      "sku": "AUTO-CER70-40",
-      "name": "Automotive ceramic 70 (40 in)",
-      "line": "automotive",
-      "onHand": 1,
-      "reorderPoint": 1
     }
   ]
 }

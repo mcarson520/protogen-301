@@ -56,9 +56,7 @@
       "baseId": "shop",
       "truck": "Shop van",
       "lift": false,
-      "skills": [
-        "automotive"
-      ]
+      "skills": []
     }
   ],
   "people": [

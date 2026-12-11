@@ -71,18 +71,6 @@
       "status": "open",
       "lastContactOn": null,
       "followedUp": false
-    },
-    {
-      "id": "Q-3130",
-      "client": "Ruiz sedan (ceramic)",
-      "market": "automotive",
-      "line": "solar",
-      "amountUsd": 420,
-      "sentOn": "2026-12-14",
-      "expiresOn": "2027-01-13",
-      "status": "open",
-      "lastContactOn": null,
-      "followedUp": false
     }
   ]
 }

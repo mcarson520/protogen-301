@@ -1,5 +1,5 @@
-export type Market = 'residential' | 'commercial' | 'automotive'
-export type Line = 'solar' | 'safety' | 'decorative' | 'automotive'
+export type Market = 'residential' | 'commercial'
+export type Line = 'solar' | 'safety' | 'decorative'
 export type JobStatus = 'scheduled' | 'partial' | 'done'
 
 export interface Base {

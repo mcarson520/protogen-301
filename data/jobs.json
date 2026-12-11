@@ -30,35 +30,6 @@
       "notes": ""
     },
     {
-      "id": "J-1037",
-      "client": "Ruiz sedan",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-14",
-      "start": "09:00",
-      "end": "11:00",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "done",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
       "id": "J-1038",
       "client": "Eastwood Library stairwell",
       "market": "commercial",
@@ -197,35 +168,6 @@
       "carryOverFrom": null,
       "carryOverTo": null,
       "notes": "Security film on entry glass."
-    },
-    {
-      "id": "J-1043",
-      "client": "Marsh sedan",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-15",
-      "start": "09:00",
-      "end": "10:30",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
     },
     {
       "id": "J-1044",
@@ -532,64 +474,6 @@
       "film": [
         {
           "sku": "SOL-CER-50",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1047",
-      "client": "Ortiz SUV",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-19",
-      "start": "09:00",
-      "end": "11:00",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
-          "rolls": 1
-        }
-      ],
-      "filmNeededBy": null,
-      "dayCount": 1,
-      "carryOverFrom": null,
-      "carryOverTo": null,
-      "notes": ""
-    },
-    {
-      "id": "J-1060",
-      "client": "Lee pickup",
-      "market": "automotive",
-      "product": "solar",
-      "install": "interior",
-      "sqft": 0,
-      "date": "2026-12-19",
-      "start": "13:00",
-      "end": "15:00",
-      "baseId": "shop",
-      "crewId": "C5",
-      "minCrew": 1,
-      "status": "scheduled",
-      "lift": false,
-      "siteAccessRequired": false,
-      "siteAccessConfirmed": null,
-      "film": [
-        {
-          "sku": "AUTO-CER70-40",
           "rolls": 1
         }
       ],
