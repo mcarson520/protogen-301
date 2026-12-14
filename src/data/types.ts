@@ -97,6 +97,7 @@ export interface Quote {
 
 export interface Callback {
   id: string
+  originalJobId: string
   client: string
   baseId: string
   market: Market

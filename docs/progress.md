@@ -1,5 +1,15 @@
 # Progress log
 
+## Dec 14 — Four tabs and job stages
+- Nav is now Today, Schedule, All jobs, Film inventory (desktop tabs and phone bottom nav, no More menu).
+- Removed the People, Quotes and Callbacks pages. /people, /quotes and /callbacks redirect to All jobs with the matching filter.
+- Every job has a stage. Quotes became jobs at the Quote stage. Callbacks link to their job with `originalJobId`. Added 18 historical done jobs and two sold jobs with no date or person.
+- All jobs rebuilt: quick views with counts, URL-synced filters, a table on desktop and cards on phones, a full-screen filter sheet on phones, and empty states with Clear filters. Added a job detail page with Assign, quote, and callbacks.
+- Today's This-week tiles and Today blockers link to the matching filtered view or job page. The Schedule assign dialog has an Open job link.
+- Checked in the browser: four tabs, redirects, callback quick view, job detail, empty state, the 375px filter sheet, and Today links. Fixed the sheet's "Show results" button, which had stretched into a circle.
+- Lint, 37 tests, and build pass. Not committed.
+- Open: callback issue-type chart needs a home. Confirmed means siteAccessConfirmed. Leads can't be assigned from the detail page yet.
+
 ## Dec 14 — Simplified Today page
 - Act now is a tinted panel with Blockers and "Who needs what" side by side (stacked on phones, 44px rows, action text wraps).
 - Renamed "People and jobs" to "Today's jobs" and moved it under Act now. Then This week, then Film to pull for tomorrow at full width.

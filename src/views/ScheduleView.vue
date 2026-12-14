@@ -113,6 +113,12 @@
           <v-spacer />
           <v-btn
             variant="text"
+            :to="`/jobs/${selected.job.id}`"
+          >
+            Open job
+          </v-btn>
+          <v-btn
+            variant="text"
             @click="selectedId = null"
           >
             Close

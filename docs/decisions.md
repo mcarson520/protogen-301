@@ -57,8 +57,15 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 
 - **People, not crews.** Staffing is 1–2 people per site with an on-call pool. Jobs are assigned to individual people. Full notes in [industry-expert-notes.md](industry-expert-notes.md).
 - **Personal requests are separate from flags.** "Who needs what" (owner, regional manager, office manager) sits in its own box beside Blockers in Act now, and is never a job flag. It shows only asks due today or tomorrow, with a Done button. Done is saved in the browser, and Reset demo clears it. Sender names and roles are fictional, and each ask has a due time.
-- **Today is short on purpose.** Today shows Act now, Today's jobs, This week, and tomorrow's film. Callbacks and quotes to chase stay on their own pages.
+- **Today is short on purpose.** Today shows Act now, Today's jobs, This week, and tomorrow's film. Callbacks and quotes to chase live in All jobs.
 - **Exterior cold rule is below freezing (32°F).** Interior glass that can frost (sunrooms, storefronts, unheated rooms) is a warning.
 - **Film pull list uses need, have, box** for tomorrow's jobs, with the jobs that need each film.
 - **Callbacks track issue type** (bubbles, edge lift, haze/curing, dust under film, peeling, scratch) and show a chart by type.
-- **Navigation:** Today, Calendar, People, Film inventory, Callbacks, Quotes & sales. This is the brief's list. The app still has All jobs in the nav, which is open.
+- **Navigation (v3.7):** Today, Schedule, All jobs, Film inventory. People, Quotes and Callbacks pages were removed. Their old links redirect to All jobs with the matching filter. See the job-stage decision below.
+
+## Job stages and All jobs (Dec 14)
+
+- **Every job moves through stages:** Lead, Quote, Sold, Scheduled, Done, with Callback as a badge on the original job. **Why:** the ops manager thinks in jobs. Quotes and callbacks are moments in a job's life, not separate things. Callbacks stay linked to their job through `originalJobId`.
+- **Quick views are the main way in.** All jobs has All, Quotes to chase, Sold not scheduled, Unassigned, and Open callbacks. Filters live in the URL so links and the back button work.
+- **Open:** the callback issue-type chart lost its page and needs a new home.
+

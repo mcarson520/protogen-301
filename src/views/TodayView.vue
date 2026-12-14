@@ -204,7 +204,7 @@
 
       <div class="kpi-strip mb-8">
         <v-card
-          :to="'/quotes'"
+          :to="{ path: '/jobs', query: { stage: 'lead' } }"
           class="kpi-card lift pa-5"
         >
           <div class="text-overline text-medium-emphasis">
@@ -219,7 +219,7 @@
         </v-card>
 
         <v-card
-          :to="'/quotes'"
+          :to="{ path: '/jobs', query: { stage: 'quote' } }"
           class="kpi-card lift pa-5"
         >
           <div class="text-overline text-medium-emphasis">
@@ -234,7 +234,7 @@
         </v-card>
 
         <v-card
-          :to="'/quotes'"
+          :to="{ path: '/jobs', query: { stage: 'sold' } }"
           class="kpi-card lift pa-5"
         >
           <div class="text-overline text-medium-emphasis">
@@ -381,7 +381,7 @@ function barHeight(count: number): string {
 }
 
 function flagLink(flag: Flag) {
-  return { path: `/${flag.target.page}`, query: { id: flag.target.id } }
+  return flag.target.page === 'jobs' ? `/jobs/${flag.target.id}` : { path: '/inventory', query: { id: flag.target.id } }
 }
 
 const blockerRows = computed(() => {

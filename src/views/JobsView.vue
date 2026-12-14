@@ -1,288 +1,392 @@
 <template>
   <div v-if="data">
-    <div class="d-flex flex-wrap align-center justify-space-between ga-3 mb-4">
-      <div>
-        <h1 class="text-h5">
-          All jobs
-        </h1>
-        <div class="text-body-2 text-medium-emphasis">
-          {{ rows.length }} of {{ data.jobs.length }} jobs
-        </div>
+    <div class="mb-3">
+      <h1 class="text-h5">
+        All jobs
+      </h1>
+      <div class="text-body-2 text-medium-emphasis">
+        Showing {{ rows.length }} of {{ items.length }} jobs, quotes and leads
       </div>
-      <v-btn-toggle
-        v-model="market"
-        mandatory
-        density="comfortable"
-        variant="outlined"
-        divided
-        aria-label="Market filter"
+    </div>
+
+    <div
+      class="quick-views mb-4"
+      role="group"
+      aria-label="Quick views"
+    >
+      <v-btn
+        v-for="view in QUICK_VIEWS"
+        :key="view"
+        class="quick-view"
+        min-height="44"
+        :variant="filters.view === view ? 'flat' : 'outlined'"
+        :color="filters.view === view ? 'primary' : undefined"
+        :aria-pressed="filters.view === view ? 'true' : 'false'"
+        @click="setParam('view', view)"
       >
-        <v-btn
-          v-for="(label, value) in MARKET_LABELS"
-          :key="value"
-          :value="value"
-          :text="label"
-        />
-      </v-btn-toggle>
+        {{ QUICK_VIEW_TITLE[view] }} · {{ counts[view] }}
+      </v-btn>
     </div>
 
     <v-card
+      v-if="!isPhone"
       class="pa-4 mb-4"
       rounded="xl"
     >
-      <div class="filter-grid">
-        <v-text-field
-          v-model="search"
-          class="filter-search"
-          label="Search job ID, client, person, or notes"
-          density="compact"
-          variant="outlined"
-          hide-details
-          clearable
-        />
-        <v-select
-          v-model="status"
-          :items="STATUS_ITEMS"
-          label="Status"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="dateFrom"
-          type="date"
-          label="Date from"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="dateTo"
-          type="date"
-          label="Date to"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="sqFtMin"
-          type="number"
-          label="Min sq ft"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="sqFtMax"
-          type="number"
-          label="Max sq ft"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="totalMin"
-          type="number"
-          label="Min total billed ($)"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-text-field
-          v-model="totalMax"
-          type="number"
-          label="Max total billed ($)"
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-        <v-select
-          v-model="films"
-          class="filter-film"
-          :items="filmItems"
-          label="Film used"
-          multiple
-          chips
-          closable-chips
-          density="compact"
-          variant="outlined"
-          hide-details
-        />
-      </div>
-      <div class="d-flex justify-end mt-2">
-        <v-btn
-          variant="text"
-          @click="clearFilters"
-        >
-          Clear all filters
-        </v-btn>
-      </div>
+      <JobFilters
+        v-bind="filterProps"
+        :people="data.people"
+        @set="onSet"
+      />
     </v-card>
 
-    <v-data-table
-      :headers="HEADERS"
-      :items="rows"
-      item-value="id"
-      :sort-by="[{ key: 'date', order: 'desc' }]"
-      :items-per-page="25"
-      density="comfortable"
-      hover
-      no-data-text="No jobs match these filters"
+    <div
+      v-else
+      class="mb-4"
     >
-      <template #[`item.date`]="{ item }">
-        {{ item.date ? formatDay(item.date) : 'No date yet' }}
-      </template>
-      <template #[`item.client`]="{ item }">
-        <div class="font-weight-medium">
-          {{ item.client }}
-        </div>
-        <div class="text-caption text-medium-emphasis">
-          {{ item.id }}
-        </div>
-      </template>
-      <template #[`item.market`]="{ item }">
-        {{ MARKET_LABELS[item.market] }}
-      </template>
-      <template #[`item.total`]="{ item }">
-        {{ money(item.total) }}
-      </template>
-      <template #[`item.status`]="{ item }">
-        <v-chip
-          size="small"
-          label
-          :color="STATUS_COLOR[item.status]"
-          :variant="item.status === 'done' ? 'outlined' : 'flat'"
+      <v-btn
+        block
+        variant="outlined"
+        min-height="44"
+        @click="sheetOpen = true"
+      >
+        Filters{{ activeFilterCount ? ` (${activeFilterCount})` : '' }}
+      </v-btn>
+      <v-dialog
+        v-model="sheetOpen"
+        fullscreen
+      >
+        <v-card class="pa-4">
+          <div class="d-flex align-center justify-space-between mb-4">
+            <h2 class="text-h6">
+              Filters
+            </h2>
+            <v-btn
+              variant="text"
+              min-height="44"
+              @click="sheetOpen = false"
+            >
+              Close
+            </v-btn>
+          </div>
+          <JobFilters
+            v-bind="filterProps"
+            :people="data.people"
+            @set="onSet"
+          />
+          <v-btn
+            block
+            color="primary"
+            class="mt-6 flex-grow-0"
+            min-height="44"
+            @click="sheetOpen = false"
+          >
+            Show {{ rows.length }} {{ rows.length === 1 ? 'result' : 'results' }}
+          </v-btn>
+        </v-card>
+      </v-dialog>
+    </div>
+
+    <v-card
+      v-if="rows.length === 0"
+      class="pa-6 text-center"
+      rounded="xl"
+    >
+      <h2 class="text-h6 mb-1">
+        {{ EMPTY_TITLE[filters.view] }}
+      </h2>
+      <p class="text-body-2 text-medium-emphasis mb-4">
+        Nothing matches the current filters.
+      </p>
+      <v-btn
+        variant="outlined"
+        min-height="44"
+        @click="clearFilters"
+      >
+        Clear filters
+      </v-btn>
+    </v-card>
+
+    <v-table
+      v-else-if="!isPhone"
+      class="job-table bg-surface"
+      density="comfortable"
+    >
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Stage</th>
+          <th>Date and time</th>
+          <th>People</th>
+          <th class="text-right">
+            Value
+          </th>
+          <th>Badges</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          v-for="item in rows"
+          :key="item.key"
+          class="job-row"
+          tabindex="0"
+          @click="open(item)"
+          @keydown.enter="open(item)"
         >
-          {{ STATUS_LABEL[item.status] }}
-        </v-chip>
-      </template>
-    </v-data-table>
+          <td>
+            <div class="font-weight-medium">
+              {{ item.client }}
+            </div>
+            <div class="text-caption text-medium-emphasis">
+              {{ item.key }}
+            </div>
+          </td>
+          <td>
+            <v-chip
+              size="small"
+              label
+              :color="STAGE_COLOR[item.stage]"
+            >
+              {{ STAGE_TITLE[item.stage] }}
+            </v-chip>
+          </td>
+          <td>{{ dateLabel(item) }}</td>
+          <td>{{ peopleLabel(item) }}</td>
+          <td class="text-right">
+            {{ valueLabel(item) }}
+          </td>
+          <td>
+            <div class="d-flex flex-wrap ga-1">
+              <v-chip
+                v-for="badge in badgesFor(item)"
+                :key="badge.label"
+                size="small"
+                variant="tonal"
+                label
+                :color="badge.color"
+              >
+                {{ badge.label }}
+              </v-chip>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </v-table>
+
+    <div
+      v-else
+      class="d-flex flex-column ga-3"
+    >
+      <v-card
+        v-for="item in rows"
+        :key="item.key"
+        link
+        class="pa-4"
+        @click="open(item)"
+      >
+        <div class="d-flex justify-space-between align-start ga-2">
+          <div class="font-weight-medium">
+            {{ item.client }}
+          </div>
+          <v-chip
+            size="small"
+            label
+            :color="STAGE_COLOR[item.stage]"
+          >
+            {{ STAGE_TITLE[item.stage] }}
+          </v-chip>
+        </div>
+        <div class="text-body-2 mt-1">
+          {{ dateLabel(item) }}
+        </div>
+        <div class="text-body-2 text-medium-emphasis">
+          {{ peopleLabel(item) }} · {{ valueLabel(item) }}
+        </div>
+        <div
+          v-if="badgesFor(item).length"
+          class="d-flex flex-wrap ga-1 mt-2"
+        >
+          <v-chip
+            v-for="badge in badgesFor(item)"
+            :key="badge.label"
+            size="small"
+            variant="tonal"
+            label
+            :color="badge.color"
+          >
+            {{ badge.label }}
+          </v-chip>
+        </div>
+      </v-card>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useDisplay } from 'vuetify'
+import JobFilters from '../components/JobFilters.vue'
 import { useDemoData } from '../data/useDemoData'
-import type { JobStatus } from '../data/types'
-import { matchesMarket, MARKET_LABELS, type MarketChoice } from '../composables/useMarketFilter'
+import {
+  applyFilters,
+  buildPipeline,
+  countViews,
+  QUICK_VIEWS,
+  QUICK_VIEW_TITLE,
+  STAGES,
+  STAGE_TITLE,
+  type DateRange,
+  type Filters,
+  type PipelineItem,
+  type QuickView,
+  type Stage,
+} from '../data/pipeline'
+import type { MarketChoice } from '../composables/useMarketFilter'
 import { formatDay } from '../utils/dates'
 
 const { data } = useDemoData()
 const route = useRoute()
+const router = useRouter()
+const { width } = useDisplay()
+const isPhone = computed(() => width.value < 768)
+const sheetOpen = ref(false)
 
-const market = ref<MarketChoice>('all')
-const search = ref(typeof route.query.id === 'string' ? route.query.id : '')
-const status = ref<'all' | 'open' | 'closed'>('all')
-const dateFrom = ref('')
-const dateTo = ref('')
-const sqFtMin = ref<string | null>(null)
-const sqFtMax = ref<string | null>(null)
-const totalMin = ref<string | null>(null)
-const totalMax = ref<string | null>(null)
-const films = ref<string[]>([])
+const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', q: '' }
+const STAGE_CHOICES: (Stage | 'all')[] = ['all', ...STAGES]
+const MARKET_CHOICES: MarketChoice[] = ['all', 'residential', 'commercial']
+const RANGE_CHOICES: DateRange[] = ['all', 'week', 'next30', 'earlier']
 
-const STATUS_ITEMS = [
-  { title: 'All statuses', value: 'all' },
-  { title: 'Open (not closed)', value: 'open' },
-  { title: 'Closed', value: 'closed' },
-]
-const STATUS_LABEL: Record<JobStatus, string> = { sold: 'Sold, no date', scheduled: 'Scheduled', partial: 'Partial', done: 'Closed' }
-const STATUS_COLOR: Record<JobStatus, string | undefined> = { sold: '#8A4B00', scheduled: 'primary', partial: '#8A4B00', done: undefined }
+const EMPTY_TITLE: Record<QuickView, string> = {
+  all: 'No jobs match these filters',
+  quotes: 'No quotes to chase',
+  sold: 'No sold jobs waiting for a date',
+  unassigned: 'Nothing is unassigned',
+  callbacks: 'No open callbacks',
+}
 
-const HEADERS = [
-  { title: 'Date', key: 'date' },
-  { title: 'Client', key: 'client' },
-  { title: 'Market', key: 'market' },
-  { title: 'Sq ft', key: 'sqft', align: 'end' as const },
-  { title: 'Film', key: 'filmLabel', sortable: false },
-  { title: 'People', key: 'personNames' },
-  { title: 'Total billed', key: 'total', align: 'end' as const },
-  { title: 'Status', key: 'status' },
-]
+const STAGE_COLOR: Record<Stage, string | undefined> = {
+  lead: 'info',
+  quote: 'primary',
+  sold: 'secondary',
+  scheduled: 'success',
+  done: undefined,
+  callback: 'warning',
+}
 
 const moneyFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
-const money = (value: number) => moneyFormat.format(value)
 
-function toNumber(value: string | null): number | null {
-  if (value === null || value === '') return null
-  const n = Number(value)
-  return Number.isFinite(n) ? n : null
+// Reads a URL value and falls back to the default when it isn't a known option.
+function pick<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback
 }
 
-const filmItems = computed(() =>
-  data.value?.skus.map((s) => ({ title: `${s.sku} · ${s.name}`, value: s.sku })) ?? [],
+const today = computed(() => data.value?.company.demoNow.slice(0, 10) ?? '')
+const items = computed(() => (data.value ? buildPipeline(data.value, today.value) : []))
+const counts = computed(() => countViews(items.value))
+const nameById = computed(() => new Map(data.value?.people.map((p) => [p.id, p.name]) ?? []))
+
+const filters = computed<Filters>(() => ({
+  view: pick(route.query.view, QUICK_VIEWS, 'all'),
+  stage: pick(route.query.stage, STAGE_CHOICES, 'all'),
+  staff: pick(route.query.staff, ['all', ...(data.value?.people.map((p) => p.id) ?? [])], 'all'),
+  market: pick(route.query.market, MARKET_CHOICES, 'all'),
+  range: pick(route.query.range, RANGE_CHOICES, 'all'),
+  q: typeof route.query.q === 'string' ? route.query.q : '',
+}))
+
+const rows = computed(() => applyFilters(items.value, filters.value, today.value))
+
+const filterProps = computed(() => ({
+  stage: filters.value.stage,
+  staff: filters.value.staff,
+  market: filters.value.market as MarketChoice,
+  range: filters.value.range,
+  q: filters.value.q,
+}))
+
+const activeFilterCount = computed(
+  () =>
+    (['stage', 'staff', 'market', 'range'] as const).filter((key) => filters.value[key] !== 'all').length +
+    (filters.value.q ? 1 : 0),
 )
 
-function clearFilters(): void {
-  search.value = ''
-  market.value = 'all'
-  status.value = 'all'
-  dateFrom.value = ''
-  dateTo.value = ''
-  sqFtMin.value = null
-  sqFtMax.value = null
-  totalMin.value = null
-  totalMax.value = null
-  films.value = []
+// Every filter lives in the URL. Typing replaces the entry so the back button isn't flooded.
+function setParam(key: string, value: string, replace = false): void {
+  const isDefault = value === DEFAULTS[key as keyof typeof DEFAULTS]
+  const query = { ...route.query, [key]: isDefault ? undefined : value }
+  if (replace) router.replace({ query })
+  else router.push({ query })
 }
 
-const rows = computed(() => {
-  const d = data.value
-  if (!d) return []
-  const q = search.value.trim().toLowerCase()
-  const minSq = toNumber(sqFtMin.value)
-  const maxSq = toNumber(sqFtMax.value)
-  const minTotal = toNumber(totalMin.value)
-  const maxTotal = toNumber(totalMax.value)
+function onSet(key: 'stage' | 'staff' | 'market' | 'range' | 'q', value: string): void {
+  setParam(key, value, key === 'q')
+}
 
-  return d.jobs
-    .map((job) => ({
-      job,
-      people: d.people.filter((p) => job.assignedPeopleIds.includes(p.id)).map((p) => p.name),
-    }))
-    .filter(({ job, people }) => {
-      const total = job.valueUsd
-      const haystack = [job.id, job.client, job.notes, ...people, job.product, job.install, ...job.film.map((f) => f.sku)]
-        .join(' ')
-        .toLowerCase()
-      return (!q || haystack.includes(q))
-        && matchesMarket(market.value, job.market)
-        && (status.value === 'all' || (status.value === 'closed') === (job.status === 'done'))
-        && (!dateFrom.value || (job.date !== null && job.date >= dateFrom.value))
-        && (!dateTo.value || (job.date !== null && job.date <= dateTo.value))
-        && (minSq === null || job.sqft >= minSq)
-        && (maxSq === null || job.sqft <= maxSq)
-        && (minTotal === null || total >= minTotal)
-        && (maxTotal === null || total <= maxTotal)
-        && (films.value.length === 0 || job.film.some((f) => films.value.includes(f.sku)))
-    })
-    .map(({ job, people }) => ({
-      id: job.id,
-      date: job.date,
-      client: job.client,
-      market: job.market,
-      sqft: job.sqft,
-      filmLabel: job.film.map((f) => `${f.sku} ×${f.rolls}`).join(', ') || '—',
-      personNames: people.length > 0 ? people.join(' + ') : 'Unassigned',
-      total: job.valueUsd,
-      status: job.status,
-    }))
-})
+function clearFilters(): void {
+  sheetOpen.value = false
+  router.push({ path: '/jobs' })
+}
+
+function open(item: PipelineItem): void {
+  router.push(`/jobs/${encodeURIComponent(item.key)}`)
+}
+
+function money(value: number): string {
+  return moneyFormat.format(value)
+}
+
+function valueLabel(item: PipelineItem): string {
+  return item.kind === 'lead' ? '—' : money(item.valueUsd)
+}
+
+function dateLabel(item: PipelineItem): string {
+  if (item.date) return item.start ? `${formatDay(item.date)} · ${item.start}` : formatDay(item.date)
+  if (item.kind === 'lead') return item.noteDate ? `Added ${formatDay(item.noteDate)}` : 'No date'
+  if (item.kind === 'quote' && item.noteDate) return `Sent ${formatDay(item.noteDate)}`
+  return 'No date yet'
+}
+
+function peopleLabel(item: PipelineItem): string {
+  if (item.kind === 'lead') return item.lead?.assignedTo ?? 'Not assigned'
+  if (item.kind === 'quote') return '—'
+  if (item.peopleIds.length === 0) return 'Nobody yet'
+  return item.peopleIds.map((id) => nameById.value.get(id) ?? id).join(', ')
+}
+
+interface Badge {
+  label: string
+  color: string
+}
+
+function badgesFor(item: PipelineItem): Badge[] {
+  const badges: Badge[] = []
+  if (item.openCallbacks > 0) badges.push({ label: 'Callback open', color: 'warning' })
+  if (item.accessNotConfirmed) badges.push({ label: 'Access not confirmed', color: 'warning' })
+  if (item.quoteToChase) badges.push({ label: 'Chase quote', color: 'warning' })
+  if (item.unassigned) badges.push({ label: 'Unassigned', color: 'primary' })
+  return badges
+}
 </script>
 
 <style scoped>
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
+.quick-views {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 4px;
 }
 
-.filter-search {
-  grid-column: 1 / -1;
+.quick-view {
+  flex: 0 0 auto;
 }
 
-.filter-film {
-  grid-column: span 2;
+.job-row {
+  cursor: pointer;
+}
+
+.job-row:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
 }
 </style>

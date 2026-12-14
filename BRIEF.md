@@ -69,15 +69,15 @@ Questions 1–6 are "act now". 7–10 are "keep an eye on". This split drives th
 | F1 | **Morning scan** | Open dashboard → read the Today summary → read the flags list | Dana can name today's top problem without clicking anything |
 | F2 | **Fix a flagged job** | Click a flag (e.g. "Job today is one person short") → job detail opens → see people, film, site notes → move an installer who has spare time onto it → flag clears | Flag count goes down; change is visible on the calendar |
 | F3 | **Check film for the week** | Open Inventory → see on-hand vs. needed this week → filter "short" → mark a roll as "Reorder requested" | Status changes to Reordered; the related job flag shows "Reorder requested" instead of "Short" |
-| F4 | **Follow up a callback** | Open Callbacks → sort by days open → open an overdue one → schedule a person and date → status becomes Scheduled | Overdue count goes down |
-| F5 | **Chase a quote** | Open Quotes → filter "No response 10+ days" → mark "Followed up" with a note | Quote moves out of the aging list |
+| F4 | **Follow up a callback** | All jobs → "Open callbacks" quick view → open a job with a "Callback open" badge → read the callback details → schedule a person and date | The job leaves the Open callbacks view once the callback is closed |
+| F5 | **Chase a quote** | All jobs → "Quotes to chase" quick view → open the quote job → mark "Followed up" | Quote moves out of the Quotes to chase view |
 | F6 | **Filter by market** | On the All jobs page, toggle Residential / Commercial | All jobs numbers and the table update together |
 | F7 | **Assign work from the calendar** | Open Calendar → click an open slot → choose a job from the unassigned list → pick a person → save | The job shows on that person's day; the Unassigned count goes down |
 | F8 | **Assign work from the job** | Open an unassigned job → pick a date → pick a person → save | The job leaves the Unassigned group and appears on the calendar |
-| F9 | **Drill into a weekly number** | On the This-week strip, click "Sold" → list of sold quotes by date, newest first → click a quote | The list shows the quotes behind the number, and the count matches |
+| F9 | **Drill into a weekly number** | On the This-week strip, click "Sold" → All jobs filtered to the Sold stage → click a job | The list shows the jobs behind the number's stage |
 | F10 | **Handle a request** | In "Who needs you today", open a request → mark it done, or snooze it to a day you pick | Done requests leave today's list; snoozed ones return on the chosen day |
 | F11 | **Stage tomorrow's film** | Open Film inventory → Tomorrow's pull list → check each roll as pulled → see need, have, box, and which jobs need it | Every line is checked off or marked short |
-| F12 | **Spot a callback pattern** | Open Callbacks → view the chart of callbacks by issue type → click a bar → see those callbacks | Dana can name the most common issue type within 10 seconds |
+| F12 | **Spot a callback pattern** | All jobs → "Open callbacks" quick view → open each job and read its callback's issue type | Dana can name the most common issue type within 10 seconds. **Open:** the issue-type chart lived on the removed Callbacks page and has no home yet |
 | F13 | **Confirm a site** | Open a flagged job (site not confirmed) → call the site → mark Confirmed, or Reschedule with a note | The flag clears on Confirmed; a Reschedule note shows on the job and the job moves on the calendar |
 
 Changes made in the demo are saved in the browser only (no real database). A **"Reset demo"** control restores the starting data so every reviewer sees the same story.
@@ -130,7 +130,7 @@ A hidden **demo switcher** (e.g. `?scenario=empty`) loads the empty-day data so 
 
 ## 7. Information layout
 
-**Navigation:** Today · Calendar · People · Film inventory · Callbacks · Quotes & sales · All jobs. A market filter (Residential / Commercial) applies only on the All jobs page.
+**Navigation:** Today · Schedule · All jobs · Film inventory. Every job moves through stages: Lead → Quote → Sold → Scheduled → Done, with Callback as an open-callback badge on the original job. Quotes and callbacks are moments in a job's life, not separate pages. Old links (/people, /quotes, /callbacks) redirect to All jobs with the matching filter. A market filter (Residential / Commercial) applies only on the All jobs page.
 
 **The Today page, top to bottom:**
 
@@ -140,7 +140,7 @@ A hidden **demo switcher** (e.g. `?scenario=empty`) loads the empty-day data so 
 - **Today's jobs.** Who is on each job today, with unassigned jobs marked.
 - **This week.** Four tiles: Leads (last 7 days), Quoted, Sold, and Jobs installing (Mon–Sat bars).
 - **Film to pull for tomorrow.** Full width: film, box, need, on hand, and short or OK.
-- Yesterday's output sits at the bottom. Callbacks, quotes to chase and the weather widget live on their own pages, not on Today.
+- Yesterday's output sits at the bottom. Open callbacks and quotes to chase live in All jobs, not on Today.
 
 **Personal asks are not job problems.** They sit in their own box, so they never hide a real blocker.
 
@@ -171,14 +171,14 @@ Visual details (exact colors, fonts, spacing) will be fine-tuned during the buil
 | Width | Layout |
 |---|---|
 | Desktop (≥1200px) | Act now on top, full width; people and film side by side below |
-| Tablet (768–1199px) | Single column: Act now, this-week strip, People, Film; tables scroll sideways with names pinned |
-| Phone (<768px) | Flags as stacked cards; people list becomes cards grouped by site; nav moves to a bottom bar; this-week strip scrolls sideways |
+| Tablet (768–1199px) | Single column: Act now, Today's jobs, this-week strip, Film; tables scroll sideways with names pinned |
+| Phone (<768px) | Flags as stacked cards; All jobs rows become cards; quick views scroll sideways and filters open in a full-screen sheet; nav moves to a bottom bar with the same four tabs; this-week strip scrolls sideways |
 
 ---
 
 ## 10. Scope
 
-**In scope (must ship by Dec 15):** Today page, Calendar (assign from a slot or from the job), People, Film inventory with tomorrow's pull list, Callbacks with the issue-type chart, Quotes & sales with the weekly drill-downs, "Who needs you today" (mock summaries); flags engine; flows F1–F12; empty/edge states; responsive layout; password-protected deploy; README, LICENSE, AI scaffolding.
+**In scope (must ship by Dec 15):** Today page, Schedule (assign from a slot or from the job), All jobs with stages, quick views and filters (replaces the People, Callbacks and Quotes pages), job detail, Film inventory with tomorrow's pull list, "Who needs you today" (mock summaries); flags engine; flows F1–F12; empty/edge states; responsive layout; password-protected deploy; README, LICENSE, AI scaffolding.
 
 **Nice to have (only if time allows):** print-friendly daily assignment sheet, dark/light toggle, simple chart of sq ft installed per day over the last 2 weeks, keyboard shortcuts.
 
@@ -251,4 +251,5 @@ Interview notes and what each answer changed: `docs/industry-expert-notes.md`. O
 - **Dec 11 (Who needs you)** — v3.4: "Who needs you today" is built beside Act now on Today. Asks are grouped by person (name and role), soonest due first, with Done and Snooze till tomorrow. Changes are kept in the browser, and Reset demo clears them. Empty state: "Nobody's waiting on you right now."
 - **Dec 14** — v3.5: "Who needs you today" moved to the top of Today, above the overview cards, and is a single checklist ordered by due time across people (not grouped by person). Checking an item marks it done. The "Personal" tag and its description were removed. Today greets the user with "Good morning David". Act now moves below the overview cards, full width.
 - **Dec 14 (simplified Today)** — v3.6: Act now is a tinted panel with Blockers and "Who needs what" side by side (stacked on phones). Blockers show only blockers. "Who needs what" shows only asks due today or tomorrow, with Done (no Snooze). "People and jobs" is renamed "Today's jobs" and sits right after Act now. "This week" comes next, then "Film to pull for tomorrow" at full width. Removed from Today: the middle KPI tiles, Open callbacks, Quotes to chase, and the film-on-hand table. The weather widget was not on Today.
+- **Dec 14 (four tabs, job stages)** — v3.7: nav reduced to Today, Schedule, All jobs and Film inventory. People, Quotes and Callbacks pages were removed, and their old links redirect to All jobs with the matching filter. Every job moves through stages (Lead, Quote, Sold, Scheduled, Done, Callback). Quotes become jobs at the Quote stage, and callbacks stay attached to their original job with a "Callback open" badge. All jobs has quick views (All, Quotes to chase, Sold not scheduled, Unassigned, Open callbacks), URL-synced filters, and a job detail page. **Why:** the ops manager thinks in jobs. Quotes and callbacks are moments in a job's life, not separate things. Open item: the callback issue-type chart needs a new home.
 - **Dec 11 (simplify)** — v3.2: dropped the cost breakdown (one dollar value per job), removed the generator script (JSON is the source of truth), removed the auto tint tech so the team is 11 installers, and cut three flag rules the brief doesn't list (one person out, sold with no date, lift heads-up).

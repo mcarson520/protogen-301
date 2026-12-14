@@ -12,7 +12,7 @@ export interface Flag {
   detail: string
   action: string
   market: Market | null
-  target: { page: 'jobs' | 'inventory' | 'callbacks' | 'quotes'; id: string }
+  target: { page: 'jobs' | 'inventory'; id: string }
 }
 
 export interface FlagResult {
@@ -200,7 +200,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `${cb.client}: ${cb.issue}. Target is ${thresholds.callbackTargetDays} days.`,
         action: 'Schedule a person and date.',
         market: null,
-        target: { page: 'callbacks', id: cb.id },
+        target: { page: 'jobs', id: cb.originalJobId },
       })
     }
   }
@@ -217,7 +217,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         detail: `No response in ${quietDays} days.`,
         action: 'Follow up and note it.',
         market: q.market,
-        target: { page: 'quotes', id: q.id },
+        target: { page: 'jobs', id: q.id },
       })
     }
   }
@@ -233,7 +233,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       detail: `New ${lead.market} lead from ${lead.source} on ${lead.createdOn}.`,
       action: 'Assign a salesperson.',
       market: lead.market,
-      target: { page: 'quotes', id: lead.id },
+      target: { page: 'jobs', id: lead.id },
     })
   }
 
