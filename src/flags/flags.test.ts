@@ -45,8 +45,13 @@ describe('computeFlags on the demo data', () => {
     expect(flags.find((f) => f.id === 'frost-J-1054')?.severity).toBe('warning')
   })
 
-  it('warns about unassigned work later in the week', () => {
-    expect(flags.find((f) => f.id === 'unassigned-J-1055')?.severity).toBe('warning')
+  it("flags tomorrow's unassigned work as unassigned, and skips later-week gaps", () => {
+    expect(flags.find((f) => f.id === 'unassigned-J-1055')).toBeUndefined()
+  })
+
+  it('flags new leads with no one assigned', () => {
+    expect(flags.find((f) => f.id === 'lead-L-501')?.severity).toBe('unassigned')
+    expect(flags.find((f) => f.id === 'lead-L-502')).toBeUndefined()
   })
 
   it('raises the film, callback, and quote flags', () => {
@@ -57,7 +62,11 @@ describe('computeFlags on the demo data', () => {
 
   it('puts blockers first', () => {
     expect(flags[0].severity).toBe('blocker')
-    expect(flags[flags.length - 1].severity).toBe('headsUp')
+  })
+
+  it('tags every flag with a type', () => {
+    expect(flags.every((f) => f.type !== undefined)).toBe(true)
+    expect(flags.find((f) => f.id === 'lead-L-501')?.type).toBe('lead')
   })
 
   it('gives one film message per SKU', () => {
@@ -67,15 +76,43 @@ describe('computeFlags on the demo data', () => {
 })
 
 describe('computeFlags thresholds', () => {
-  it('flags a quote that expires within the warning window and skips one outside it', () => {
+  it('flags a big quote with no reply in 10+ days and skips a smaller one', () => {
     const data = loadDemo()
     data.quotes = [
-      { ...data.quotes[0], id: 'Q-A', amountUsd: 500, status: 'open', followedUp: false, expiresOn: '2026-12-20' },
-      { ...data.quotes[0], id: 'Q-B', amountUsd: 500, status: 'open', followedUp: false, expiresOn: '2026-12-21' },
+      { ...data.quotes[0], id: 'Q-A', amountUsd: 20000, status: 'open', followedUp: false, sentOn: '2026-12-01' },
+      { ...data.quotes[0], id: 'Q-B', amountUsd: 500, status: 'open', followedUp: false, sentOn: '2026-12-01' },
     ]
     const ids = computeFlags(data, TODAY).flags.map((f) => f.id)
     expect(ids).toContain('quote-Q-A')
     expect(ids).not.toContain('quote-Q-B')
+  })
+
+  it('does not flag a quote that is only close to expiring', () => {
+    const data = loadDemo()
+    data.quotes = [
+      { ...data.quotes[0], id: 'Q-C', amountUsd: 500, status: 'open', followedUp: false, sentOn: TODAY, expiresOn: '2026-12-16' },
+    ]
+    expect(computeFlags(data, TODAY).flags.map((f) => f.id)).not.toContain('quote-Q-C')
+  })
+
+  it('flags an unassigned job tomorrow with the unassigned severity', () => {
+    const data = loadDemo()
+    const job = data.jobs.find((j) => j.id === 'J-1055')
+    if (!job) throw new Error('fixture needs J-1055')
+    job.date = '2026-12-16'
+    job.assignedPeopleIds = []
+    const flag = computeFlags(data, TODAY).flags.find((f) => f.id === 'unassigned-J-1055')
+    expect(flag?.severity).toBe('unassigned')
+    expect(flag?.type).toBe('people')
+  })
+
+  it('does not flag frost at exactly 32°F', () => {
+    const data = loadDemo()
+    const job = data.jobs.find((j) => j.install === 'interior' && j.glassCanFrost)
+    if (!job) throw new Error('fixture needs a frost-prone interior job')
+    job.date = TODAY
+    data.weather.forecast[job.baseId] = [{ date: TODAY, highF: 40, lowF: 32, condition: 'clear' }]
+    expect(computeFlags(data, TODAY).flags.map((f) => f.id)).not.toContain(`frost-${job.id}`)
   })
 
   it('flags an exterior job when the forecast high is below 32°F', () => {

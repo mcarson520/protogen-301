@@ -22,6 +22,21 @@
 - Leads: only a number on the This-week strip for now. No leads list or drill-down is defined yet.
 - Frost on interior glass uses the freezing rule for now; no separate glass temperature.
 
+## Dec 11 (Act now) — Act now zone on Today
+
+**Done**
+- Act now zone at the top of Today, built from computed flags in `src/flags/flags.ts`. Blockers show as cards. Other flags show as a compact list with "Show more" after 3. Empty state reads "All clear for today" with the jobs-checked count.
+- Flag rules added or changed: lead with no one assigned, tomorrow's unassigned jobs, strict below-32°F for exterior and frost, and big quotes only (10+ days, no reply).
+- Checked at 375px, 768px and 1440px (no horizontal overflow), the Show more toggle, and the empty state.
+- Lint, type check, tests (30 passing) and build pass.
+
+**Not built yet**
+- "Who needs you today" in Act now (open question: confirm placement).
+- The rest of the brief screens: This-week strip, film pull list, callback chart, weather widget, Calendar day picker, and nav changes.
+
+**Next**
+- Confirm the warm panel tint, then build the For review cards.
+
 ## Dec 11 (later) — Mock data aligned with the brief, then simplified
 
 **Done**

@@ -46,6 +46,11 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 - The market filter (All, Residential, Commercial) lives only on the Jobs page. It is not in the app bar. This overrides brief F6 and §9, which said the filter applies everywhere. Today, Quotes, and Callbacks show all markets.
 - Schedule and Jobs are two pages. Schedule (`/schedule`) is a 7-day time-grid calendar with no market filter. Blocks are colored by the worst flag severity, and unassigned jobs are tinted. Clicking a block opens details and crew assignment. All jobs (`/jobs`) is a searchable table of every job, open and closed, sorted by date. It has the market toggle and filters for search text, status, date range, sq ft range, total billed range, and film used. Crew assignment and flag rows are on the Schedule dialog, not this table.
 - "Total billed" means material cost + labor cost + markup. The demo uses a flat 25% markup on cost. The 12 closed jobs from Oct to Dec 2026 (J-0961 to J-0972) are invented demo history, added so search and filters have closed jobs to find.
+- **Flags live in one module.** `src/flags/flags.ts` computes every flag for Today and Schedule. It is not a separate `src/flags.ts`, which would make imports ambiguous.
+- **Job today with no one stays a Blocker.** Tomorrow's unassigned jobs use the Unassigned severity. Later-week unassigned jobs are not flagged, to keep the list short.
+- **Quote flag is for big quotes only.** It fires on a quote over the big-quote threshold with no reply in 10+ days. The expiry-within-5-days reason was removed from the flag list (it stays as a KPI hint on Today).
+- **Early-start heads-up is kept** even though it is not in the flag spec list. It is typed as people.
+- **Lead flag links to Quotes** because there is no leads page yet.
 - Automotive was removed from the product per the product owner ("we don't do car tints"). Its jobs, quote, film SKU, and market option are gone. Crew 5 is kept with no specialties. This overrides the Automotive market listed in the brief.
 
 ## Ops manager interview (Dec 11)

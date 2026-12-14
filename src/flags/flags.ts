@@ -1,10 +1,13 @@
 import type { DemoData, Job, Market } from '../data/types'
 
-export type Severity = 'blocker' | 'warning' | 'headsUp'
+export type Severity = 'blocker' | 'warning' | 'headsUp' | 'unassigned'
+
+export type FlagType = 'people' | 'site' | 'film' | 'weather' | 'callback' | 'quote' | 'lead'
 
 export interface Flag {
   id: string
   severity: Severity
+  type: FlagType
   title: string
   detail: string
   action: string
@@ -17,7 +20,7 @@ export interface FlagResult {
   jobsToday: number
 }
 
-const SEVERITY_ORDER: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2 }
+const SEVERITY_ORDER: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2, unassigned: 3 }
 
 function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000)
@@ -41,6 +44,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `unassigned-${job.id}`,
         severity: 'blocker',
+        type: 'people',
         title: `${job.id} has no one assigned`,
         detail: `${job.client} starts at ${job.start} with nobody on it.`,
         action: 'Assign a person from the calendar.',
@@ -51,6 +55,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `short-${job.id}`,
         severity: 'blocker',
+        type: 'people',
         title: `${job.id} is short a person`,
         detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
         action: 'Move someone from a job with slack or call on-call.',
@@ -65,6 +70,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         flags.push({
           id: `film-today-${job.id}-${sku.sku}`,
           severity: 'blocker',
+          type: 'film',
           title: `${sku.sku} not in stock for ${job.id}`,
           detail: `Needs ${need.rolls}, on hand ${sku.onHand}.`,
           action: 'Get the film before the installers leave the shop.',
@@ -82,6 +88,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     flags.push({
       id: `site-${job.id}`,
       severity: isToday ? 'blocker' : 'warning',
+      type: 'site',
       title: `${job.id} site not confirmed`,
       detail: job.accessNote || `${job.client} has not confirmed the site is ready for installers.`,
       action: 'Call the site and mark Confirmed or Reschedule.',
@@ -90,13 +97,15 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     })
   }
 
-  for (const job of upcoming.filter((j) => j.assignedPeopleIds.length === 0)) {
+  // Tomorrow's jobs with nobody assigned: time to assign before the morning
+  for (const job of dated.filter((j) => j.date === tomorrowDate && j.assignedPeopleIds.length === 0)) {
     flags.push({
       id: `unassigned-${job.id}`,
-      severity: 'warning',
+      severity: 'unassigned',
+      type: 'people',
       title: `${job.id} has no one assigned`,
-      detail: `${job.client} on ${job.date}.`,
-      action: 'Assign a person.',
+      detail: `${job.client} starts tomorrow with nobody on it.`,
+      action: 'Assign a person from the job or calendar.',
       market: job.market,
       target: { page: 'jobs', id: job.id },
     })
@@ -109,6 +118,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `exterior-temp-${job.id}`,
         severity: 'blocker',
+        type: 'weather',
         title: `${job.id} exterior install is below freezing`,
         detail: `Forecast high ${day.highF}°F. Exterior work needs ${thresholds.exteriorMinGlassTempF}°F or warmer.`,
         action: 'Reschedule or confirm the cold-weather plan.',
@@ -118,13 +128,14 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     }
   }
 
-  // Interior glass that can frost: warning when the overnight low reaches the frost-risk line
-  for (const job of upcoming.concat(jobsToday).filter((j) => j.install === 'interior' && j.glassCanFrost)) {
+  // Frost-prone interior glass: warning when the morning low is below freezing
+  for (const job of dated.filter((j) => j.install === 'interior' && j.glassCanFrost && j.date >= today)) {
     const night = data.weather.forecast[job.baseId]?.find((f) => f.date === job.date)
-    if (night && night.lowF <= thresholds.frostRiskLowF) {
+    if (night && night.lowF < thresholds.frostRiskLowF) {
       flags.push({
         id: `frost-${job.id}`,
         severity: 'warning',
+        type: 'weather',
         title: `${job.id} glass may frost`,
         detail: `Forecast low ${night.lowF}°F on ${job.date}. Frost-prone interior glass at ${job.client}.`,
         action: 'Check the room is heated and the film can go on.',
@@ -156,6 +167,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `film-short-${sku.sku}`,
         severity: 'warning',
+        type: 'film',
         title: sku.reorderRequested ? `${sku.sku} reorder requested` : `${sku.sku} short for ${shortJob.id}`,
         detail: `Needs ${neededThisWeek} rolls this week, ${remaining} available after today.`,
         action: sku.reorderRequested ? 'Waiting on delivery.' : 'Mark a reorder.',
@@ -166,6 +178,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `reorder-${sku.sku}`,
         severity: 'warning',
+        type: 'film',
         title: sku.reorderRequested ? `${sku.sku} reorder requested` : `${sku.sku} below reorder point`,
         detail: `${remaining - neededThisWeek} left after this week's jobs. Reorder at ${sku.reorderPoint}.`,
         action: sku.reorderRequested ? 'Waiting on delivery.' : 'Mark a reorder.',
@@ -182,6 +195,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       flags.push({
         id: `callback-${cb.id}`,
         severity: 'warning',
+        type: 'callback',
         title: `${cb.id} open ${age} days`,
         detail: `${cb.client}: ${cb.issue}. Target is ${thresholds.callbackTargetDays} days.`,
         action: 'Schedule a person and date.',
@@ -193,26 +207,34 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
 
   for (const q of data.quotes) {
     if (q.status !== 'open' || q.followedUp) continue
-    const reasons: string[] = []
     const quietDays = daysBetween(q.sentOn, today)
-    const expiresIn = daysBetween(today, q.expiresOn)
     if (q.amountUsd > thresholds.bigQuoteUsd && quietDays >= thresholds.quoteNoResponseDays) {
-      reasons.push(`no response in ${quietDays} days`)
-    }
-    if (expiresIn <= thresholds.quoteExpiryWarningDays) {
-      reasons.push(`expires in ${expiresIn} days`)
-    }
-    if (reasons.length > 0) {
       flags.push({
         id: `quote-${q.id}`,
         severity: 'headsUp',
+        type: 'quote',
         title: `${q.id} ${q.client}: $${q.amountUsd.toLocaleString('en-US')}`,
-        detail: `${reasons.join(', ')}.`,
+        detail: `No response in ${quietDays} days.`,
         action: 'Follow up and note it.',
         market: q.market,
         target: { page: 'quotes', id: q.id },
       })
     }
+  }
+
+  for (const lead of data.leads) {
+    if (lead.status !== 'new' || lead.assignedTo !== null) continue
+    if (daysBetween(lead.createdOn, today) > 6) continue
+    flags.push({
+      id: `lead-${lead.id}`,
+      severity: 'unassigned',
+      type: 'lead',
+      title: `${lead.id} ${lead.client} has no one assigned`,
+      detail: `New ${lead.market} lead from ${lead.source} on ${lead.createdOn}.`,
+      action: 'Assign a salesperson.',
+      market: lead.market,
+      target: { page: 'quotes', id: lead.id },
+    })
   }
 
   const tomorrow = dated
@@ -222,6 +244,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     flags.push({
       id: `early-start-${tomorrow.id}`,
       severity: 'headsUp',
+      type: 'people',
       title: `${tomorrow.id} starts at ${tomorrow.start} tomorrow`,
       detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the people and truck tonight.`,
       action: 'Confirm the people are ready.',

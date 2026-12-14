@@ -93,7 +93,7 @@
             v-for="flag in selected.flags"
             :key="flag.id"
             class="mb-1 font-weight-medium"
-            :style="{ color: SEVERITY_COLOR[flag.severity] }"
+            :class="`text-${SEVERITY_THEME[flag.severity]}`"
           >
             {{ SEVERITY_LABEL[flag.severity] }}: {{ flag.title }}
           </p>
@@ -139,9 +139,14 @@ const DEFAULT_LENGTH_MIN = 120
 const gridHeight = (GRID_END - GRID_START) * PX_PER_MIN
 const hourMarks = Array.from({ length: (GRID_END - GRID_START) / 60 }, (_, i) => GRID_START + i * 60)
 
-const SEVERITY_RANK: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2 }
-const SEVERITY_LABEL: Record<Severity, string> = { blocker: 'Blocker', warning: 'Warning', headsUp: 'Heads-up' }
-const SEVERITY_COLOR: Record<Severity, string> = { blocker: '#B3261E', warning: '#8A4B00', headsUp: '#4F6266' }
+const SEVERITY_RANK: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2, unassigned: 3 }
+const SEVERITY_LABEL: Record<Severity, string> = {
+  blocker: 'Blocker',
+  warning: 'Warning',
+  headsUp: 'Heads-up',
+  unassigned: 'Unassigned',
+}
+const SEVERITY_THEME: Record<Severity, string> = { blocker: 'error', warning: 'warning', headsUp: 'info', unassigned: 'primary' }
 
 const { data, updateRecord } = useDemoData()
 const route = useRoute()

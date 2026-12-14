@@ -33,45 +33,56 @@
       >
         Act now
       </h2>
-      <v-alert
-        v-if="view.flags.length === 0"
-        type="success"
-        variant="tonal"
-        title="All clear for today"
-        text="Nothing needs a decision before installers head out."
-      />
-      <v-card
-        v-for="flag in view.flags"
-        :key="flag.id"
-        class="mb-4 lift"
-        :style="{ borderInlineStart: `6px solid ${SEVERITY_COLOR[flag.severity]}` }"
-      >
-        <v-card-item>
-          <div class="d-flex align-center flex-wrap ga-2 mb-1">
-            <v-chip
-              :color="SEVERITY_COLOR[flag.severity]"
-              variant="flat"
-              size="small"
-              label
-            >
-              {{ SEVERITY_LABEL[flag.severity] }}
-            </v-chip>
-            <span class="text-subtitle-1 font-weight-medium">{{ flag.title }}</span>
-          </div>
-          <p>{{ flag.detail }}</p>
-          <p class="font-weight-medium">
-            Do this: {{ flag.action }}
-          </p>
-        </v-card-item>
-        <v-card-actions>
-          <v-btn
-            variant="tonal"
+      <div>
+        <v-alert
+          v-if="view.flags.length === 0"
+          type="success"
+          variant="flat"
+          title="All clear for today"
+          :text="`Checked ${view.jobsChecked} ${view.jobsChecked === 1 ? 'job' : 'jobs'} scheduled today. Nothing needs a decision before installers head out.`"
+        />
+
+        <div class="d-flex flex-column ga-3">
+          <v-card
+            v-for="flag in shownFlags"
+            :key="flag.id"
             :to="flagLink(flag)"
+            variant="outlined"
+            :class="['flag-card', `flag-card--${flag.severity}`]"
           >
-            Open
-          </v-btn>
-        </v-card-actions>
-      </v-card>
+            <div class="pa-4">
+              <div class="d-flex align-center flex-wrap ga-2 mb-1">
+                <v-chip
+                  :color="SEVERITY_THEME[flag.severity]"
+                  variant="flat"
+                  size="small"
+                  label
+                >
+                  {{ SEVERITY_LABEL[flag.severity] }}
+                </v-chip>
+                <span class="text-subtitle-1 font-weight-medium">{{ flag.title }}</span>
+              </div>
+              <p class="text-body-2">
+                {{ flag.detail }}
+              </p>
+              <p class="text-body-2 font-weight-medium mt-1">
+                Do this: {{ flag.action }}
+              </p>
+            </div>
+          </v-card>
+        </div>
+        <v-btn
+          v-if="others.length > 3"
+          class="mt-2"
+          variant="text"
+          color="primary"
+          min-height="44"
+          :aria-expanded="showAllFlags"
+          @click="showAllFlags = !showAllFlags"
+        >
+          {{ showAllFlags ? 'Show fewer' : `Show ${others.length - 3} more` }}
+        </v-btn>
+      </div>
     </section>
 
     <section aria-labelledby="for-review">
@@ -152,7 +163,7 @@
                     v-if="row.unassigned"
                     size="small"
                     label
-                    :color="SEVERITY_COLOR.blocker"
+                    color="error"
                     variant="flat"
                   >
                     Unassigned
@@ -265,7 +276,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useDemoData } from '../data/useDemoData'
 import { computeFlags, type Flag, type Severity } from '../flags/flags'
 
@@ -275,13 +286,18 @@ const SEVERITY_LABEL: Record<Severity, string> = {
   blocker: 'Blocker',
   warning: 'Warning',
   headsUp: 'Heads-up',
+  unassigned: 'Unassigned',
 }
 
-const SEVERITY_COLOR: Record<Severity, string> = {
-  blocker: '#B3261E',
-  warning: '#8A4B00',
-  headsUp: '#4F6266',
+// Theme color names from the Vuetify theme (see plugins/vuetify.ts)
+const SEVERITY_THEME: Record<Severity, string> = {
+  blocker: 'error',
+  warning: 'warning',
+  headsUp: 'info',
+  unassigned: 'primary',
 }
+
+const showAllFlags = ref(false)
 
 const DAY_MS = 86_400_000
 
@@ -306,6 +322,11 @@ function flagLink(flag: Flag) {
   return { path: `/${flag.target.page}`, query: { id: flag.target.id } }
 }
 
+const blockers = computed(() => view.value?.flags.filter((f) => f.severity === 'blocker') ?? [])
+const others = computed(() => view.value?.flags.filter((f) => f.severity !== 'blocker') ?? [])
+const visibleOthers = computed(() => (showAllFlags.value ? others.value : others.value.slice(0, 3)))
+const shownFlags = computed(() => [...blockers.value, ...visibleOthers.value])
+
 // Today always shows every market.
 const view = computed(() => {
   const d = data.value
@@ -315,7 +336,7 @@ const view = computed(() => {
   const yesterday = shiftDate(today, -1)
   const weekEnd = shiftDate(today, 6)
 
-  const flags = computeFlags(d, today).flags
+  const flagResult = computeFlags(d, today)
 
   const jobsToday = d.jobs.filter((j) => j.date === today && j.status !== 'done')
   const jobRows = jobsToday.map((job) => {
@@ -367,7 +388,8 @@ const view = computed(() => {
   return {
     today,
     yesterday,
-    flags,
+    flags: flagResult.flags,
+    jobsChecked: flagResult.jobsToday,
     jobRows,
     nextDate,
     yesterdayJobs,
@@ -401,3 +423,26 @@ const view = computed(() => {
   }
 })
 </script>
+
+<style scoped>
+.flag-card {
+  border-width: 1px;
+}
+
+.flag-card--blocker {
+  border-width: 2px;
+  border-color: rgb(var(--v-theme-error));
+}
+
+.flag-card--warning {
+  border-color: rgb(var(--v-theme-warning));
+}
+
+.flag-card--headsUp {
+  border-color: rgb(var(--v-theme-info));
+}
+
+.flag-card--unassigned {
+  border-color: rgb(var(--v-theme-primary));
+}
+</style>
