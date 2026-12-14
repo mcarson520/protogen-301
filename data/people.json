@@ -109,6 +109,16 @@
       "liftCertified": false,
       "todayStatus": "available",
       "note": ""
+    },
+    {
+      "id": "P15",
+      "name": "Marcus Dunning",
+      "employment": "full_time",
+      "role": "installer",
+      "baseId": "east",
+      "liftCertified": false,
+      "todayStatus": "available",
+      "note": ""
     }
   ]
 }

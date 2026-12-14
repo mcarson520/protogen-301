@@ -85,7 +85,7 @@
             <dt>Source</dt>
             <dd>{{ item.lead.source }}</dd>
             <dt>Owner</dt>
-            <dd>{{ item.lead.assignedTo ?? 'Not assigned' }}</dd>
+            <dd>{{ item.owner ?? 'Not assigned' }}</dd>
           </template>
         </dl>
       </v-card>
@@ -116,11 +116,20 @@
         rounded="xl"
       >
         <h2 class="text-h6 mb-1">
-          Assign
+          Salesperson
         </h2>
-        <p class="text-body-2 text-medium-emphasis">
-          Leads have a free-text owner for now, so they can't be assigned to a person. They can be assigned once they're booked as a job.
+        <p class="text-body-2 text-medium-emphasis mb-3">
+          Leads belong to a salesperson. Installers are assigned once the lead is booked as a job.
         </p>
+        <v-select
+          :model-value="item.lead.assignedTo"
+          :items="salespersonItems"
+          label="Salesperson"
+          variant="outlined"
+          hide-details
+          clearable
+          @update:model-value="(value: string | null) => assignLead(value)"
+        />
       </v-card>
       <v-card
         v-else
@@ -262,6 +271,12 @@ const dateText = computed(() => {
 
 function assign(assignedPeopleIds: string[]): void {
   if (item.value?.job) updateRecord('jobs', item.value.job.id, { assignedPeopleIds })
+}
+
+const salespersonItems = computed(() => (data.value?.salespeople ?? []).map((s) => ({ title: s.name, value: s.id })))
+
+function assignLead(assignedTo: string | null): void {
+  if (item.value?.lead) updateRecord('leads', item.value.lead.id, { assignedTo })
 }
 
 function markFollowedUp(): void {

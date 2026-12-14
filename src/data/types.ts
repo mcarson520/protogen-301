@@ -118,12 +118,19 @@ export interface Lead {
   createdOn: string
   source: string
   status: 'new' | 'contacted' | 'quoted'
+  // Salesperson id (see Salesperson). Installers are never assigned to a lead.
   assignedTo: string | null
+}
+
+export interface Salesperson {
+  id: string
+  name: string
+  role: 'Sales'
 }
 
 export interface Request {
   id: string
-  from: 'owner' | 'regional_manager' | 'office_manager'
+  from: 'owner' | 'secretary'
   fromName: string
   fromRole: string
   kind: 'approval' | 'report' | 'meeting' | 'reply'
@@ -150,6 +157,7 @@ export interface Weather {
 export interface DemoData {
   company: Company
   people: Person[]
+  salespeople: Salesperson[]
   jobs: Job[]
   skus: FilmSku[]
   quotes: Quote[]

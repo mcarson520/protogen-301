@@ -23,7 +23,7 @@ describe('getScenario', () => {
 describe('loadDemoData', () => {
   it('assembles the full week from the split files', async () => {
     const data = await loadDemoData('default')
-    expect(data.people).toHaveLength(11)
+    expect(data.people).toHaveLength(12)
     expect(data.leads).toHaveLength(18)
     expect(data.requests.length).toBeGreaterThan(0)
     expect(data.quotes.length).toBeGreaterThan(0)

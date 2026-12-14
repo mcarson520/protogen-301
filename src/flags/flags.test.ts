@@ -10,6 +10,7 @@ function loadDemo(): DemoData {
   return {
     company: read('company.json'),
     people: read<{ people: DemoData['people'] }>('people.json').people,
+    salespeople: read<{ salespeople: DemoData['salespeople'] }>('salespeople.json').salespeople,
     jobs: read<{ jobs: DemoData['jobs'] }>('jobs.json').jobs,
     skus: inventory.skus,
     quotes: read<{ quotes: DemoData['quotes'] }>('quotes.json').quotes,
@@ -50,7 +51,11 @@ describe('computeFlags on the demo data', () => {
   })
 
   it('flags new leads with no one assigned', () => {
-    expect(flags.find((f) => f.id === 'lead-L-501')?.severity).toBe('unassigned')
+    const leads = data.leads.map((l) => (l.id === 'L-501' ? { ...l, assignedTo: null } : l))
+    const withGap = computeFlags({ ...data, leads }, TODAY).flags
+    const flag = withGap.find((f) => f.id === 'lead-L-501')
+    expect(flag?.severity).toBe('unassigned')
+    expect(flag?.type).toBe('lead')
     expect(flags.find((f) => f.id === 'lead-L-502')).toBeUndefined()
   })
 
@@ -66,7 +71,6 @@ describe('computeFlags on the demo data', () => {
 
   it('tags every flag with a type', () => {
     expect(flags.every((f) => f.type !== undefined)).toBe(true)
-    expect(flags.find((f) => f.id === 'lead-L-501')?.type).toBe('lead')
   })
 
   it('gives one film message per SKU', () => {

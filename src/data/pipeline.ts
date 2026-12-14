@@ -4,6 +4,7 @@ import type { Callback, DemoData, Job, Lead, Market, Quote } from './types'
 export type Stage = 'lead' | 'quote' | 'sold' | 'scheduled' | 'done' | 'callback'
 export type QuickView = 'all' | 'quotes' | 'sold' | 'unassigned' | 'callbacks'
 export type DateRange = 'all' | 'week' | 'next30' | 'earlier'
+export type SoldRange = 'any' | 'last7'
 
 export const STAGE_TITLE: Record<Stage, string> = {
   lead: 'Lead',
@@ -39,6 +40,8 @@ export interface PipelineItem {
   valueUsd: number
   peopleIds: string[]
   unassigned: boolean
+  // Salesperson name, for leads only.
+  owner: string | null
   accessNotConfirmed: boolean
   quoteToChase: boolean
   callbacks: Callback[]
@@ -54,6 +57,7 @@ export interface Filters {
   staff: string | 'all'
   market: Market | 'all'
   range: DateRange
+  sold: SoldRange
   q: string
 }
 
@@ -77,6 +81,7 @@ function quoteItem(q: Quote, stage: 'quote' | 'sold', toChase: boolean): Pipelin
     valueUsd: q.amountUsd,
     peopleIds: [],
     unassigned: false,
+    owner: null,
     accessNotConfirmed: false,
     quoteToChase: toChase,
     callbacks: [],
@@ -87,7 +92,7 @@ function quoteItem(q: Quote, stage: 'quote' | 'sold', toChase: boolean): Pipelin
   }
 }
 
-function leadItem(lead: Lead): PipelineItem {
+function leadItem(lead: Lead, salesNameById: Map<string, string>): PipelineItem {
   return {
     key: lead.id,
     kind: 'lead',
@@ -100,6 +105,7 @@ function leadItem(lead: Lead): PipelineItem {
     valueUsd: 0,
     peopleIds: [],
     unassigned: lead.assignedTo === null,
+    owner: lead.assignedTo === null ? null : (salesNameById.get(lead.assignedTo) ?? lead.assignedTo),
     accessNotConfirmed: false,
     quoteToChase: false,
     callbacks: [],
@@ -114,6 +120,7 @@ function leadItem(lead: Lead): PipelineItem {
 // their own rows. Callbacks hang off the job they came from (originalJobId).
 export function buildPipeline(data: DemoData, today: string): PipelineItem[] {
   const items: PipelineItem[] = []
+  const salesNameById = new Map(data.salespeople.map((s) => [s.id, s.name]))
 
   for (const job of data.jobs) {
     const callbacks = data.callbacks.filter((cb) => cb.originalJobId === job.id)
@@ -140,6 +147,7 @@ export function buildPipeline(data: DemoData, today: string): PipelineItem[] {
       valueUsd: job.valueUsd,
       peopleIds: job.assignedPeopleIds,
       unassigned: job.status !== 'done' && job.assignedPeopleIds.length === 0,
+      owner: null,
       accessNotConfirmed: job.status !== 'done' && job.date !== null && job.siteAccessConfirmed !== true,
       quoteToChase: false,
       callbacks,
@@ -159,7 +167,7 @@ export function buildPipeline(data: DemoData, today: string): PipelineItem[] {
     items.push(quoteItem(q, 'quote', quoteToChase(q, today, data)))
   }
 
-  for (const lead of data.leads) items.push(leadItem(lead))
+  for (const lead of data.leads) items.push(leadItem(lead, salesNameById))
 
   return items.sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999') || a.client.localeCompare(b.client))
 }
@@ -198,6 +206,7 @@ function inRange(item: PipelineItem, range: DateRange, today: string): boolean {
 
 export function applyFilters(items: PipelineItem[], f: Filters, today: string): PipelineItem[] {
   const needle = f.q.trim().toLowerCase()
+  const weekAgo = shiftDate(today, -6)
   return items.filter(
     (item) =>
       matchesView(item, f.view) &&
@@ -205,6 +214,8 @@ export function applyFilters(items: PipelineItem[], f: Filters, today: string): 
       (f.staff === 'all' || item.peopleIds.includes(f.staff)) &&
       (f.market === 'all' || item.market === f.market) &&
       inRange(item, f.range, today) &&
+      // Same rule as the This-week Sold tile: a quote signed in the last 7 days.
+      (f.sold === 'any' || (item.quote?.soldDate != null && item.quote.soldDate >= weekAgo && item.quote.soldDate <= today)) &&
       (needle === '' || item.client.toLowerCase().includes(needle)),
   )
 }

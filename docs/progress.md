@@ -1,5 +1,13 @@
 # Progress log
 
+## Dec 15 — Salespeople, sold filter, avatars
+- Added three fictional salespeople (Jim, John, Kenny) in `data/salespeople.json`. Every lead has one (`assignedTo`). The lead detail page has a Salesperson picker that saves to the browser.
+- The This-week Sold tile links to All jobs with "Sold in last 7 days", so its count matches the list. Dated sold quotes are filtered on `soldDate`.
+- Initials avatars on "Who needs what". Requests now come from Kim Whitford (owner) and Agata Ortiz (secretary). Marcus Dunning was added as an installer.
+- The Leads tile now shows 0 "not assigned yet", because every lead has a salesperson.
+- Lint, 38 tests, type check, and build pass. Checked in the browser at desktop width: lead owners, picker persistence after reload, the sold filter count, and the Staff filter for Marcus. Not checked at phone width in this pass. Not committed.
+- Open: confirm Kim's and Agata's surnames. Decide whether the "Who needs what" avatars should be photos or illustrations (currently initials).
+
 ## Dec 14 — Four tabs and job stages
 - Nav is now Today, Schedule, All jobs, Film inventory (desktop tabs and phone bottom nav, no More menu).
 - Removed the People, Quotes and Callbacks pages. /people, /quotes and /callbacks redirect to All jobs with the matching filter.

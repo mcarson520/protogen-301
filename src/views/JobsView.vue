@@ -240,6 +240,7 @@ import {
   type Filters,
   type PipelineItem,
   type QuickView,
+  type SoldRange,
   type Stage,
 } from '../data/pipeline'
 import type { MarketChoice } from '../composables/useMarketFilter'
@@ -252,10 +253,11 @@ const { width } = useDisplay()
 const isPhone = computed(() => width.value < 768)
 const sheetOpen = ref(false)
 
-const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', q: '' }
+const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', sold: 'any', q: '' }
 const STAGE_CHOICES: (Stage | 'all')[] = ['all', ...STAGES]
 const MARKET_CHOICES: MarketChoice[] = ['all', 'residential', 'commercial']
 const RANGE_CHOICES: DateRange[] = ['all', 'week', 'next30', 'earlier']
+const SOLD_CHOICES: SoldRange[] = ['any', 'last7']
 
 const EMPTY_TITLE: Record<QuickView, string> = {
   all: 'No jobs match these filters',
@@ -292,6 +294,7 @@ const filters = computed<Filters>(() => ({
   staff: pick(route.query.staff, ['all', ...(data.value?.people.map((p) => p.id) ?? [])], 'all'),
   market: pick(route.query.market, MARKET_CHOICES, 'all'),
   range: pick(route.query.range, RANGE_CHOICES, 'all'),
+  sold: pick(route.query.sold, SOLD_CHOICES, 'any'),
   q: typeof route.query.q === 'string' ? route.query.q : '',
 }))
 
@@ -302,12 +305,13 @@ const filterProps = computed(() => ({
   staff: filters.value.staff,
   market: filters.value.market as MarketChoice,
   range: filters.value.range,
+  sold: filters.value.sold,
   q: filters.value.q,
 }))
 
 const activeFilterCount = computed(
   () =>
-    (['stage', 'staff', 'market', 'range'] as const).filter((key) => filters.value[key] !== 'all').length +
+    (['stage', 'staff', 'market', 'range', 'sold'] as const).filter((key) => filters.value[key] !== 'all' && filters.value[key] !== 'any').length +
     (filters.value.q ? 1 : 0),
 )
 
@@ -319,7 +323,7 @@ function setParam(key: string, value: string, replace = false): void {
   else router.push({ query })
 }
 
-function onSet(key: 'stage' | 'staff' | 'market' | 'range' | 'q', value: string): void {
+function onSet(key: 'stage' | 'staff' | 'market' | 'range' | 'sold' | 'q', value: string): void {
   setParam(key, value, key === 'q')
 }
 
@@ -348,7 +352,7 @@ function dateLabel(item: PipelineItem): string {
 }
 
 function peopleLabel(item: PipelineItem): string {
-  if (item.kind === 'lead') return item.lead?.assignedTo ?? 'Not assigned'
+  if (item.kind === 'lead') return item.owner ?? 'Not assigned'
   if (item.kind === 'quote') return '—'
   if (item.peopleIds.length === 0) return 'Nobody yet'
   return item.peopleIds.map((id) => nameById.value.get(id) ?? id).join(', ')

@@ -3,7 +3,7 @@ import { applyFilters, buildPipeline, countViews, matchesView, type Filters } fr
 import { loadDemoData } from './loader'
 
 const TODAY = '2026-12-15'
-const ALL: Filters = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', q: '' }
+const ALL: Filters = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', sold: 'any', q: '' }
 
 describe('buildPipeline', () => {
   it('puts a done job with an open callback in the callback stage', async () => {
@@ -38,6 +38,14 @@ describe('applyFilters', () => {
     const searched = applyFilters(items, { ...ALL, q: client.slice(0, 4).toUpperCase() }, TODAY)
     expect(searched.some((item) => item.client === client)).toBe(true)
     expect(searched.every((item) => item.client.toLowerCase().includes(client.slice(0, 4).toLowerCase()))).toBe(true)
+  })
+
+  it('keeps only quotes sold in the last 7 days when the sold filter is set', async () => {
+    const data = await loadDemoData('default')
+    const items = buildPipeline(data, TODAY)
+    const sold = applyFilters(items, { ...ALL, sold: 'last7' }, TODAY)
+    expect(sold.length).toBeGreaterThan(0)
+    expect(sold.every((item) => item.quote?.soldDate != null && item.quote.soldDate >= '2026-12-09')).toBe(true)
   })
 
   it('returns nothing when the view and stage do not overlap', async () => {

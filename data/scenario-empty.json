@@ -149,6 +149,11 @@
       "note": ""
     }
   ],
+  "salespeople": [
+    { "id": "S01", "name": "Jim", "role": "Sales" },
+    { "id": "S02", "name": "John", "role": "Sales" },
+    { "id": "S03", "name": "Kenny", "role": "Sales" }
+  ],
   "jobs": [],
   "skus": [
     {

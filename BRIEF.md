@@ -195,13 +195,14 @@ Mock JSON lives in `/data`. Demo "today" is frozen at **Tuesday, Dec 15, 2026, 6
 | File | Contents |
 |---|---|
 | `company.json` | Fictional company, bases, goals, thresholds |
-| `people.json` | 11 people: 5 full-time, 6 on-call. Base (1–2 per site), lift certification, who's out today |
+| `people.json` | 12 installers: full-time and on-call. Base (1–2 per site), lift certification, who's out today |
+| `salespeople.json` | Three fictional salespeople (Jim, John, Kenny). Every lead belongs to one |
 | `jobs.json` | Yesterday, this week and tomorrow's jobs across both markets, each with its assigned person (or none) |
 | `film-inventory.json` | Invented film SKUs, rolls on hand, box location per roll, reorder points |
 | `quotes.json` | Open and sold quotes, their age, and sold dates |
-| `leads.json` | Leads this week |
-| `callbacks.json` | Warranty callbacks, each with an issue type |
-| `requests.json` | Mock personal requests from the owner, regional manager and office manager (summaries, not real email) |
+| `leads.json` | Leads this week, each with a salesperson (`assignedTo`) |
+| `callbacks.json` | Warranty callbacks, each with an issue type, linked to its original job (`originalJobId`) |
+| `requests.json` | Mock personal requests from the owner (Kim Whitford) and the secretary (Agata Ortiz) (summaries, not real email) |
 | `weather.json` | Mock 5-day forecast for both bases, with below-freezing days marked |
 | `scenario-empty.json` | A quiet day for testing empty states |
 
@@ -251,5 +252,6 @@ Interview notes and what each answer changed: `docs/industry-expert-notes.md`. O
 - **Dec 11 (Who needs you)** — v3.4: "Who needs you today" is built beside Act now on Today. Asks are grouped by person (name and role), soonest due first, with Done and Snooze till tomorrow. Changes are kept in the browser, and Reset demo clears them. Empty state: "Nobody's waiting on you right now."
 - **Dec 14** — v3.5: "Who needs you today" moved to the top of Today, above the overview cards, and is a single checklist ordered by due time across people (not grouped by person). Checking an item marks it done. The "Personal" tag and its description were removed. Today greets the user with "Good morning David". Act now moves below the overview cards, full width.
 - **Dec 14 (simplified Today)** — v3.6: Act now is a tinted panel with Blockers and "Who needs what" side by side (stacked on phones). Blockers show only blockers. "Who needs what" shows only asks due today or tomorrow, with Done (no Snooze). "People and jobs" is renamed "Today's jobs" and sits right after Act now. "This week" comes next, then "Film to pull for tomorrow" at full width. Removed from Today: the middle KPI tiles, Open callbacks, Quotes to chase, and the film-on-hand table. The weather widget was not on Today.
-- **Dec 14 (four tabs, job stages)** — v3.7: nav reduced to Today, Schedule, All jobs and Film inventory. People, Quotes and Callbacks pages were removed, and their old links redirect to All jobs with the matching filter. Every job moves through stages (Lead, Quote, Sold, Scheduled, Done, Callback). Quotes become jobs at the Quote stage, and callbacks stay attached to their original job with a "Callback open" badge. All jobs has quick views (All, Quotes to chase, Sold not scheduled, Unassigned, Open callbacks), URL-synced filters, and a job detail page. **Why:** the ops manager thinks in jobs. Quotes and callbacks are moments in a job's life, not separate things. Open item: the callback issue-type chart needs a new home.
+- **Dec 14 (four tabs, job stages)** — v3.7: nav reduced to Today, Schedule, All jobs and Film inventory. People, Quotes and Callbacks pages were removed, and their old links redirect to All jobs with the matching filter. Every job moves through stages (Lead, Quote, Sold, Scheduled, Done, Callback). Quotes become jobs at the Quote stage, and callbacks stay attached to their original job with a "Callback open" badge. All jobs has quick views (All, Quotes to chase, Sold not scheduled, Unassigned, Open callbacks), URL-synced filters, and a job detail page. **Why:** the ops manager thinks in jobs. Quotes and callbacks are moments in a job's life, not separate things. Callbacks stay on the Callbacks view, which keeps the issue-type chart.
+- **Dec 15 (salespeople, sold filter)** — v3.8: three fictional salespeople (Jim, John, Kenny) own every lead, and a lead's salesperson can be changed on its detail page. The This-week Sold tile links to All jobs with "Sold in last 7 days", so its count matches the list. "Who needs what" rows show initials avatars. Kim Whitford (owner) and Agata Ortiz (secretary) replace the earlier Gail Whitford and Lena Ortiz in requests, and Marcus Dunning is an installer. **Why:** every lead has a salesperson, not an installer, and the tile and its list should agree.
 - **Dec 11 (simplify)** — v3.2: dropped the cost breakdown (one dollar value per job), removed the generator script (JSON is the source of truth), removed the auto tint tech so the team is 11 installers, and cut three flag rules the brief doesn't list (one person out, sold with no date, lift heads-up).

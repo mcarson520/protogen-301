@@ -67,5 +67,7 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 
 - **Every job moves through stages:** Lead, Quote, Sold, Scheduled, Done, with Callback as a badge on the original job. **Why:** the ops manager thinks in jobs. Quotes and callbacks are moments in a job's life, not separate things. Callbacks stay linked to their job through `originalJobId`.
 - **Quick views are the main way in.** All jobs has All, Quotes to chase, Sold not scheduled, Unassigned, and Open callbacks. Filters live in the URL so links and the back button work.
-- **Open:** the callback issue-type chart lost its page and needs a new home.
+- **Callbacks stay on the Callbacks view** (the All jobs Open callbacks view), including the issue-type chart.
+- **Leads belong to a salesperson, not an installer.** Three fictional salespeople (Jim, John, Kenny) own every lead, and the salesperson can be changed on the lead's detail page. **Why:** a lead always has a salesperson. Installers only join once the lead becomes a booked job.
+- **The This-week Sold tile and its filter use the same rule:** quotes sold in the last 7 days. **Why:** the tile's number should match the list it opens.
 

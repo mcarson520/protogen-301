@@ -94,6 +94,14 @@
                   :key="ask.id"
                   class="act-row"
                 >
+                  <v-avatar
+                    :color="ask.from === 'owner' ? 'primary' : 'secondary'"
+                    size="40"
+                    class="act-row__avatar"
+                    :aria-label="ask.fromName"
+                  >
+                    <span class="text-body-2 font-weight-bold">{{ initials(ask.fromName) }}</span>
+                  </v-avatar>
                   <div class="act-row__text">
                     <div class="font-weight-medium">
                       {{ ask.title }}
@@ -234,7 +242,7 @@
         </v-card>
 
         <v-card
-          :to="{ path: '/jobs', query: { stage: 'sold' } }"
+          :to="{ path: '/jobs', query: { sold: 'last7' } }"
           class="kpi-card lift pa-5"
         >
           <div class="text-overline text-medium-emphasis">
@@ -405,6 +413,15 @@ const askRows = computed(() => {
   )
 })
 
+function initials(name: string): string {
+  return name
+    .split(' ')
+    .map((part) => part[0] ?? '')
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+
 function markDone(id: string): void {
   updateRecord('requests', id, { status: 'done' })
 }
@@ -531,6 +548,10 @@ const view = computed(() => {
   min-height: 44px;
   padding: 8px 0;
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.act-row__avatar {
+  flex: 0 0 auto;
 }
 
 .act-row__text {
