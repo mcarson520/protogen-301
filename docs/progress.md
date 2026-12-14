@@ -1,5 +1,12 @@
 # Progress log
 
+## Dec 14 — Simplified Today page
+- Act now is a tinted panel with Blockers and "Who needs what" side by side (stacked on phones, 44px rows, action text wraps).
+- Renamed "People and jobs" to "Today's jobs" and moved it under Act now. Then This week, then Film to pull for tomorrow at full width.
+- Removed the middle KPI tiles, Open callbacks, Quotes to chase, and the film-on-hand table from Today.
+- Checked at 375 and 1440px: no horizontal overflow on phones. Done removes the ask and persists after reload. Reset demo restores it.
+- Lint, tests, and build pass. Not committed yet.
+
 ## Dec 11 — Brief update from ops manager interview
 
 **Done**

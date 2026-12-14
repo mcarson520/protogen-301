@@ -132,13 +132,17 @@ A hidden **demo switcher** (e.g. `?scenario=empty`) loads the empty-day data so 
 
 **Navigation:** Today · Calendar · People · Film inventory · Callbacks · Quotes & sales · All jobs. A market filter (Residential / Commercial) applies only on the All jobs page.
 
-**The Today page has three clearly separate parts:**
+**The Today page, top to bottom:**
 
-- **Act now.** Problems that need a decision before the team rolls out, most serious first. Each one says what's wrong, where, and the one thing to do about it. Also here: **"Who needs you today,"** the personal requests from the owner, regional manager and office manager.
-- **Today's calendar.** Its own section, right under Act now: everything happening today, with who's where and any unassigned jobs marked.
-- **For review.** Everything that's just good to know, visually quieter so it never competes with the problems: the This-week strip, tomorrow's film pull list, film levels, weather (below-freezing days marked), callbacks with the issue-type chart, quotes and sales, and yesterday's output.
+- **Act now.** A tinted panel with two side-by-side boxes (stacked on phones, with full-width 44px rows):
+  - **Blockers · N.** Only blockers: customer name, one detail line (time and reason, e.g. "1:00 PM · J-1044 has no one assigned"), and one action link.
+  - **Who needs what · N.** Only personal asks from the owner, regional manager and office manager that are due today or tomorrow: the ask, "Name, Role · due time", and a Done button.
+- **Today's jobs.** Who is on each job today, with unassigned jobs marked.
+- **This week.** Four tiles: Leads (last 7 days), Quoted, Sold, and Jobs installing (Mon–Sat bars).
+- **Film to pull for tomorrow.** Full width: film, box, need, on hand, and short or OK.
+- Yesterday's output sits at the bottom. Callbacks, quotes to chase and the weather widget live on their own pages, not on Today.
 
-Within "For review", **people/jobs and film inventory are separate sections**, so it's always obvious whether you're looking at who's working or what's on the shelf.
+**Personal asks are not job problems.** They sit in their own box, so they never hide a real blocker.
 
 Design decisions:
 - **Problems before numbers.** Dana's first question is "what's wrong", not "how are we doing".
@@ -246,4 +250,5 @@ Interview notes and what each answer changed: `docs/industry-expert-notes.md`. O
 - **Dec 11 (Act now)** — v3.3: the Act now zone on Today is built from computed flags. Severities are Blocker, Warning, Heads-up and Unassigned. Each flag has a type (people, site, film, weather, callback, quote) and one action. Added a lead flag for new leads with no one assigned. Tomorrow's unassigned jobs are Unassigned; later-week unassigned jobs are no longer flagged. Frost and cold rules use strictly below 32°F. The quote flag is only for big quotes with no reply in 10+ days.
 - **Dec 11 (Who needs you)** — v3.4: "Who needs you today" is built beside Act now on Today. Asks are grouped by person (name and role), soonest due first, with Done and Snooze till tomorrow. Changes are kept in the browser, and Reset demo clears them. Empty state: "Nobody's waiting on you right now."
 - **Dec 14** — v3.5: "Who needs you today" moved to the top of Today, above the overview cards, and is a single checklist ordered by due time across people (not grouped by person). Checking an item marks it done. The "Personal" tag and its description were removed. Today greets the user with "Good morning David". Act now moves below the overview cards, full width.
+- **Dec 14 (simplified Today)** — v3.6: Act now is a tinted panel with Blockers and "Who needs what" side by side (stacked on phones). Blockers show only blockers. "Who needs what" shows only asks due today or tomorrow, with Done (no Snooze). "People and jobs" is renamed "Today's jobs" and sits right after Act now. "This week" comes next, then "Film to pull for tomorrow" at full width. Removed from Today: the middle KPI tiles, Open callbacks, Quotes to chase, and the film-on-hand table. The weather widget was not on Today.
 - **Dec 11 (simplify)** — v3.2: dropped the cost breakdown (one dollar value per job), removed the generator script (JSON is the source of truth), removed the auto tint tech so the team is 11 installers, and cut three flag rules the brief doesn't list (one person out, sold with no date, lift heads-up).

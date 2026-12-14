@@ -8,79 +8,8 @@
     </p>
 
     <section
-      aria-labelledby="who-needs-you"
-      class="mb-8"
-    >
-      <h2
-        id="who-needs-you"
-        class="text-h6 mb-3"
-      >
-        Who needs you today
-      </h2>
-
-      <v-alert
-        v-if="requestItems.length === 0"
-        variant="tonal"
-        title="Nobody's waiting on you right now."
-      />
-      <ul
-        v-else
-        class="request-list"
-      >
-        <li
-          v-for="request in requestItems"
-          :key="request.id"
-          class="request-row"
-        >
-          <input
-            :id="`req-${request.id}`"
-            type="checkbox"
-            class="request-check"
-            @change="markDone(request.id)"
-          >
-          <label
-            :for="`req-${request.id}`"
-            class="request-text"
-          >
-            <span class="text-body-1 font-weight-medium">{{ request.title }}</span>
-            <span class="text-body-2 text-medium-emphasis">
-              {{ request.fromName }}, {{ request.fromRole }} · {{ dueLabel(request) }}
-            </span>
-          </label>
-          <v-btn
-            variant="outlined"
-            min-height="44"
-            :aria-label="`Snooze till tomorrow: ${request.title}`"
-            @click="snoozeTillTomorrow(request.id)"
-          >
-            Snooze till tomorrow
-          </v-btn>
-        </li>
-      </ul>
-    </section>
-
-    <div class="kpi-strip mb-8">
-      <v-card
-        v-for="kpi in view.kpis"
-        :key="kpi.label"
-        :to="kpi.to"
-        class="kpi-card lift pa-5"
-      >
-        <div class="text-overline text-medium-emphasis">
-          {{ kpi.label }}
-        </div>
-        <div class="text-h3 num font-weight-bold my-1">
-          {{ kpi.value }}
-        </div>
-        <div class="text-body-2 text-medium-emphasis">
-          {{ kpi.hint }}
-        </div>
-      </v-card>
-    </div>
-
-    <section
       aria-labelledby="act-now"
-      class="mb-8"
+      class="act-now mb-8"
     >
       <h2
         id="act-now"
@@ -88,56 +17,181 @@
       >
         Act now
       </h2>
-      <div>
-        <v-alert
-          v-if="view.flags.length === 0"
-          type="success"
-          variant="flat"
-          title="All clear for today"
-          :text="`Checked ${view.jobsChecked} ${view.jobsChecked === 1 ? 'job' : 'jobs'} scheduled today. Nothing needs a decision before installers head out.`"
-        />
-
-        <div class="d-flex flex-column ga-3">
-          <v-card
-            v-for="flag in shownFlags"
-            :key="flag.id"
-            :to="flagLink(flag)"
-            variant="outlined"
-            :class="['flag-card', `flag-card--${flag.severity}`]"
+      <div class="act-now__panel pa-4">
+        <v-row>
+          <v-col
+            cols="12"
+            md="6"
           >
-            <div class="pa-4">
-              <div class="d-flex align-center flex-wrap ga-2 mb-1">
-                <v-chip
-                  :color="SEVERITY_THEME[flag.severity]"
-                  variant="flat"
-                  size="small"
-                  label
+            <v-sheet
+              rounded="lg"
+              class="pa-4 h-100"
+            >
+              <h3 class="text-subtitle-1 font-weight-bold mb-2">
+                Blockers · <span class="num">{{ blockerRows.length }}</span>
+              </h3>
+              <p
+                v-if="blockerRows.length === 0"
+                class="text-body-2"
+              >
+                All clear for today. Checked
+                <span class="num">{{ view.jobsChecked }}</span>
+                {{ view.jobsChecked === 1 ? 'job' : 'jobs' }} scheduled today.
+              </p>
+              <ul
+                v-else
+                class="act-list"
+              >
+                <li
+                  v-for="row in blockerRows"
+                  :key="row.flag.id"
+                  class="act-row"
                 >
-                  {{ SEVERITY_LABEL[flag.severity] }}
-                </v-chip>
-                <span class="text-subtitle-1 font-weight-medium">{{ flag.title }}</span>
-              </div>
-              <p class="text-body-2">
-                {{ flag.detail }}
+                  <div class="act-row__text">
+                    <div class="font-weight-medium">
+                      {{ row.title }}
+                    </div>
+                    <div class="text-body-2 text-medium-emphasis">
+                      {{ row.detail }}
+                    </div>
+                  </div>
+                  <v-btn
+                    :to="flagLink(row.flag)"
+                    class="act-row__action"
+                    variant="text"
+                    color="primary"
+                  >
+                    {{ row.flag.action }}
+                  </v-btn>
+                </li>
+              </ul>
+            </v-sheet>
+          </v-col>
+
+          <v-col
+            cols="12"
+            md="6"
+          >
+            <v-sheet
+              rounded="lg"
+              class="pa-4 h-100"
+            >
+              <h3 class="text-subtitle-1 font-weight-bold mb-2">
+                Who needs what · <span class="num">{{ askRows.length }}</span>
+              </h3>
+              <p
+                v-if="askRows.length === 0"
+                class="text-body-2"
+              >
+                Nobody's waiting on you right now.
               </p>
-              <p class="text-body-2 font-weight-medium mt-1">
-                Do this: {{ flag.action }}
-              </p>
-            </div>
-          </v-card>
-        </div>
-        <v-btn
-          v-if="others.length > 3"
-          class="mt-2"
-          variant="text"
-          color="primary"
-          min-height="44"
-          :aria-expanded="showAllFlags"
-          @click="showAllFlags = !showAllFlags"
-        >
-          {{ showAllFlags ? 'Show fewer' : `Show ${others.length - 3} more` }}
-        </v-btn>
+              <ul
+                v-else
+                class="act-list"
+              >
+                <li
+                  v-for="ask in askRows"
+                  :key="ask.id"
+                  class="act-row"
+                >
+                  <div class="act-row__text">
+                    <div class="font-weight-medium">
+                      {{ ask.title }}
+                    </div>
+                    <div class="text-body-2 text-medium-emphasis">
+                      {{ ask.fromName }}, {{ ask.fromRole }} · {{ formatDueTime(ask.dueTime) }}
+                    </div>
+                  </div>
+                  <v-btn
+                    variant="outlined"
+                    min-height="44"
+                    @click="markDone(ask.id)"
+                  >
+                    Done
+                  </v-btn>
+                </li>
+              </ul>
+            </v-sheet>
+          </v-col>
+        </v-row>
       </div>
+    </section>
+
+    <section
+      aria-labelledby="todays-jobs"
+      class="mb-8"
+    >
+      <h2
+        id="todays-jobs"
+        class="text-h6 mb-3"
+      >
+        Today's jobs
+      </h2>
+      <v-alert
+        v-if="view.jobRows.length === 0"
+        variant="tonal"
+        title="No installs scheduled today"
+        :text="view.nextDate ? `Next install is ${formatDate(view.nextDate)}.` : 'Nothing is scheduled ahead.'"
+      />
+      <v-table
+        v-else
+        density="compact"
+      >
+        <thead>
+          <tr>
+            <th>Job</th>
+            <th>People</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="row in view.jobRows"
+            :key="row.job.id"
+          >
+            <td>
+              <span class="font-weight-medium">{{ row.job.id }}</span> {{ row.job.client }}
+              <span class="text-body-2"> · {{ row.job.start }}</span>
+            </td>
+            <td>
+              <v-chip
+                v-if="row.unassigned"
+                size="small"
+                label
+                color="error"
+                variant="flat"
+              >
+                Unassigned
+              </v-chip>
+              <span v-else>{{ row.personNames }}</span>
+            </td>
+            <td class="num">
+              {{ row.available }} of {{ row.job.minPeople }} needed
+            </td>
+            <td>
+              <v-chip
+                size="small"
+                label
+                :color="row.job.siteAccessConfirmed === true ? 'success' : 'warning'"
+                variant="tonal"
+              >
+                {{ row.job.siteAccessConfirmed === true ? 'Confirmed' : 'Not confirmed' }}
+              </v-chip>
+            </td>
+            <td>
+              <a :href="`tel:${row.job.clientPhone}`">{{ row.job.clientPhone }}</a>
+            </td>
+          </tr>
+        </tbody>
+      </v-table>
+      <p
+        v-if="view.outPeople.length"
+        class="mt-3 text-body-2"
+      >
+        Out today: {{ view.outPeople.map((p) => p.name).join(', ') }}
+      </p>
     </section>
 
     <section aria-labelledby="this-week">
@@ -145,7 +199,7 @@
         id="this-week"
         class="text-h6 mb-3"
       >
-        This week at a glance
+        This week
       </h2>
 
       <div class="kpi-strip mb-8">
@@ -223,220 +277,70 @@
           </div>
         </v-card>
       </div>
-
-      <h3 class="text-subtitle-1 font-weight-bold mb-3">
-        For review
-      </h3>
     </section>
 
-    <section>
-      <v-card
-        class="mb-4"
-        variant="flat"
-        color="surface"
-        border
+    <section
+      aria-labelledby="film-tomorrow"
+      class="mb-8"
+    >
+      <h2
+        id="film-tomorrow"
+        class="text-h6 mb-3"
       >
-        <v-card-title class="text-subtitle-1">
-          Yesterday ({{ formatDate(view.yesterday) }})
-        </v-card-title>
-        <v-card-text>
-          <p v-if="view.yesterdayJobs.length === 0">
-            No jobs were scheduled yesterday.
-          </p>
-          <p v-else>
-            <span class="num">{{ view.doneYesterday.length }}</span> jobs closed,
-            <span class="num">{{ view.sqftYesterday.toLocaleString('en-US') }}</span> sq ft installed.
-          </p>
-          <ul
-            v-if="view.partialYesterday.length"
-            class="ml-5"
+        Film to pull for tomorrow
+      </h2>
+      <v-alert
+        v-if="view.tomorrowFilm.length === 0"
+        variant="tonal"
+        title="Nothing to pull for tomorrow."
+      />
+      <v-table
+        v-else
+        density="compact"
+      >
+        <thead>
+          <tr>
+            <th>Film</th>
+            <th>Box</th>
+            <th class="text-end">
+              Need
+            </th>
+            <th class="text-end">
+              On hand
+            </th>
+            <th>Jobs</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            v-for="row in view.tomorrowFilm"
+            :key="row.sku"
           >
-            <li
-              v-for="job in view.partialYesterday"
-              :key="job.id"
-            >
-              {{ job.id }} {{ job.client }} is unfinished. {{ job.notes }}
-            </li>
-          </ul>
-        </v-card-text>
-      </v-card>
-
-      <v-row>
-        <v-col
-          cols="12"
-          md="6"
-        >
-          <h3 class="text-subtitle-1 font-weight-bold mb-2">
-            People and jobs
-          </h3>
-          <v-alert
-            v-if="view.jobRows.length === 0"
-            variant="tonal"
-            title="No installs scheduled today"
-            :text="view.nextDate ? `Next install is ${formatDate(view.nextDate)}.` : 'Nothing is scheduled ahead.'"
-          />
-          <v-table
-            v-else
-            density="compact"
-          >
-            <thead>
-              <tr>
-                <th>Job</th>
-                <th>People</th>
-                <th>Available</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in view.jobRows"
-                :key="row.job.id"
-              >
-                <td>
-                  <span class="font-weight-medium">{{ row.job.id }}</span> {{ row.job.client }}
-                  <span class="text-body-2"> · {{ row.job.start }}</span>
-                </td>
-                <td>
-                  <v-chip
-                    v-if="row.unassigned"
-                    size="small"
-                    label
-                    color="error"
-                    variant="flat"
-                  >
-                    Unassigned
-                  </v-chip>
-                  <span v-else>{{ row.personNames }}</span>
-                </td>
-                <td class="num">
-                  {{ row.available }} of {{ row.job.minPeople }} needed
-                </td>
-              </tr>
-            </tbody>
-          </v-table>
-          <p
-            v-if="view.outPeople.length"
-            class="mt-3 text-body-2"
-          >
-            Out today: {{ view.outPeople.map((p) => p.name).join(', ') }}
-          </p>
-        </v-col>
-
-        <v-col
-          cols="12"
-          md="6"
-        >
-          <h3 class="text-subtitle-1 font-weight-bold mb-2">
-            Film on hand
-          </h3>
-          <v-table density="compact">
-            <thead>
-              <tr>
-                <th>SKU</th>
-                <th class="text-end">
-                  On hand
-                </th>
-                <th class="text-end">
-                  Needed this week
-                </th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in view.filmRows"
-                :key="row.sku"
-              >
-                <td>{{ row.name }}</td>
-                <td class="num text-end">
-                  {{ row.onHand }}
-                </td>
-                <td class="num text-end">
-                  {{ row.needed }}
-                </td>
-                <td>{{ row.status }}</td>
-              </tr>
-            </tbody>
-          </v-table>
-        </v-col>
-      </v-row>
-
-      <v-row class="mt-2">
-        <v-col
-          cols="12"
-          md="6"
-        >
-          <h3 class="text-subtitle-1 font-weight-bold mb-2">
-            Open callbacks
-          </h3>
-          <p v-if="view.callbacks.length === 0">
-            No open callbacks.
-          </p>
-          <v-list
-            v-else
-            density="compact"
-          >
-            <v-list-item
-              v-for="cb in view.callbacks"
-              :key="cb.id"
-              :title="`${cb.id} ${cb.client}`"
-              :subtitle="`${cb.issue} · open ${cb.daysOpen} days`"
-              :to="{ path: '/callbacks', query: { id: cb.id } }"
-            />
-          </v-list>
-        </v-col>
-        <v-col
-          cols="12"
-          md="6"
-        >
-          <h3 class="text-subtitle-1 font-weight-bold mb-2">
-            Quotes to chase
-          </h3>
-          <p v-if="view.quotes.length === 0">
-            No open quotes need a nudge.
-          </p>
-          <v-list
-            v-else
-            density="compact"
-          >
-            <v-list-item
-              v-for="q in view.quotes"
-              :key="q.id"
-              :title="`${q.id} ${q.client} · $${q.amountUsd.toLocaleString('en-US')}`"
-              :subtitle="`Expires ${formatDate(q.expiresOn)}`"
-              :to="{ path: '/quotes', query: { id: q.id } }"
-            />
-          </v-list>
-        </v-col>
-      </v-row>
+            <td>{{ row.name }}</td>
+            <td>{{ row.box }}</td>
+            <td class="num text-end">
+              {{ row.needed }}
+            </td>
+            <td class="num text-end">
+              {{ row.onHand }}
+            </td>
+            <td>{{ row.jobs.join(', ') }}</td>
+            <td>{{ row.short ? 'Short' : 'OK' }}</td>
+          </tr>
+        </tbody>
+      </v-table>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useDemoData } from '../data/useDemoData'
-import { formatDueTime, prioritizeRequests } from '../data/requests'
-import type { Request } from '../data/types'
-import { computeFlags, type Flag, type Severity } from '../flags/flags'
+import { formatDueTime, isVisibleRequest, prioritizeRequests } from '../data/requests'
+import { computeFlags, type Flag } from '../flags/flags'
 
 const { data, updateRecord } = useDemoData()
-
-const SEVERITY_LABEL: Record<Severity, string> = {
-  blocker: 'Blocker',
-  warning: 'Warning',
-  headsUp: 'Heads-up',
-  unassigned: 'Unassigned',
-}
-
-// Theme color names from the Vuetify theme (see plugins/vuetify.ts)
-const SEVERITY_THEME: Record<Severity, string> = {
-  blocker: 'error',
-  warning: 'warning',
-  headsUp: 'info',
-  unassigned: 'primary',
-}
-
-const showAllFlags = ref(false)
 
 const DAY_MS = 86_400_000
 
@@ -444,8 +348,13 @@ function shiftDate(iso: string, days: number): string {
   return new Date(Date.parse(`${iso}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
 }
 
-function daysBetween(from: string, to: string): number {
-  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS)
+// Converts a 24-hour "13:00" job start into "1:00 PM"
+function formatClock(time: string | null): string {
+  if (!time) return 'Time TBD'
+  const [hour, minute] = time.split(':').map(Number)
+  const suffix = hour >= 12 ? 'PM' : 'AM'
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12
+  return `${hour12}:${String(minute).padStart(2, '0')} ${suffix}`
 }
 
 function formatDate(iso: string): string {
@@ -475,27 +384,29 @@ function flagLink(flag: Flag) {
   return { path: `/${flag.target.page}`, query: { id: flag.target.id } }
 }
 
-const blockers = computed(() => view.value?.flags.filter((f) => f.severity === 'blocker') ?? [])
-const others = computed(() => view.value?.flags.filter((f) => f.severity !== 'blocker') ?? [])
-const visibleOthers = computed(() => (showAllFlags.value ? others.value : others.value.slice(0, 3)))
-const shownFlags = computed(() => [...blockers.value, ...visibleOthers.value])
-const requestItems = computed(() => (view.value ? prioritizeRequests(data.value?.requests ?? [], view.value.today) : []))
+const blockerRows = computed(() => {
+  const jobs = data.value?.jobs ?? []
+  return (view.value?.flags ?? [])
+    .filter((flag) => flag.severity === 'blocker')
+    .map((flag) => {
+      const job = flag.target.page === 'jobs' ? jobs.find((j) => j.id === flag.target.id) : undefined
+      if (!job) return { flag, title: flag.title, detail: flag.detail }
+      return { flag, title: job.client, detail: `${formatClock(job.start)} · ${flag.title}` }
+    })
+})
 
-function dueLabel(request: Request): string {
-  const today = view.value?.today ?? ''
-  let when = formatDate(request.dueOn)
-  if (request.dueOn === today) when = 'today'
-  else if (request.dueOn === shiftDate(today, 1)) when = 'tomorrow'
-  return `Due ${when} by ${formatDueTime(request.dueTime)}`
-}
+// Only asks due today or tomorrow, soonest first
+const askRows = computed(() => {
+  if (!view.value) return []
+  const today = view.value.today
+  const tomorrow = shiftDate(today, 1)
+  return prioritizeRequests(data.value?.requests ?? [], today).filter(
+    (r) => isVisibleRequest(r, today) && r.dueOn <= tomorrow,
+  )
+})
 
 function markDone(id: string): void {
   updateRecord('requests', id, { status: 'done' })
-}
-
-function snoozeTillTomorrow(id: string): void {
-  const today = view.value?.today ?? ''
-  updateRecord('requests', id, { status: 'snoozed', snoozedUntil: shiftDate(today, 1) })
 }
 
 // Today always shows every market.
@@ -504,8 +415,6 @@ const view = computed(() => {
   if (!d) return null
 
   const today = d.company.demoNow.slice(0, 10)
-  const yesterday = shiftDate(today, -1)
-  const weekEnd = shiftDate(today, 6)
 
   const flagResult = computeFlags(d, today)
 
@@ -520,41 +429,19 @@ const view = computed(() => {
     }
   })
 
-  const yesterdayJobs = d.jobs.filter((j) => j.date === yesterday)
-  const doneYesterday = yesterdayJobs.filter((j) => j.status === 'done')
-  const partialYesterday = yesterdayJobs.filter((j) => j.status === 'partial')
-  const sqftYesterday = doneYesterday.reduce((sum, j) => sum + j.sqft, 0)
-
   // Film is shared across all jobs, so these counts are not split by market.
-  const activeWeek = d.jobs.filter((j) => j.status !== 'done' && j.date !== null && j.date >= today && j.date <= weekEnd)
-  const filmRows = d.skus.map((s) => {
-    const needed = activeWeek.reduce((sum, j) => sum + (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0), 0)
-    const left = s.onHand - needed
-    let status = 'OK'
-    if (left < 0) status = 'Short'
-    else if (left < s.reorderPoint) status = 'Reorder'
-    if (s.reorderRequested && status !== 'OK') status = 'Reorder requested'
-    return { sku: s.sku, name: s.name, onHand: s.onHand, needed, status }
+  const tomorrow = shiftDate(today, 1)
+  const tomorrowJobs = d.jobs.filter((j) => j.status !== 'done' && j.date === tomorrow)
+  const tomorrowFilm = d.skus.flatMap((s) => {
+    const users = tomorrowJobs.filter((j) => (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0) > 0)
+    const needed = users.reduce((sum, j) => sum + (j.film.find((f) => f.sku === s.sku)?.rolls ?? 0), 0)
+    if (needed === 0) return []
+    return [{ sku: s.sku, name: s.name, box: s.box, onHand: s.onHand, needed, short: s.onHand < needed, jobs: users.map((j) => j.client) }]
   })
-
-  const callbacks = d.callbacks
-    .filter((c) => c.status !== 'closed')
-    .map((c) => ({ ...c, daysOpen: daysBetween(c.openedOn, today) }))
-
-  const quotes = d.quotes
-    .filter((q) => q.status === 'open' && !q.followedUp)
-    .sort((a, b) => a.expiresOn.localeCompare(b.expiresOn))
-
   const nextDate =
     d.jobs
       .flatMap((j) => (j.date !== null && j.date > today && j.status !== 'done' ? [j.date] : []))
       .sort()[0] ?? null
-
-  const jobsStaffed = jobRows.filter((r) => !r.unassigned && r.available >= r.job.minPeople).length
-  const callbacksOverdue = callbacks.filter((c) => c.status === 'open' && c.daysOpen > d.company.thresholds.callbackTargetDays).length
-  const quotesExpiring = quotes.filter(
-    (q) => daysBetween(today, q.expiresOn) <= d.company.thresholds.quoteExpiryWarningDays,
-  ).length
 
   const weekdayIndex = new Date(`${today}T00:00:00Z`).getUTCDay()
   const monday = shiftDate(today, weekdayIndex === 0 ? 1 : 1 - weekdayIndex)
@@ -587,40 +474,13 @@ const view = computed(() => {
 
   return {
     today,
-    yesterday,
     thisWeek,
     flags: flagResult.flags,
     jobsChecked: flagResult.jobsToday,
     jobRows,
     nextDate,
-    yesterdayJobs,
-    doneYesterday,
-    partialYesterday,
-    sqftYesterday,
-    filmRows,
-    callbacks,
-    quotes,
     outPeople: d.people.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable'),
-    kpis: [
-      {
-        label: 'Jobs today',
-        value: jobsToday.length,
-        hint: `${jobsStaffed} of ${jobsToday.length} fully staffed`,
-        to: '/jobs',
-      },
-      {
-        label: 'Open callbacks',
-        value: callbacks.length,
-        hint: `${callbacksOverdue} past the ${d.company.thresholds.callbackTargetDays}-day target`,
-        to: '/callbacks',
-      },
-      {
-        label: 'Quotes to chase',
-        value: quotes.length,
-        hint: `${quotesExpiring} expiring within ${d.company.thresholds.quoteExpiryWarningDays} days`,
-        to: '/quotes',
-      },
-    ],
+    tomorrowFilm,
   }
 })
 </script>
@@ -652,55 +512,58 @@ const view = computed(() => {
   background: rgb(var(--v-theme-primary));
 }
 
-.request-list {
+.act-now__panel {
+  background: rgb(var(--v-theme-warning) / 0.08);
+  border-radius: 12px;
+}
+
+.act-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.request-row {
+.act-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 12px 0;
+  min-height: 44px;
+  padding: 8px 0;
   border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
 }
 
-.request-check {
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
-  accent-color: rgb(var(--v-theme-primary));
-  cursor: pointer;
-}
-
-.request-text {
-  display: flex;
-  flex: 1 1 220px;
-  flex-direction: column;
+.act-row__text {
+  flex: 1 1 200px;
   min-width: 0;
-  cursor: pointer;
 }
 
-.flag-card {
-  border-width: 1px;
+.act-row__action {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 44px;
+  max-width: 100%;
+  margin-left: auto;
+  white-space: normal;
+  text-align: right;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
-.flag-card--blocker {
-  border-width: 2px;
-  border-color: rgb(var(--v-theme-error));
+.act-row__action :deep(.v-btn__content) {
+  white-space: normal;
+  text-align: right;
 }
 
-.flag-card--warning {
-  border-color: rgb(var(--v-theme-warning));
-}
+@media (max-width: 599px) {
+  .act-row__action {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
 
-.flag-card--headsUp {
-  border-color: rgb(var(--v-theme-info));
-}
-
-.flag-card--unassigned {
-  border-color: rgb(var(--v-theme-primary));
+  .act-row__action :deep(.v-btn__content) {
+    text-align: left;
+  }
 }
 </style>

@@ -3,6 +3,7 @@
     {
       "id": "J-1036",
       "client": "Okafor residence",
+      "clientPhone": "555-0101",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -32,6 +33,7 @@
     {
       "id": "J-1038",
       "client": "Eastwood Library stairwell",
+      "clientPhone": "555-0102",
       "market": "commercial",
       "product": "safety",
       "install": "interior",
@@ -61,6 +63,7 @@
     {
       "id": "J-1039",
       "client": "Holt residence",
+      "clientPhone": "555-0103",
       "market": "residential",
       "product": "decorative",
       "install": "interior",
@@ -90,6 +93,7 @@
     {
       "id": "J-1040",
       "client": "Brightline Dental",
+      "clientPhone": "555-0104",
       "market": "commercial",
       "product": "decorative",
       "install": "interior",
@@ -119,6 +123,7 @@
     {
       "id": "J-1041",
       "client": "Pruitt residence",
+      "clientPhone": "555-0105",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -148,6 +153,7 @@
     {
       "id": "J-1042",
       "client": "Lakeshore Elementary",
+      "clientPhone": "555-0106",
       "market": "commercial",
       "product": "safety",
       "install": "interior",
@@ -177,6 +183,7 @@
     {
       "id": "J-1044",
       "client": "Lindqvist residence",
+      "clientPhone": "555-0107",
       "market": "residential",
       "product": "decorative",
       "install": "interior",
@@ -206,6 +213,7 @@
     {
       "id": "J-1045",
       "client": "Gale residence",
+      "clientPhone": "555-0108",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -235,6 +243,7 @@
     {
       "id": "J-1046",
       "client": "Northgate Pharmacy",
+      "clientPhone": "555-0109",
       "market": "commercial",
       "product": "solar",
       "install": "interior",
@@ -264,6 +273,7 @@
     {
       "id": "J-1048",
       "client": "Ostrander residence",
+      "clientPhone": "555-0110",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -293,6 +303,7 @@
     {
       "id": "J-1050",
       "client": "Hartley residence",
+      "clientPhone": "555-0111",
       "market": "residential",
       "product": "decorative",
       "install": "interior",
@@ -322,6 +333,7 @@
     {
       "id": "J-1052",
       "client": "Summit Credit Union",
+      "clientPhone": "555-0112",
       "market": "commercial",
       "product": "safety",
       "install": "interior",
@@ -351,6 +363,7 @@
     {
       "id": "J-1058",
       "client": "Eastwood Library stairwell (return)",
+      "clientPhone": "555-0113",
       "market": "commercial",
       "product": "safety",
       "install": "interior",
@@ -380,6 +393,7 @@
     {
       "id": "J-1051",
       "client": "Corner Cafe storefront",
+      "clientPhone": "555-0114",
       "market": "commercial",
       "product": "solar",
       "install": "exterior",
@@ -409,6 +423,7 @@
     {
       "id": "J-1054",
       "client": "Alder residence sunroom",
+      "clientPhone": "555-0115",
       "market": "residential",
       "product": "decorative",
       "install": "interior",
@@ -438,6 +453,7 @@
     {
       "id": "J-1055",
       "client": "Mendez residence",
+      "clientPhone": "555-0116",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -467,6 +483,7 @@
     {
       "id": "J-1056",
       "client": "Kowal residence",
+      "clientPhone": "555-0117",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -496,6 +513,7 @@
     {
       "id": "J-1060",
       "client": "Stonebridge Dental",
+      "clientPhone": "555-0118",
       "market": "commercial",
       "product": "safety",
       "install": "interior",
@@ -525,6 +543,7 @@
     {
       "id": "J-0961",
       "client": "Hollis residence",
+      "clientPhone": "555-0119",
       "market": "residential",
       "product": "solar",
       "install": "interior",
@@ -554,6 +573,7 @@
     {
       "id": "J-0962",
       "client": "Bayview Clinic",
+      "clientPhone": "555-0120",
       "market": "commercial",
       "product": "safety",
       "install": "interior",

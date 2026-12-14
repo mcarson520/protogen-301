@@ -45,6 +45,7 @@ export interface JobFilm {
 export interface Job {
   id: string
   client: string
+  clientPhone: string
   market: Market
   product: Line
   install: 'interior' | 'exterior'
