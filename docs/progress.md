@@ -50,3 +50,19 @@
 
 **Next**
 - Build the brief screens, then deploy to Vercel (needs Megan to log in or import the repo).
+
+## Dec 11 (Who needs you today) — Personal asks on Today
+
+**Done**
+- "Who needs you today" sits beside Act now on Today (two columns at 960px and wider, stacked below). Asks are grouped by person with name and role, soonest due first, with "by 9 AM" style due labels.
+- Each ask has Done and Snooze till tomorrow. Changes save in localStorage, and the header "Reset demo" button restores them.
+- Personal asks look different from job flags: a "Personal" chip and neutral outlined cards.
+- Empty state: "Nobody's waiting on you right now."
+- Checked at 1440px (no horizontal overflow) and after Reset demo. Lint, type check, 33 tests and build pass.
+
+**Not built yet**
+- Verify the empty state in the browser.
+- Brief screens still open: This-week strip, film pull list, callback chart, weather widget, Calendar day picker, and nav changes.
+
+**Next**
+- Choose a treatment for Act now cards, then build the For review cards.

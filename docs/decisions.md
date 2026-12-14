@@ -56,7 +56,7 @@ Source of truth for colors: [src/theme/tokens.ts](../src/theme/tokens.ts). Vueti
 ## Ops manager interview (Dec 11)
 
 - **People, not crews.** Staffing is 1–2 people per site with an on-call pool. Jobs are assigned to individual people. Full notes in [industry-expert-notes.md](industry-expert-notes.md).
-- **Personal requests are separate from flags.** "Who needs you today" (owner, regional manager, office manager) sits in Act now but is never a job flag. The demo uses mock summaries.
+- **Personal requests are separate from flags.** "Who needs you today" (owner, regional manager, office manager) sits in Act now but is never a job flag. The demo uses mock summaries. It is a separate column beside Act now on Today, with a "Personal" label and neutral cards, so it does not look like a job problem. Done and Snooze changes are saved in the browser, and Reset demo clears them. Sender names and roles are fictional, and each ask has a due time.
 - **Exterior cold rule is below freezing (32°F).** Interior glass that can frost (sunrooms, storefronts, unheated rooms) is a warning.
 - **Film pull list uses need, have, box** for tomorrow's jobs, with the jobs that need each film.
 - **Callbacks track issue type** (bubbles, edge lift, haze/curing, dust under film, peeling, scratch) and show a chart by type.

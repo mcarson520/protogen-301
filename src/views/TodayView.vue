@@ -1,8 +1,63 @@
 <template>
   <div v-if="view">
-    <h1 class="text-h5 mb-3">
+    <h1 class="text-h5 mb-1">
       Today · {{ formatDate(view.today) }}
     </h1>
+    <p class="text-body-1 mb-6">
+      Good morning David
+    </p>
+
+    <section
+      aria-labelledby="who-needs-you"
+      class="mb-8"
+    >
+      <h2
+        id="who-needs-you"
+        class="text-h6 mb-3"
+      >
+        Who needs you today
+      </h2>
+
+      <v-alert
+        v-if="requestItems.length === 0"
+        variant="tonal"
+        title="Nobody's waiting on you right now."
+      />
+      <ul
+        v-else
+        class="request-list"
+      >
+        <li
+          v-for="request in requestItems"
+          :key="request.id"
+          class="request-row"
+        >
+          <input
+            :id="`req-${request.id}`"
+            type="checkbox"
+            class="request-check"
+            @change="markDone(request.id)"
+          >
+          <label
+            :for="`req-${request.id}`"
+            class="request-text"
+          >
+            <span class="text-body-1 font-weight-medium">{{ request.title }}</span>
+            <span class="text-body-2 text-medium-emphasis">
+              {{ request.fromName }}, {{ request.fromRole }} · {{ dueLabel(request) }}
+            </span>
+          </label>
+          <v-btn
+            variant="outlined"
+            min-height="44"
+            :aria-label="`Snooze till tomorrow: ${request.title}`"
+            @click="snoozeTillTomorrow(request.id)"
+          >
+            Snooze till tomorrow
+          </v-btn>
+        </li>
+      </ul>
+    </section>
 
     <div class="kpi-strip mb-8">
       <v-card
@@ -278,9 +333,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useDemoData } from '../data/useDemoData'
+import { formatDueTime, prioritizeRequests } from '../data/requests'
+import type { Request } from '../data/types'
 import { computeFlags, type Flag, type Severity } from '../flags/flags'
 
-const { data } = useDemoData()
+const { data, updateRecord } = useDemoData()
 
 const SEVERITY_LABEL: Record<Severity, string> = {
   blocker: 'Blocker',
@@ -326,6 +383,24 @@ const blockers = computed(() => view.value?.flags.filter((f) => f.severity === '
 const others = computed(() => view.value?.flags.filter((f) => f.severity !== 'blocker') ?? [])
 const visibleOthers = computed(() => (showAllFlags.value ? others.value : others.value.slice(0, 3)))
 const shownFlags = computed(() => [...blockers.value, ...visibleOthers.value])
+const requestItems = computed(() => (view.value ? prioritizeRequests(data.value?.requests ?? [], view.value.today) : []))
+
+function dueLabel(request: Request): string {
+  const today = view.value?.today ?? ''
+  let when = formatDate(request.dueOn)
+  if (request.dueOn === today) when = 'today'
+  else if (request.dueOn === shiftDate(today, 1)) when = 'tomorrow'
+  return `Due ${when} by ${formatDueTime(request.dueTime)}`
+}
+
+function markDone(id: string): void {
+  updateRecord('requests', id, { status: 'done' })
+}
+
+function snoozeTillTomorrow(id: string): void {
+  const today = view.value?.today ?? ''
+  updateRecord('requests', id, { status: 'snoozed', snoozedUntil: shiftDate(today, 1) })
+}
 
 // Today always shows every market.
 const view = computed(() => {
@@ -425,6 +500,37 @@ const view = computed(() => {
 </script>
 
 <style scoped>
+.request-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.request-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.request-check {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  accent-color: rgb(var(--v-theme-primary));
+  cursor: pointer;
+}
+
+.request-text {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+}
+
 .flag-card {
   border-width: 1px;
 }

@@ -122,10 +122,13 @@ export interface Lead {
 export interface Request {
   id: string
   from: 'owner' | 'regional_manager' | 'office_manager'
+  fromName: string
+  fromRole: string
   kind: 'approval' | 'report' | 'meeting' | 'reply'
   title: string
   detail: string
   dueOn: string
+  dueTime: string
   status: 'open' | 'done' | 'snoozed'
   snoozedUntil: string | null
 }
