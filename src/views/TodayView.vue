@@ -140,14 +140,96 @@
       </div>
     </section>
 
-    <section aria-labelledby="for-review">
+    <section aria-labelledby="this-week">
       <h2
-        id="for-review"
+        id="this-week"
         class="text-h6 mb-3"
       >
-        For review
+        This week at a glance
       </h2>
 
+      <div class="kpi-strip mb-8">
+        <v-card
+          :to="'/quotes'"
+          class="kpi-card lift pa-5"
+        >
+          <div class="text-overline text-medium-emphasis">
+            Leads, last 7 days
+          </div>
+          <div class="text-h3 num font-weight-bold my-1">
+            {{ view.thisWeek.leads.count }}
+          </div>
+          <div class="text-body-2 text-medium-emphasis">
+            <span class="num">{{ view.thisWeek.leads.unassigned }}</span> not assigned yet
+          </div>
+        </v-card>
+
+        <v-card
+          :to="'/quotes'"
+          class="kpi-card lift pa-5"
+        >
+          <div class="text-overline text-medium-emphasis">
+            Quoted, last 7 days
+          </div>
+          <div class="text-h3 num font-weight-bold my-1">
+            {{ formatUsd(view.thisWeek.quoted.usd) }}
+          </div>
+          <div class="text-body-2 text-medium-emphasis">
+            <span class="num">{{ view.thisWeek.quoted.count }}</span> quotes sent
+          </div>
+        </v-card>
+
+        <v-card
+          :to="'/quotes'"
+          class="kpi-card lift pa-5"
+        >
+          <div class="text-overline text-medium-emphasis">
+            Sold, last 7 days
+          </div>
+          <div class="text-h3 num font-weight-bold my-1">
+            {{ formatUsd(view.thisWeek.sold.usd) }}
+          </div>
+          <div class="text-body-2 text-medium-emphasis">
+            <span class="num">{{ view.thisWeek.sold.count }}</span> sold,
+            <span class="num">{{ view.thisWeek.sold.unscheduled }}</span> not scheduled yet
+          </div>
+        </v-card>
+
+        <v-card
+          :to="'/schedule'"
+          class="kpi-card lift pa-5"
+        >
+          <div class="text-overline text-medium-emphasis">
+            Jobs installing, Mon–Sat
+          </div>
+          <div class="text-h3 num font-weight-bold my-1">
+            {{ view.thisWeek.installing.count }}
+          </div>
+          <div
+            class="day-bars"
+            aria-hidden="true"
+          >
+            <div
+              v-for="day in view.thisWeek.installing.days"
+              :key="day.date"
+              class="day-bar"
+            >
+              <div
+                class="day-bar-fill"
+                :style="{ height: barHeight(day.count) }"
+              />
+              <span class="text-caption text-medium-emphasis">{{ dayLabel(day.date) }}</span>
+            </div>
+          </div>
+        </v-card>
+      </div>
+
+      <h3 class="text-subtitle-1 font-weight-bold mb-3">
+        For review
+      </h3>
+    </section>
+
+    <section>
       <v-card
         class="mb-4"
         variant="flat"
@@ -375,6 +457,20 @@ function formatDate(iso: string): string {
   })
 }
 
+function dayLabel(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })
+}
+
+function formatUsd(amount: number): string {
+  return amount.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+}
+
+function barHeight(count: number): string {
+  const counts = view.value?.thisWeek.installing.days.map((d) => d.count) ?? []
+  const max = Math.max(1, ...counts)
+  return `${Math.round((count / max) * 36)}px`
+}
+
 function flagLink(flag: Flag) {
   return { path: `/${flag.target.page}`, query: { id: flag.target.id } }
 }
@@ -460,9 +556,39 @@ const view = computed(() => {
     (q) => daysBetween(today, q.expiresOn) <= d.company.thresholds.quoteExpiryWarningDays,
   ).length
 
+  const weekdayIndex = new Date(`${today}T00:00:00Z`).getUTCDay()
+  const monday = shiftDate(today, weekdayIndex === 0 ? 1 : 1 - weekdayIndex)
+  const weekDays = Array.from({ length: 6 }, (_, i) => shiftDate(monday, i))
+  const weekAgo = shiftDate(today, -6)
+  const inLastWeek = (iso: string | null | undefined) => iso !== null && iso !== undefined && iso >= weekAgo && iso <= today
+
+  const weekLeads = d.leads.filter((l) => inLastWeek(l.createdOn))
+  const weekSentQuotes = d.quotes.filter((q) => inLastWeek(q.sentOn))
+  const weekSoldQuotes = d.quotes.filter((q) => q.status === 'won' && inLastWeek(q.soldDate))
+  const isScheduled = (client: string) => d.jobs.some((j) => j.client === client && j.date !== null)
+  const weekJobs = d.jobs.filter((j) => j.date !== null && weekDays.includes(j.date))
+
+  const thisWeek = {
+    leads: { count: weekLeads.length, unassigned: weekLeads.filter((l) => l.assignedTo === null).length },
+    quoted: { count: weekSentQuotes.length, usd: weekSentQuotes.reduce((sum, q) => sum + q.amountUsd, 0) },
+    sold: {
+      count: weekSoldQuotes.length,
+      usd: weekSoldQuotes.reduce((sum, q) => sum + q.amountUsd, 0),
+      unscheduled: weekSoldQuotes.filter((q) => !isScheduled(q.client)).length,
+    },
+    installing: {
+      count: weekJobs.length,
+      days: weekDays.map((date) => ({
+        date,
+        count: weekJobs.filter((j) => j.date === date).length,
+      })),
+    },
+  }
+
   return {
     today,
     yesterday,
+    thisWeek,
     flags: flagResult.flags,
     jobsChecked: flagResult.jobsToday,
     jobRows,
@@ -500,6 +626,32 @@ const view = computed(() => {
 </script>
 
 <style scoped>
+.day-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 56px;
+  margin-top: 4px;
+}
+
+.day-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+}
+
+.day-bar-fill {
+  width: 100%;
+  max-width: 14px;
+  min-height: 2px;
+  border-radius: 3px;
+  background: rgb(var(--v-theme-primary));
+}
+
 .request-list {
   list-style: none;
   margin: 0;
