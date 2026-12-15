@@ -66,17 +66,60 @@
           <dt>Value</dt>
           <dd>{{ item.kind === 'lead' ? 'Not priced yet' : money(item.valueUsd) }}</dd>
           <dt>Date and time</dt>
-          <dd>{{ dateText }}</dd>
+          <dd
+            v-if="item.job && item.job.status !== 'done'"
+            class="schedule-inputs"
+          >
+            <v-text-field
+              :model-value="item.job.date"
+              type="date"
+              aria-label="Job date"
+              density="compact"
+              variant="outlined"
+              hide-details
+              @update:model-value="(value: string) => moveJob({ date: value })"
+            />
+            <v-text-field
+              :model-value="item.job.start"
+              type="time"
+              aria-label="Job start time"
+              density="compact"
+              variant="outlined"
+              hide-details
+              @update:model-value="(value: string) => moveJob({ start: value })"
+            />
+          </dd>
+          <dd v-else>
+            {{ dateText }}
+          </dd>
           <template v-if="item.job">
             <dt>Site access</dt>
-            <dd>
-              {{ item.job.siteAccessConfirmed === true ? 'Confirmed' : 'Not confirmed' }}
+            <dd class="site-access">
+              <v-chip
+                size="small"
+                label
+                variant="tonal"
+                :color="item.job.siteAccessConfirmed === true ? 'success' : 'warning'"
+                :prepend-icon="item.job.siteAccessConfirmed === true ? 'mdi-check-circle' : undefined"
+              >
+                {{ item.job.siteAccessConfirmed === true ? 'Confirmed' : 'Not confirmed' }}
+              </v-chip>
               <span
                 v-if="item.job.accessNote"
                 class="text-medium-emphasis"
               >
                 · {{ item.job.accessNote }}
               </span>
+              <v-btn
+                v-if="item.job.siteAccessConfirmed !== true"
+                color="primary"
+                variant="tonal"
+                size="small"
+                min-height="36"
+                @click="markSiteConfirmed"
+              >
+                Mark site confirmed
+              </v-btn>
             </dd>
             <dt>Notes</dt>
             <dd>{{ item.job.notes || 'None' }}</dd>
@@ -101,7 +144,7 @@
         <v-select
           :model-value="item.job.assignedPeopleIds"
           :items="peopleItems"
-          label="People (1 to 2)"
+          label="Installers (1 to 2)"
           multiple
           chips
           density="comfortable"
@@ -140,7 +183,7 @@
           Assign
         </h2>
         <p class="text-body-2 text-medium-emphasis">
-          This is a quote. People are assigned once it's sold and booked for a date.
+          This is a quote. Installers are assigned once it's sold and booked for a date.
         </p>
       </v-card>
 
@@ -227,7 +270,7 @@ import type { IssueType } from '../data/types'
 import { MARKET_LABELS } from '../composables/useMarketFilter'
 import { formatDay } from '../utils/dates'
 
-const { data, updateRecord } = useDemoData()
+const { data, updateRecord, completeJobFlow } = useDemoData()
 const route = useRoute()
 
 const STAGE_COLOR: Record<Stage, string | undefined> = {
@@ -270,7 +313,33 @@ const dateText = computed(() => {
 })
 
 function assign(assignedPeopleIds: string[]): void {
-  if (item.value?.job) updateRecord('jobs', item.value.job.id, { assignedPeopleIds })
+  if (item.value?.job) completeJobFlow(item.value.job.id, { assignedPeopleIds }, today.value)
+}
+
+function markSiteConfirmed(): void {
+  if (item.value?.job) completeJobFlow(item.value.job.id, { siteAccessConfirmed: true }, today.value)
+}
+
+// Moving the start time keeps the job's length by shifting the end time by the same amount.
+function moveJob(change: { date?: string; start?: string }): void {
+  const job = item.value?.job
+  if (!job || (!change.date && !change.start)) return
+  const patch: Record<string, unknown> = { ...change }
+  if (change.start && job.start && job.end) {
+    const length = toMinutes(job.end) - toMinutes(job.start)
+    patch.end = toClock(toMinutes(change.start) + length)
+  }
+  completeJobFlow(job.id, patch, today.value)
+}
+
+function toMinutes(time: string): number {
+  const [hour, minute] = time.split(':').map(Number)
+  return hour * 60 + minute
+}
+
+function toClock(minutes: number): string {
+  const h = Math.floor(minutes / 60) % 24
+  return `${String(h).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 }
 
 const salespersonItems = computed(() => (data.value?.salespeople ?? []).map((s) => ({ title: s.name, value: s.id })))
@@ -303,5 +372,17 @@ function markFollowedUp(): void {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid rgba(var(--v-border-color), var(--v-border-opacity));
+}
+
+.schedule-inputs,
+.site-access {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.schedule-inputs > * {
+  width: 170px;
 }
 </style>

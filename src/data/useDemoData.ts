@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import { applyEdits, clearEdits, readEdits, recordEdit, writeEdits, type Collection, type Edits } from './edits'
 import { getScenario, loadDemoData, type Scenario } from './loader'
 import type { DemoData } from './types'
+import { clearedJobBlockers, computeFlags } from '../flags/flags'
 
 const LOAD_ERROR = "We couldn't load the demo data. Check your connection, then try again."
 
@@ -30,10 +31,32 @@ function updateRecord(collection: Collection, id: string, patch: Record<string, 
 }
 
 const checkedBlockers = computed(() => edits.value.checkedBlockers ?? [])
+const completedBlockers = computed(() => edits.value.completedBlockers ?? [])
 
 function setBlockerChecked(flagId: string, checked: boolean): void {
   const current = checkedBlockers.value.filter((id) => id !== flagId)
-  edits.value = { ...edits.value, checkedBlockers: checked ? [...current, flagId] : current }
+  edits.value = {
+    ...edits.value,
+    checkedBlockers: checked ? [...current, flagId] : current,
+    // Unchecking a row cleared by a flow removes it from Today.
+    completedBlockers: checked ? completedBlockers.value : completedBlockers.value.filter((f) => f.id !== flagId),
+  }
+  writeEdits(edits.value)
+}
+
+// Updates a job and keeps any blocker that the change clears on Today as a checked row.
+function completeJobFlow(jobId: string, patch: Record<string, unknown>, today: string): void {
+  const before = data.value ? computeFlags(data.value, today).flags : []
+  updateRecord('jobs', jobId, patch)
+  const after = data.value ? computeFlags(data.value, today).flags : []
+  const cleared = clearedJobBlockers(before, after, jobId)
+  if (cleared.length === 0) return
+  const clearedIds = cleared.map((f) => f.id)
+  edits.value = {
+    ...edits.value,
+    completedBlockers: [...completedBlockers.value.filter((f) => !clearedIds.includes(f.id)), ...cleared],
+    checkedBlockers: [...checkedBlockers.value.filter((id) => !clearedIds.includes(id)), ...clearedIds],
+  }
   writeEdits(edits.value)
 }
 
@@ -51,7 +74,9 @@ export function useDemoData() {
     load,
     updateRecord,
     checkedBlockers,
+    completedBlockers,
     setBlockerChecked,
+    completeJobFlow,
     resetDemo,
   }
 }

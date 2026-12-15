@@ -1,4 +1,5 @@
 import type { DemoData } from './types'
+import type { Flag } from '../flags/flags'
 
 export const EDITS_KEY = 'morning-ops-board:demo-edits'
 
@@ -17,6 +18,8 @@ const KEY_FIELD: Record<Collection, string> = {
 
 export type Edits = Partial<Record<Collection, Record<string, Record<string, unknown>>>> & {
   checkedBlockers?: string[]
+  // Blockers cleared by a flow, kept on Today as checked rows.
+  completedBlockers?: Flag[]
 }
 
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>

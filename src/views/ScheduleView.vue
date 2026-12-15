@@ -132,7 +132,7 @@
             class="mt-3"
             :model-value="selected.job.assignedPeopleIds"
             :items="peopleItems"
-            label="People (1 to 2)"
+            label="Installers (1 to 2)"
             multiple
             chips
             density="compact"
@@ -186,7 +186,7 @@ const SEVERITY_LABEL: Record<Severity, string> = {
 }
 const SEVERITY_THEME: Record<Severity, string> = { blocker: 'error', warning: 'warning', headsUp: 'info', unassigned: 'primary' }
 
-const { data, updateRecord } = useDemoData()
+const { data, completeJobFlow } = useDemoData()
 const route = useRoute()
 const { width } = useDisplay()
 const isPhone = computed(() => width.value < 600)
@@ -218,7 +218,7 @@ const isDialogOpen = computed({
 const peopleItems = computed(() => data.value?.people.map((p) => ({ title: p.name, value: p.id })) ?? [])
 
 function assignPeople(jobId: string, assignedPeopleIds: string[]): void {
-  updateRecord('jobs', jobId, { assignedPeopleIds })
+  completeJobFlow(jobId, { assignedPeopleIds }, data.value?.company.demoNow.slice(0, 10) ?? '')
 }
 
 function hhmm(minutes: number): string {

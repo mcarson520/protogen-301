@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DemoData } from '../data/types'
-import { computeFlags } from './flags'
+import { clearedJobBlockers, computeFlags } from './flags'
 
 const files = import.meta.glob('../../data/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
 const read = <T>(name: string): T => files[`../../data/${name}`] as T
@@ -80,6 +80,25 @@ describe('computeFlags on the demo data', () => {
 })
 
 describe('computeFlags thresholds', () => {
+  it('reports a job blocker as cleared when the change removes it, but not one that remains', () => {
+    const before = computeFlags(loadDemo(), TODAY).flags
+    const confirmed = loadDemo()
+    confirmed.jobs = confirmed.jobs.map((j) => (j.id === 'J-1046' ? { ...j, siteAccessConfirmed: true } : j))
+    const cleared = clearedJobBlockers(before, computeFlags(confirmed, TODAY).flags, 'J-1046')
+    expect(cleared.map((f) => f.id)).toEqual(['site-J-1046'])
+    expect(clearedJobBlockers(before, before, 'J-1046')).toEqual([])
+  })
+
+  it('clears the site blocker once the job is confirmed or moved off today', () => {
+    const confirmed = loadDemo()
+    confirmed.jobs = confirmed.jobs.map((j) => (j.id === 'J-1046' ? { ...j, siteAccessConfirmed: true } : j))
+    expect(computeFlags(confirmed, TODAY).flags.some((f) => f.id === 'site-J-1046')).toBe(false)
+
+    const moved = loadDemo()
+    moved.jobs = moved.jobs.map((j) => (j.id === 'J-1046' ? { ...j, date: '2026-12-20' } : j))
+    expect(computeFlags(moved, TODAY).flags.some((f) => f.id === 'site-J-1046')).toBe(false)
+  })
+
   it('flags a big quote with no reply in 10+ days and skips a smaller one', () => {
     const data = loadDemo()
     data.quotes = [

@@ -23,7 +23,7 @@
               class="pa-4 h-100"
             >
               <h3 class="text-subtitle-1 font-weight-bold mb-2">
-                Blockers · <span class="num">{{ blockerRows.length }}</span>
+                Blockers · <span class="num">{{ openBlockerCount }}</span>
               </h3>
               <p
                 v-if="blockerRows.length === 0"
@@ -165,7 +165,7 @@
         <thead>
           <tr>
             <th>Job</th>
-            <th>People</th>
+            <th>Installers</th>
             <th>Available</th>
             <th>Status</th>
             <th>Contact</th>
@@ -180,7 +180,7 @@
               <span class="font-weight-medium">{{ row.job.id }}</span> {{ row.job.client }}
               <span class="text-body-2"> · {{ row.job.start }}</span>
             </td>
-            <td data-label="People">
+            <td data-label="Installers">
               <v-chip
                 v-if="row.unassigned"
                 size="small"
@@ -384,7 +384,7 @@ import { useDemoData } from '../data/useDemoData'
 import { formatDueTime, isVisibleRequest, prioritizeRequests } from '../data/requests'
 import { computeFlags, type Flag } from '../flags/flags'
 
-const { data, checkedBlockers, setBlockerChecked } = useDemoData()
+const { data, checkedBlockers, completedBlockers, setBlockerChecked } = useDemoData()
 
 const DAY_MS = 86_400_000
 
@@ -430,13 +430,15 @@ function flagLink(flag: Flag) {
 
 const blockerRows = computed(() => {
   const jobs = data.value?.jobs ?? []
-  const rows = (view.value?.flags ?? [])
-    .filter((flag) => flag.severity === 'blocker')
-    .map((flag) => {
-      const job = flag.target.page === 'jobs' ? jobs.find((j) => j.id === flag.target.id) : undefined
-      if (!job) return { flag, title: flag.title, detail: flag.detail }
-      return { flag, title: job.client, detail: `${formatClock(job.start)} · ${flag.title}` }
-    })
+  const live = (view.value?.flags ?? []).filter((flag) => flag.severity === 'blocker')
+  const liveIds = new Set(live.map((flag) => flag.id))
+  // Blockers cleared through a flow stay listed as checked until unchecked.
+  const done = completedBlockers.value.filter((flag) => !liveIds.has(flag.id))
+  const rows = [...live, ...done].map((flag) => {
+    const job = flag.target.page === 'jobs' ? jobs.find((j) => j.id === flag.target.id) : undefined
+    if (!job) return { flag, title: flag.title, detail: flag.detail }
+    return { flag, title: job.client, detail: `${formatClock(job.start)} · ${flag.title}` }
+  })
   // Checked items sink to the bottom; the sort is stable, so the rest keep their order.
   return rows.sort((a, b) => Number(isChecked(a.flag.id)) - Number(isChecked(b.flag.id)))
 })
@@ -444,6 +446,8 @@ const blockerRows = computed(() => {
 function isChecked(id: string): boolean {
   return checkedBlockers.value.includes(id)
 }
+
+const openBlockerCount = computed(() => blockerRows.value.filter((row) => !isChecked(row.flag.id)).length)
 
 // Only asks due today or tomorrow, soonest first
 const askRows = computed(() => {

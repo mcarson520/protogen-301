@@ -20,6 +20,14 @@ export interface FlagResult {
   jobsToday: number
 }
 
+// Blockers on one job that were live before a change and are no longer blockers after it.
+export function clearedJobBlockers(before: Flag[], after: Flag[], jobId: string): Flag[] {
+  const stillBlocking = new Set(after.filter((f) => f.severity === 'blocker').map((f) => f.id))
+  return before.filter(
+    (f) => f.severity === 'blocker' && f.target.page === 'jobs' && f.target.id === jobId && !stillBlocking.has(f.id),
+  )
+}
+
 const SEVERITY_ORDER: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2, unassigned: 3 }
 
 function daysBetween(from: string, to: string): number {
@@ -56,9 +64,9 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         id: `short-${job.id}`,
         severity: 'blocker',
         type: 'people',
-        title: `${job.id} is short a person`,
+        title: `${job.id} is short an installer`,
         detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
-        action: 'Find a person',
+        action: 'add installer',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
@@ -105,7 +113,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       type: 'people',
       title: `${job.id} has no one assigned`,
       detail: `${job.client} starts tomorrow with nobody on it.`,
-      action: 'Assign a person from the job or calendar.',
+      action: 'Assign an installer from the job or calendar.',
       market: job.market,
       target: { page: 'jobs', id: job.id },
     })
@@ -198,7 +206,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'callback',
         title: `${cb.id} open ${age} days`,
         detail: `${cb.client}: ${cb.issue}. Target is ${thresholds.callbackTargetDays} days.`,
-        action: 'Schedule a person and date.',
+        action: 'Schedule an installer and date.',
         market: null,
         target: { page: 'jobs', id: cb.originalJobId },
       })
@@ -246,8 +254,8 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       severity: 'headsUp',
       type: 'people',
       title: `${tomorrow.id} starts at ${tomorrow.start} tomorrow`,
-      detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the people and truck tonight.`,
-      action: 'Confirm the people are ready.',
+      detail: `Before the ${thresholds.earlyStartTime} cutoff. Check the installers and truck tonight.`,
+      action: 'Confirm the installers are ready.',
       market: tomorrow.market,
       target: { page: 'jobs', id: tomorrow.id },
     })
