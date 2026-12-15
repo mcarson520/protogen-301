@@ -89,6 +89,18 @@ describe('computeFlags thresholds', () => {
     expect(clearedJobBlockers(before, before, 'J-1046')).toEqual([])
   })
 
+  it('does not count a same-type replacement blocker as completed', () => {
+    const before = computeFlags(loadDemo(), TODAY).flags
+    const oneAssigned = loadDemo()
+    oneAssigned.jobs = oneAssigned.jobs.map((j) =>
+      j.id === 'J-1044' ? { ...j, assignedPeopleIds: [oneAssigned.people[0].id] } : j,
+    )
+    const after = computeFlags(oneAssigned, TODAY).flags
+    expect(after.some((f) => f.id === 'unassigned-J-1044')).toBe(false)
+    expect(after.some((f) => f.id === 'short-J-1044')).toBe(true)
+    expect(clearedJobBlockers(before, after, 'J-1044')).toEqual([])
+  })
+
   it('clears the site blocker once the job is confirmed or moved off today', () => {
     const confirmed = loadDemo()
     confirmed.jobs = confirmed.jobs.map((j) => (j.id === 'J-1046' ? { ...j, siteAccessConfirmed: true } : j))
@@ -148,14 +160,30 @@ describe('computeFlags thresholds', () => {
     expect(flag?.severity).toBe('blocker')
   })
 
-  it('counts an out-sick person as not present and blocks when below the minimum', () => {
+  it('blocks a job when an assigned installer is out and names them, not the generic short flag', () => {
     const data = loadDemo()
     const job = data.jobs.find((j) => j.id === 'J-1041')
     if (!job) throw new Error('fixture needs J-1041')
     job.assignedPeopleIds = ['P01', 'P06']
     job.minPeople = 2
-    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
-    const flag = computeFlags(data, TODAY).flags.find((f) => f.id === 'short-J-1041')
+    data.people = data.people.map((p) =>
+      p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p.id === 'P06' ? { ...p, todayStatus: 'available' } : p,
+    )
+    const { flags } = computeFlags(data, TODAY)
+    const flag = flags.find((f) => f.id === 'out-J-1041')
     expect(flag?.severity).toBe('blocker')
+    expect(flag?.title).toBe(`J-1041 is short: ${data.people.find((p) => p.id === 'P01')?.name} is out`)
+    expect(flag?.action).toBe('Assign an installer')
+    expect(flags.some((f) => f.id === 'short-J-1041')).toBe(false)
+  })
+
+  it('blocks a job for an assigned installer who is out even when the minimum is still met', () => {
+    const data = loadDemo()
+    const job = data.jobs.find((j) => j.id === 'J-1041')
+    if (!job) throw new Error('fixture needs J-1041')
+    job.assignedPeopleIds = ['P01', 'P06']
+    job.minPeople = 1
+    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
+    expect(computeFlags(data, TODAY).flags.some((f) => f.id === 'out-J-1041')).toBe(true)
   })
 })

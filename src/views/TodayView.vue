@@ -185,18 +185,39 @@
                 v-if="row.unassigned"
                 size="small"
                 label
-                color="error"
-                variant="flat"
+                color="warning"
+                variant="tonal"
               >
                 Unassigned
               </v-chip>
-              <span v-else>{{ row.personNames }}</span>
+              <div
+                v-else
+                class="d-flex flex-wrap ga-1"
+              >
+                <v-chip
+                  v-for="name in row.installerNames"
+                  :key="name"
+                  size="small"
+                >
+                  {{ name }}
+                </v-chip>
+              </div>
             </td>
             <td
               class="num"
               data-label="Available"
             >
               {{ row.available }} of {{ row.job.minPeople }} needed
+              <v-chip
+                v-if="row.short"
+                size="small"
+                label
+                color="error"
+                variant="tonal"
+                class="ml-1"
+              >
+                Short-staffed
+              </v-chip>
             </td>
             <td data-label="Status">
               <v-chip
@@ -214,12 +235,16 @@
           </tr>
         </tbody>
       </v-table>
-      <p
+      <v-card
         v-if="view.outPeople.length"
-        class="mt-3 text-body-2"
+        class="mt-3 pa-4 d-flex align-center ga-2"
       >
-        Out today: {{ view.outPeople.map((p) => p.name).join(', ') }}
-      </p>
+        <v-icon
+          icon="mdi-account-off"
+          color="warning"
+        />
+        <span>Out today: {{ view.outPeople.map((p) => p.name).join(', ') }}</span>
+      </v-card>
     </section>
 
     <section aria-labelledby="this-week">
@@ -495,9 +520,11 @@ const view = computed(() => {
     const assigned = d.people.filter((p) => job.assignedPeopleIds.includes(p.id))
     return {
       job,
-      personNames: assigned.length > 0 ? assigned.map((p) => p.name).join(' + ') : 'Unassigned',
+      installerNames: assigned.map((p) => p.name),
       unassigned: assigned.length === 0,
       available: assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length,
+      short: assigned.some((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable') ||
+        assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length < job.minPeople,
     }
   })
 

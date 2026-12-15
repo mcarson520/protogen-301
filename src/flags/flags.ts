@@ -20,12 +20,12 @@ export interface FlagResult {
   jobsToday: number
 }
 
-// Blockers on one job that were live before a change and are no longer blockers after it.
+// Blockers on one job that were live before a change and whose type has no blocker left after it.
+// A replacement blocker of the same type (e.g. "no one assigned" becoming "short an installer") is not a completion.
 export function clearedJobBlockers(before: Flag[], after: Flag[], jobId: string): Flag[] {
-  const stillBlocking = new Set(after.filter((f) => f.severity === 'blocker').map((f) => f.id))
-  return before.filter(
-    (f) => f.severity === 'blocker' && f.target.page === 'jobs' && f.target.id === jobId && !stillBlocking.has(f.id),
-  )
+  const onJob = (f: Flag) => f.severity === 'blocker' && f.target.page === 'jobs' && f.target.id === jobId
+  const openTypes = new Set(after.filter(onJob).map((f) => f.type))
+  return before.filter((f) => onJob(f) && !openTypes.has(f.type))
 }
 
 const SEVERITY_ORDER: Record<Severity, number> = { blocker: 0, warning: 1, headsUp: 2, unassigned: 3 }
@@ -48,6 +48,8 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     const assigned = job.assignedPeopleIds.map((id) => personById.get(id)).filter((p) => p !== undefined)
     const present = assigned.filter((p) => p.todayStatus !== 'out_sick' && p.todayStatus !== 'unavailable').length
 
+    const assignedOut = assigned.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable')
+
     if (assigned.length === 0) {
       flags.push({
         id: `unassigned-${job.id}`,
@@ -59,6 +61,19 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
+    } else if (assignedOut.length > 0) {
+      const names = assignedOut.map((p) => p.name)
+      const who = names.length === 1 ? `${names[0]} is out` : `${names.join(' and ')} are out`
+      flags.push({
+        id: `out-${job.id}`,
+        severity: 'blocker',
+        type: 'people',
+        title: `${job.id} is short: ${who}`,
+        detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
+        action: 'Assign an installer',
+        market: job.market,
+        target: { page: 'jobs', id: job.id },
+      })
     } else if (present < job.minPeople) {
       flags.push({
         id: `short-${job.id}`,
@@ -66,7 +81,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'people',
         title: `${job.id} is short an installer`,
         detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
-        action: 'add installer',
+        action: 'Add installer',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
