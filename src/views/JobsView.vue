@@ -9,23 +9,25 @@
       </div>
     </div>
 
-    <div
-      class="quick-views mb-4"
-      role="group"
-      aria-label="Quick views"
-    >
-      <v-btn
-        v-for="view in QUICK_VIEWS"
-        :key="view"
-        class="quick-view"
-        min-height="44"
-        :variant="filters.view === view ? 'flat' : 'outlined'"
-        :color="filters.view === view ? 'primary' : undefined"
-        :aria-pressed="filters.view === view ? 'true' : 'false'"
-        @click="setParam('view', view)"
+    <div class="toggle-scroll mb-4">
+      <v-btn-toggle
+        :model-value="filters.view"
+        mandatory
+        density="comfortable"
+        variant="outlined"
+        divided
+        aria-label="Quick views"
+        @update:model-value="(value: string) => setParam('view', value)"
       >
-        {{ QUICK_VIEW_TITLE[view] }} · {{ counts[view] }}
-      </v-btn>
+        <v-btn
+          v-for="view in QUICK_VIEWS"
+          :key="view"
+          :value="view"
+          class="quick-view"
+        >
+          {{ QUICK_VIEW_TITLE[view] }} · {{ counts[view] }}
+        </v-btn>
+      </v-btn-toggle>
     </div>
 
     <v-card
@@ -259,7 +261,7 @@ const { data } = useDemoData()
 const route = useRoute()
 const router = useRouter()
 const { width } = useDisplay()
-const isPhone = computed(() => width.value < 768)
+const isPhone = computed(() => width.value < 600)
 const sheetOpen = ref(false)
 
 const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', sold: 'any', q: '' }
@@ -392,14 +394,6 @@ function badgesFor(item: PipelineItem): Badge[] {
 </script>
 
 <style scoped>
-.quick-views {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  padding-bottom: 4px;
-}
-
 .quick-view {
   flex: 0 0 auto;
 }

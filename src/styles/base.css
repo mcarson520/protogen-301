@@ -53,6 +53,19 @@ a.v-card:hover {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+/* Button-group filters scroll sideways instead of clipping their labels. */
+.toggle-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.toggle-scroll > .v-btn-group {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+}
+
 @media (max-width: 599px) {
   .v-toolbar-title__placeholder {
     white-space: normal;

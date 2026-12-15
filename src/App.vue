@@ -109,7 +109,7 @@ import { formatDay } from './utils/dates'
 const { status, errorMessage, load, resetDemo, data, scenario } = useDemoData()
 const route = useRoute()
 const { width } = useDisplay()
-const isPhone = computed(() => width.value < 768)
+const isPhone = computed(() => width.value < 600)
 const isEmptyDay = computed(() => scenario.value === 'empty')
 
 // Reloads on the same page with the scenario flipped, so every view loads the matching data.

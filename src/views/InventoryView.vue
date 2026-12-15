@@ -7,21 +7,22 @@
       On hand vs. rolls needed by jobs in the next 7 days. Film is shared across markets.
     </p>
 
-    <v-btn-toggle
-      v-model="filter"
-      mandatory
-      density="comfortable"
-      class="mb-4"
-      variant="outlined"
-      divided
-    >
-      <v-btn value="all">
-        All
-      </v-btn>
-      <v-btn value="short">
-        Short or below reorder
-      </v-btn>
-    </v-btn-toggle>
+    <div class="toggle-scroll mb-4">
+      <v-btn-toggle
+        v-model="filter"
+        mandatory
+        density="comfortable"
+        variant="outlined"
+        divided
+      >
+        <v-btn value="all">
+          All
+        </v-btn>
+        <v-btn value="short">
+          Short or below reorder
+        </v-btn>
+      </v-btn-toggle>
+    </div>
 
     <v-alert
       v-if="view.rows.length === 0"
