@@ -1,5 +1,6 @@
 <template>
   <v-app>
+    <SitePasswordDialog />
     <v-toolbar
       flat
       density="comfortable"
@@ -101,6 +102,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import { useDisplay } from 'vuetify'
+import SitePasswordDialog from './components/SitePasswordDialog.vue'
 import { useDemoData } from './data/useDemoData'
 import { navItems } from './router'
 import { formatDay } from './utils/dates'
