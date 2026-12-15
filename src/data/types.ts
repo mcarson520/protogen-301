@@ -55,6 +55,7 @@ export interface Job {
   end: string | null
   baseId: string
   assignedPeopleIds: string[]
+  accountManagerId: string
   minPeople: number
   status: JobStatus
   lift: boolean

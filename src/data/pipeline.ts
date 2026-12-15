@@ -42,6 +42,10 @@ export interface PipelineItem {
   unassigned: boolean
   // Salesperson name, for leads only.
   owner: string | null
+  // Salesperson name. Set for jobs and leads; quotes without a job have none.
+  accountManager: string | null
+  // Salesperson id matching accountManager, used by the account manager filter.
+  accountManagerId: string | null
   accessNotConfirmed: boolean
   quoteToChase: boolean
   callbacks: Callback[]
@@ -55,7 +59,7 @@ export interface Filters {
   view: QuickView
   stage: Stage | 'all'
   staff: string | 'all'
-  market: Market | 'all'
+  accountManager: string | 'all'
   range: DateRange
   sold: SoldRange
   q: string
@@ -82,6 +86,8 @@ function quoteItem(q: Quote, stage: 'quote' | 'sold', toChase: boolean): Pipelin
     peopleIds: [],
     unassigned: false,
     owner: null,
+    accountManager: null,
+    accountManagerId: null,
     accessNotConfirmed: false,
     quoteToChase: toChase,
     callbacks: [],
@@ -106,6 +112,8 @@ function leadItem(lead: Lead, salesNameById: Map<string, string>): PipelineItem 
     peopleIds: [],
     unassigned: lead.assignedTo === null,
     owner: lead.assignedTo === null ? null : (salesNameById.get(lead.assignedTo) ?? lead.assignedTo),
+    accountManager: lead.assignedTo === null ? null : (salesNameById.get(lead.assignedTo) ?? lead.assignedTo),
+    accountManagerId: lead.assignedTo,
     accessNotConfirmed: false,
     quoteToChase: false,
     callbacks: [],
@@ -148,6 +156,8 @@ export function buildPipeline(data: DemoData, today: string): PipelineItem[] {
       peopleIds: job.assignedPeopleIds,
       unassigned: job.status !== 'done' && job.assignedPeopleIds.length === 0,
       owner: null,
+      accountManager: salesNameById.get(job.accountManagerId) ?? null,
+      accountManagerId: job.accountManagerId,
       accessNotConfirmed: job.status !== 'done' && job.date !== null && job.siteAccessConfirmed !== true,
       quoteToChase: false,
       callbacks,
@@ -212,7 +222,7 @@ export function applyFilters(items: PipelineItem[], f: Filters, today: string): 
       matchesView(item, f.view) &&
       (f.stage === 'all' || item.stage === f.stage) &&
       (f.staff === 'all' || item.peopleIds.includes(f.staff)) &&
-      (f.market === 'all' || item.market === f.market) &&
+      (f.accountManager === 'all' || item.accountManagerId === f.accountManager) &&
       inRange(item, f.range, today) &&
       // Same rule as the This-week Sold tile: a quote signed in the last 7 days.
       (f.sold === 'any' || (item.quote?.soldDate != null && item.quote.soldDate >= weekAgo && item.quote.soldDate <= today)) &&

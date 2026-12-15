@@ -3,7 +3,7 @@ import { applyFilters, buildPipeline, countViews, matchesView, type Filters } fr
 import { loadDemoData } from './loader'
 
 const TODAY = '2026-12-15'
-const ALL: Filters = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', sold: 'any', q: '' }
+const ALL: Filters = { view: 'all', stage: 'all', staff: 'all', accountManager: 'all', range: 'all', sold: 'any', q: '' }
 
 describe('buildPipeline', () => {
   it('puts a done job with an open callback in the callback stage', async () => {
@@ -27,6 +27,15 @@ describe('buildPipeline', () => {
 })
 
 describe('applyFilters', () => {
+  it('narrows by account manager', async () => {
+    const data = await loadDemoData('default')
+    const items = buildPipeline(data, TODAY)
+    const manager = data.salespeople[0].id
+    const filtered = applyFilters(items, { ...ALL, accountManager: manager }, TODAY)
+    expect(filtered.length).toBeGreaterThan(0)
+    expect(filtered.every((item) => item.accountManagerId === manager)).toBe(true)
+  })
+
   it('narrows by staff member and search text together', async () => {
     const data = await loadDemoData('default')
     const items = buildPipeline(data, TODAY)

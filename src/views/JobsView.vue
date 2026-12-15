@@ -38,7 +38,10 @@
       <JobFilters
         v-bind="filterProps"
         :people="data.people"
+        :salespeople="data.salespeople"
+        :active="activeFilterCount > 0"
         @set="onSet"
+        @reset="resetFilters"
       />
     </v-card>
 
@@ -74,7 +77,10 @@
           <JobFilters
             v-bind="filterProps"
             :people="data.people"
+            :salespeople="data.salespeople"
+            :active="activeFilterCount > 0"
             @set="onSet"
+            @reset="resetFilters"
           />
           <v-btn
             block
@@ -128,7 +134,8 @@
           <th>Customer</th>
           <th>Stage</th>
           <th>Date and time</th>
-          <th>People</th>
+          <th>Installer</th>
+          <th>Account manager</th>
           <th class="text-right">
             Value
           </th>
@@ -163,6 +170,7 @@
           </td>
           <td>{{ dateLabel(item) }}</td>
           <td>{{ peopleLabel(item) }}</td>
+          <td>{{ item.accountManager ?? '—' }}</td>
           <td class="text-right">
             {{ valueLabel(item) }}
           </td>
@@ -254,7 +262,6 @@ import {
   type SoldRange,
   type Stage,
 } from '../data/pipeline'
-import type { MarketChoice } from '../composables/useMarketFilter'
 import { formatDay } from '../utils/dates'
 
 const { data } = useDemoData()
@@ -264,9 +271,8 @@ const { width } = useDisplay()
 const isPhone = computed(() => width.value < 600)
 const sheetOpen = ref(false)
 
-const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', market: 'all', range: 'all', sold: 'any', q: '' }
+const DEFAULTS = { view: 'all', stage: 'all', staff: 'all', accountManager: 'all', range: 'all', sold: 'any', q: '' }
 const STAGE_CHOICES: (Stage | 'all')[] = ['all', ...STAGES]
-const MARKET_CHOICES: MarketChoice[] = ['all', 'residential', 'commercial']
 const RANGE_CHOICES: DateRange[] = ['all', 'week', 'next30', 'earlier']
 const SOLD_CHOICES: SoldRange[] = ['any', 'last7']
 
@@ -312,7 +318,7 @@ const filters = computed<Filters>(() => ({
   view: pick(route.query.view, QUICK_VIEWS, 'all'),
   stage: pick(route.query.stage, STAGE_CHOICES, 'all'),
   staff: pick(route.query.staff, ['all', ...(data.value?.people.map((p) => p.id) ?? [])], 'all'),
-  market: pick(route.query.market, MARKET_CHOICES, 'all'),
+  accountManager: pick(route.query.accountManager, ['all', ...(data.value?.salespeople.map((s) => s.id) ?? [])], 'all'),
   range: pick(route.query.range, RANGE_CHOICES, 'all'),
   sold: pick(route.query.sold, SOLD_CHOICES, 'any'),
   q: typeof route.query.q === 'string' ? route.query.q : '',
@@ -323,7 +329,7 @@ const rows = computed(() => applyFilters(items.value, filters.value, today.value
 const filterProps = computed(() => ({
   stage: filters.value.stage,
   staff: filters.value.staff,
-  market: filters.value.market as MarketChoice,
+  accountManager: filters.value.accountManager,
   range: filters.value.range,
   sold: filters.value.sold,
   q: filters.value.q,
@@ -331,7 +337,7 @@ const filterProps = computed(() => ({
 
 const activeFilterCount = computed(
   () =>
-    (['stage', 'staff', 'market', 'range', 'sold'] as const).filter((key) => filters.value[key] !== 'all' && filters.value[key] !== 'any').length +
+    (['stage', 'staff', 'accountManager', 'range', 'sold'] as const).filter((key) => filters.value[key] !== 'all' && filters.value[key] !== 'any').length +
     (filters.value.q ? 1 : 0),
 )
 
@@ -343,13 +349,20 @@ function setParam(key: string, value: string, replace = false): void {
   else router.push({ query })
 }
 
-function onSet(key: 'stage' | 'staff' | 'market' | 'range' | 'sold' | 'q', value: string): void {
+function onSet(key: 'stage' | 'staff' | 'accountManager' | 'range' | 'sold' | 'q', value: string): void {
   setParam(key, value, key === 'q')
 }
 
 function clearFilters(): void {
   sheetOpen.value = false
   router.push({ path: '/jobs' })
+}
+
+// Resets the filter controls but keeps the quick view (Callbacks, Quotes, etc.) the user is on.
+function resetFilters(): void {
+  const query = { ...route.query }
+  for (const key of ['stage', 'staff', 'accountManager', 'range', 'sold', 'q']) delete query[key]
+  router.push({ query })
 }
 
 function open(item: PipelineItem): void {

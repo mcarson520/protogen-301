@@ -8,6 +8,4 @@ export const MARKET_LABELS: Record<MarketChoice, string> = {
   commercial: 'Commercial',
 }
 
-export function matchesMarket(choice: MarketChoice, itemMarket: Market | null): boolean {
-  return choice === 'all' || itemMarket === null || itemMarket === choice
-}
+
