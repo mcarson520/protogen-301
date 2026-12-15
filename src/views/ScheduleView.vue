@@ -1,14 +1,14 @@
 <template>
   <div v-if="view">
     <h1 class="text-h5 mb-4">
-      Schedule · next 7 days
+      Schedule · this week
     </h1>
 
     <v-alert
       v-if="!view.hasJobs"
       variant="tonal"
       class="mb-4"
-      title="No installs in the next 7 days"
+      title="No installs this week"
       text="Booked installs show on this grid by day and time. Leads and quotes still waiting for a date are on All jobs."
     />
 
@@ -112,7 +112,10 @@
             <span v-if="selected.job.dayCount > 1">· {{ selected.job.dayCount }}-day job</span>
           </p>
           <p class="mb-2">
-            Available today: {{ selected.available }} of {{ selected.job.minPeople }} needed
+            <StaffingProgress
+              :available="selected.available"
+              :needed="selected.job.minPeople"
+            />
           </p>
           <p
             v-if="selected.job.notes"
@@ -167,7 +170,8 @@ import { useDisplay } from 'vuetify'
 import { useDemoData } from '../data/useDemoData'
 import type { Job } from '../data/types'
 import { computeFlags, type Flag, type Severity } from '../flags/flags'
-import { formatDay, shiftDate } from '../utils/dates'
+import StaffingProgress from '../components/StaffingProgress.vue'
+import { formatDay, shiftDate, startOfWeek } from '../utils/dates'
 
 const GRID_START = 6 * 60
 const GRID_END = 19 * 60
@@ -252,15 +256,17 @@ function layoutDay<T extends { startMin: number; endMin: number }>(rows: T[]): (
 
 const selected = computed(() => rows.value.find((r) => r.job.id === selectedId.value) ?? null)
 
-// Every open job in the next 7 days.
+// Every open job in the Sunday–Saturday week that contains today.
 const rows = computed(() => {
   const d = data.value
   if (!d) return []
   const today = d.company.demoNow.slice(0, 10)
   const { flags } = computeFlags(d, today)
+  const weekStart = startOfWeek(today)
+  const weekEnd = shiftDate(weekStart, 6)
   return d.jobs
     .filter((j): j is Job & { date: string; start: string } => j.date !== null && j.start !== null)
-    .filter((j) => j.date >= today && j.date <= shiftDate(today, 6) && j.status !== 'done')
+    .filter((j) => j.date >= weekStart && j.date <= weekEnd && j.status !== 'done')
     .map((job) => {
       const assigned = d.people.filter((p) => job.assignedPeopleIds.includes(p.id))
       const jobFlags: Flag[] = flags.filter((f) => f.id.includes(job.id) || f.title.includes(job.id))
@@ -287,8 +293,9 @@ const view = computed(() => {
   const d = data.value
   if (!d) return null
   const today = d.company.demoNow.slice(0, 10)
+  const weekStart = startOfWeek(today)
 
-  const days = Array.from({ length: 7 }, (_, i) => shiftDate(today, i)).map((date) => {
+  const days = Array.from({ length: 7 }, (_, i) => shiftDate(weekStart, i)).map((date) => {
     const dayRows = rows.value.filter((r) => r.job.date === date)
     const laid = layoutDay(dayRows.sort((a, b) => a.startMin - b.startMin))
     const blocks = laid.map((row) => {
@@ -312,7 +319,7 @@ const view = computed(() => {
 })
 
 // On phones the grid shows one day at a time; the strip picks which one.
-const activeDate = computed(() => selectedDate.value ?? view.value?.days[0]?.date ?? '')
+const activeDate = computed(() => selectedDate.value ?? view.value?.days.find((day) => day.isToday)?.date ?? view.value?.days[0]?.date ?? '')
 
 const visibleDays = computed(() => {
   const days = view.value?.days ?? []

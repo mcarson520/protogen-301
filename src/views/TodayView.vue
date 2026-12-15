@@ -166,7 +166,6 @@
           <tr>
             <th>Job</th>
             <th>Installers</th>
-            <th>Available</th>
             <th>Status</th>
             <th>Contact</th>
           </tr>
@@ -201,23 +200,16 @@
                 >
                   {{ name }}
                 </v-chip>
+                <v-chip
+                  v-if="row.short"
+                  size="small"
+                  label
+                  color="error"
+                  variant="tonal"
+                >
+                  Short-staffed
+                </v-chip>
               </div>
-            </td>
-            <td
-              class="num"
-              data-label="Available"
-            >
-              {{ row.available }} of {{ row.job.minPeople }} needed
-              <v-chip
-                v-if="row.short"
-                size="small"
-                label
-                color="error"
-                variant="tonal"
-                class="ml-1"
-              >
-                Short-staffed
-              </v-chip>
             </td>
             <td data-label="Status">
               <v-chip
@@ -523,8 +515,7 @@ const view = computed(() => {
       installerNames: assigned.map((p) => p.name),
       unassigned: assigned.length === 0,
       available: assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length,
-      short: assigned.some((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable') ||
-        assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length < job.minPeople,
+      short: assigned.filter((p) => p.todayStatus === 'available' || p.todayStatus === 'booked').length < job.minPeople,
     }
   })
 

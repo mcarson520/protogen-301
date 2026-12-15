@@ -3,6 +3,7 @@ import { applyEdits, clearEdits, readEdits, recordEdit, writeEdits, type Collect
 import { getScenario, loadDemoData, type Scenario } from './loader'
 import type { DemoData } from './types'
 import { clearedJobBlockers, computeFlags } from '../flags/flags'
+import { unassignOutInstallers } from './availability'
 
 const LOAD_ERROR = "We couldn't load the demo data. Check your connection, then try again."
 
@@ -11,7 +12,7 @@ const raw = ref<DemoData | null>(null)
 const edits = ref<Edits>(readEdits())
 const scenario = ref<Scenario>('default')
 
-const data = computed(() => (raw.value ? applyEdits(raw.value, edits.value) : null))
+const data = computed(() => (raw.value ? unassignOutInstallers(applyEdits(raw.value, edits.value)) : null))
 
 async function load(): Promise<void> {
   status.value = 'loading'

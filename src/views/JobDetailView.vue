@@ -139,12 +139,29 @@
         rounded="xl"
       >
         <h2 class="text-h6 mb-2">
-          Assign
+          Installers
         </h2>
+        <StaffingProgress
+          v-if="item.job.minPeople"
+          class="mb-3"
+          :available="availableInstallers"
+          :needed="item.job.minPeople"
+        />
+        <v-chip
+          v-if="item.job.minPeople && availableInstallers >= item.job.minPeople"
+          class="mb-3"
+          size="small"
+          label
+          variant="tonal"
+          color="success"
+          prepend-icon="mdi-check-circle"
+        >
+          Fully staffed
+        </v-chip>
         <v-select
           :model-value="item.job.assignedPeopleIds"
           :items="peopleItems"
-          label="Installers (1 to 2)"
+          label="Installers"
           multiple
           chips
           density="comfortable"
@@ -269,6 +286,7 @@ import { buildPipeline, STAGE_TITLE, type Stage } from '../data/pipeline'
 import type { IssueType } from '../data/types'
 import { MARKET_LABELS } from '../composables/useMarketFilter'
 import { formatDay } from '../utils/dates'
+import StaffingProgress from '../components/StaffingProgress.vue'
 
 const { data, updateRecord, completeJobFlow } = useDemoData()
 const route = useRoute()
@@ -303,6 +321,14 @@ const item = computed(() => {
 })
 
 const peopleItems = computed(() => data.value?.people.map((p) => ({ title: p.name, value: p.id })) ?? [])
+const availableInstallers = computed(() => {
+  const job = item.value?.job
+  if (!job || !data.value) return 0
+  return job.assignedPeopleIds.filter((id) => {
+    const status = data.value?.people.find((p) => p.id === id)?.todayStatus
+    return status === 'available' || status === 'booked'
+  }).length
+})
 
 const dateText = computed(() => {
   const row = item.value

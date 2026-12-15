@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DemoData } from '../data/types'
 import { clearedJobBlockers, computeFlags } from './flags'
+import { unassignOutInstallers } from '../data/availability'
 
 const files = import.meta.glob('../../data/*.json', { eager: true, import: 'default' }) as Record<string, unknown>
 const read = <T>(name: string): T => files[`../../data/${name}`] as T
@@ -160,30 +161,26 @@ describe('computeFlags thresholds', () => {
     expect(flag?.severity).toBe('blocker')
   })
 
-  it('blocks a job when an assigned installer is out and names them, not the generic short flag', () => {
+  it('removes an out installer from today’s job so the job is short', () => {
     const data = loadDemo()
+    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
     const job = data.jobs.find((j) => j.id === 'J-1041')
     if (!job) throw new Error('fixture needs J-1041')
-    job.assignedPeopleIds = ['P01', 'P06']
-    job.minPeople = 2
-    data.people = data.people.map((p) =>
-      p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p.id === 'P06' ? { ...p, todayStatus: 'available' } : p,
-    )
-    const { flags } = computeFlags(data, TODAY)
-    const flag = flags.find((f) => f.id === 'out-J-1041')
-    expect(flag?.severity).toBe('blocker')
-    expect(flag?.title).toBe(`J-1041 is short: ${data.people.find((p) => p.id === 'P01')?.name} is out`)
-    expect(flag?.action).toBe('Assign an installer')
-    expect(flags.some((f) => f.id === 'short-J-1041')).toBe(false)
+    job.date = TODAY
+    job.assignedPeopleIds = ['P01']
+    job.minPeople = 1
+    const cleaned = unassignOutInstallers(data)
+    expect(cleaned.jobs.find((j) => j.id === 'J-1041')?.assignedPeopleIds).toEqual([])
+    expect(computeFlags(cleaned, TODAY).flags.some((f) => f.id === 'unassigned-J-1041')).toBe(true)
   })
 
-  it('blocks a job for an assigned installer who is out even when the minimum is still met', () => {
+  it('leaves out installers on jobs for other dates', () => {
     const data = loadDemo()
+    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
     const job = data.jobs.find((j) => j.id === 'J-1041')
     if (!job) throw new Error('fixture needs J-1041')
-    job.assignedPeopleIds = ['P01', 'P06']
-    job.minPeople = 1
-    data.people = data.people.map((p) => (p.id === 'P01' ? { ...p, todayStatus: 'out_sick' } : p))
-    expect(computeFlags(data, TODAY).flags.some((f) => f.id === 'out-J-1041')).toBe(true)
+    job.date = '2026-12-16'
+    job.assignedPeopleIds = ['P01']
+    expect(unassignOutInstallers(data).jobs.find((j) => j.id === 'J-1041')?.assignedPeopleIds).toEqual(['P01'])
   })
 })

@@ -48,8 +48,6 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
     const assigned = job.assignedPeopleIds.map((id) => personById.get(id)).filter((p) => p !== undefined)
     const present = assigned.filter((p) => p.todayStatus !== 'out_sick' && p.todayStatus !== 'unavailable').length
 
-    const assignedOut = assigned.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable')
-
     if (assigned.length === 0) {
       flags.push({
         id: `unassigned-${job.id}`,
@@ -57,19 +55,6 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'people',
         title: `${job.id} has no one assigned`,
         detail: `${job.client} starts at ${job.start} with nobody on it.`,
-        action: 'Assign an installer',
-        market: job.market,
-        target: { page: 'jobs', id: job.id },
-      })
-    } else if (assignedOut.length > 0) {
-      const names = assignedOut.map((p) => p.name)
-      const who = names.length === 1 ? `${names[0]} is out` : `${names.join(' and ')} are out`
-      flags.push({
-        id: `out-${job.id}`,
-        severity: 'blocker',
-        type: 'people',
-        title: `${job.id} is short: ${who}`,
-        detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
         action: 'Assign an installer',
         market: job.market,
         target: { page: 'jobs', id: job.id },
