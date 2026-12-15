@@ -12,11 +12,34 @@
       text="Booked installs show on this grid by day and time. Leads and quotes still waiting for a date are on All jobs."
     />
 
+    <div
+      v-if="isPhone"
+      class="day-strip"
+      role="group"
+      aria-label="Choose a day"
+    >
+      <button
+        v-for="day in view.days"
+        :key="`pick-${day.date}`"
+        type="button"
+        class="day-strip__btn"
+        :class="{ 'is-selected': day.date === activeDate, 'is-today': day.isToday }"
+        :aria-pressed="day.date === activeDate"
+        @click="selectedDate = day.date"
+      >
+        <span class="day-strip__name">{{ weekdayLetter(day.date) }}</span>
+        <span class="day-strip__num">{{ dayNumber(day.date) }}</span>
+      </button>
+    </div>
+
     <div class="cal-scroll">
-      <div class="cal">
+      <div
+        class="cal"
+        :class="{ 'is-phone': isPhone }"
+      >
         <div class="cal-corner" />
         <div
-          v-for="day in view.days"
+          v-for="day in visibleDays"
           :key="`head-${day.date}`"
           class="cal-head-cell"
           :class="{ 'is-today': day.isToday }"
@@ -39,7 +62,7 @@
         </div>
 
         <div
-          v-for="day in view.days"
+          v-for="day in visibleDays"
           :key="`col-${day.date}`"
           class="cal-col"
           :class="{ 'is-today': day.isToday }"
@@ -140,6 +163,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useDisplay } from 'vuetify'
 import { useDemoData } from '../data/useDemoData'
 import type { Job } from '../data/types'
 import { computeFlags, type Flag, type Severity } from '../flags/flags'
@@ -164,6 +188,17 @@ const SEVERITY_THEME: Record<Severity, string> = { blocker: 'error', warning: 'w
 
 const { data, updateRecord } = useDemoData()
 const route = useRoute()
+const { width } = useDisplay()
+const isPhone = computed(() => width.value < 600)
+const selectedDate = ref<string | null>(null)
+
+function weekdayLetter(date: string): string {
+  return new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'narrow' })
+}
+
+function dayNumber(date: string): number {
+  return Number(date.slice(8))
+}
 const selectedId = ref<string | null>(typeof route.query.id === 'string' ? route.query.id : null)
 
 watch(
@@ -275,6 +310,15 @@ const view = computed(() => {
 
   return { days, hasJobs: days.some((day) => day.blocks.length > 0) }
 })
+
+// On phones the grid shows one day at a time; the strip picks which one.
+const activeDate = computed(() => selectedDate.value ?? view.value?.days[0]?.date ?? '')
+
+const visibleDays = computed(() => {
+  const days = view.value?.days ?? []
+  if (!isPhone.value) return days
+  return days.filter((day) => day.date === activeDate.value)
+})
 </script>
 
 <style scoped>
@@ -302,6 +346,63 @@ const view = computed(() => {
   color: rgb(var(--v-theme-primary));
   background: rgba(0, 97, 107, 0.06);
   font-weight: 700;
+}
+
+.cal.is-phone {
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.day-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.day-strip__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 4px 0;
+  border: 1px solid #dce6e7;
+  border-radius: 12px;
+  background: rgb(var(--v-theme-surface));
+  color: #1c2b2f;
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-strip__name {
+  font-size: 12px;
+  color: #4f6266;
+}
+
+.day-strip__num {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.day-strip__btn.is-today .day-strip__num {
+  color: rgb(var(--v-theme-primary));
+}
+
+.day-strip__btn.is-selected {
+  background: rgb(var(--v-theme-primary));
+  border-color: rgb(var(--v-theme-primary));
+  color: #ffffff;
+}
+
+.day-strip__btn.is-selected .day-strip__name,
+.day-strip__btn.is-selected .day-strip__num {
+  color: #ffffff;
+}
+
+.day-strip__btn:focus-visible {
+  outline: 3px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
 }
 
 .cal-gutter {

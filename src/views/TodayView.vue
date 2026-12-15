@@ -160,6 +160,7 @@
       <v-table
         v-else
         density="compact"
+        class="stack-on-phone"
       >
         <thead>
           <tr>
@@ -175,11 +176,11 @@
             v-for="row in view.jobRows"
             :key="row.job.id"
           >
-            <td>
+            <td data-label="Job">
               <span class="font-weight-medium">{{ row.job.id }}</span> {{ row.job.client }}
               <span class="text-body-2"> · {{ row.job.start }}</span>
             </td>
-            <td>
+            <td data-label="People">
               <v-chip
                 v-if="row.unassigned"
                 size="small"
@@ -191,10 +192,13 @@
               </v-chip>
               <span v-else>{{ row.personNames }}</span>
             </td>
-            <td class="num">
+            <td
+              class="num"
+              data-label="Available"
+            >
               {{ row.available }} of {{ row.job.minPeople }} needed
             </td>
-            <td>
+            <td data-label="Status">
               <v-chip
                 size="small"
                 label
@@ -204,7 +208,7 @@
                 {{ row.job.siteAccessConfirmed === true ? 'Confirmed' : 'Not confirmed' }}
               </v-chip>
             </td>
-            <td>
+            <td data-label="Contact">
               <a :href="`tel:${row.job.clientPhone}`">{{ row.job.clientPhone }}</a>
             </td>
           </tr>
@@ -322,6 +326,7 @@
       <v-table
         v-else
         density="compact"
+        class="stack-on-phone"
       >
         <thead>
           <tr>
@@ -342,16 +347,30 @@
             v-for="row in view.tomorrowFilm"
             :key="row.sku"
           >
-            <td>{{ row.name }}</td>
-            <td>{{ row.box }}</td>
-            <td class="num text-end">
+            <td data-label="Film">
+              {{ row.name }}
+            </td>
+            <td data-label="Box">
+              {{ row.box }}
+            </td>
+            <td
+              class="num text-end"
+              data-label="Need"
+            >
               {{ row.needed }}
             </td>
-            <td class="num text-end">
+            <td
+              class="num text-end"
+              data-label="On hand"
+            >
               {{ row.onHand }}
             </td>
-            <td>{{ row.jobs.join(', ') }}</td>
-            <td>{{ row.short ? 'Short' : 'OK' }}</td>
+            <td data-label="Jobs">
+              {{ row.jobs.join(', ') }}
+            </td>
+            <td data-label="Status">
+              {{ row.short ? 'Short' : 'OK' }}
+            </td>
           </tr>
         </tbody>
       </v-table>
@@ -688,9 +707,37 @@ const view = computed(() => {
   /* Ask rows: "See details" drops under the text, lined up with it. */
   .act-row--ask .act-row__action {
     flex: 0 0 auto;
+    flex-basis: calc(100% - 52px);
     margin-left: 52px;
     margin-right: auto;
+    justify-content: flex-start;
     text-align: left;
+    padding-inline: 0;
+  }
+
+  .act-row--ask .act-row__action :deep(.v-btn__content) {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .act-row__check {
+    --v-selection-control-size: 44px;
+    width: 44px;
+    height: 44px;
+    margin: -2px 0;
+  }
+
+  .day-bars {
+    gap: 4px;
+  }
+
+  .day-bar {
+    min-width: 0;
+  }
+
+  .day-bar .text-caption {
+    font-size: 0.625rem !important;
+    white-space: nowrap;
   }
 
   .act-row--blocker .act-row__action {

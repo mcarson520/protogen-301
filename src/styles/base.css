@@ -53,18 +53,63 @@ a.v-card:hover {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-@media (max-width: 767px) {
-  .kpi-strip {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: 72%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 8px;
+@media (max-width: 599px) {
+  .v-toolbar-title__placeholder {
+    white-space: normal;
+    line-height: 1.2;
   }
 
-  .kpi-strip > * {
-    scroll-snap-align: start;
+  .v-bottom-navigation .v-btn {
+    min-width: 0;
+    padding: 0 2px;
+    letter-spacing: 0;
+    font-size: 0.6875rem;
+  }
+
+  .v-bottom-navigation .v-btn__content {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stack-on-phone thead {
+    display: none;
+  }
+
+  .stack-on-phone tbody tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(16, 42, 48, 0.12);
+  }
+
+  .stack-on-phone td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    padding: 4px 0 !important;
+    border: 0 !important;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .stack-on-phone td::before {
+    content: attr(data-label);
+    color: rgba(16, 42, 48, 0.6);
+    font-size: 0.8125rem;
+    text-align: left;
+  }
+
+  a[href^='tel:'] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
