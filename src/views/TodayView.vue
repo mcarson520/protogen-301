@@ -442,7 +442,9 @@ function barHeight(count: number): string {
 }
 
 function flagLink(flag: Flag) {
-  return flag.target.page === 'jobs' ? `/jobs/${flag.target.id}` : { path: '/inventory', query: { id: flag.target.id } }
+  return flag.target.page === 'jobs'
+    ? { path: `/jobs/${flag.target.id}`, query: { from: 'today' } }
+    : { path: '/inventory', query: { id: flag.target.id } }
 }
 
 const blockerRows = computed(() => {

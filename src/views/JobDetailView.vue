@@ -4,9 +4,10 @@
       variant="text"
       min-height="44"
       class="mb-2 px-0"
-      to="/jobs"
+      :to="fromToday ? '/' : '/jobs'"
+      prepend-icon="mdi-arrow-left"
     >
-      Back to all jobs
+      {{ fromToday ? 'Back to Today' : 'Back to all jobs' }}
     </v-btn>
 
     <v-card
@@ -315,6 +316,7 @@ const money = (value: number) => moneyFormat.format(value)
 
 const today = computed(() => data.value?.company.demoNow.slice(0, 10) ?? '')
 const key = computed(() => String(route.params.key))
+const fromToday = computed(() => route.query.from === 'today')
 const item = computed(() => {
   if (!data.value) return null
   return buildPipeline(data.value, today.value).find((row) => row.key === key.value) ?? null
