@@ -60,9 +60,14 @@ function completeJobFlow(jobId: string, patch: Record<string, unknown>, today: s
   writeEdits(edits.value)
 }
 
-function resetDemo(): void {
+// Clears saved edits and returns to the sample day without a page refresh.
+async function resetDemo(): Promise<void> {
   clearEdits()
   edits.value = {}
+  const url = new URL(window.location.href)
+  url.searchParams.delete('scenario')
+  window.history.replaceState(null, '', url.toString())
+  await load()
 }
 
 export function useDemoData() {
