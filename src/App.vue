@@ -11,12 +11,12 @@
     <v-main>
       <v-container class="pt-10">
         <div
-          v-if="status === 'ready' && route.path === '/' && view"
+          v-if="status === 'ready' && view"
           class="d-flex flex-wrap justify-space-between align-start ga-3 mb-6"
         >
-          <h1 class="text-h4 font-weight-regular">
+          <p class="text-h4 font-weight-regular">
             Good morning David
-          </h1>
+          </p>
           <v-chip
             size="large"
             variant="outlined"
@@ -100,14 +100,12 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useDemoData } from './data/useDemoData'
 import { navItems } from './router'
 import { formatDay } from './utils/dates'
 
 const { status, errorMessage, load, resetDemo, data, scenario } = useDemoData()
-const route = useRoute()
 const { width } = useDisplay()
 const isPhone = computed(() => width.value < 600)
 const isEmptyDay = computed(() => scenario.value === 'empty')
@@ -120,7 +118,7 @@ function toggleEmptyDay() {
   window.location.href = url.toString()
 }
 
-// Greeting header shows only on Today, so it mirrors the Today view's date and high.
+// Greeting, date, and high are shown on every page, so they're computed here once.
 const view = computed(() => {
   const d = data.value
   if (!d) return null

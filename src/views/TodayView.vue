@@ -10,7 +10,7 @@
       >
         Top priorities
       </h2>
-      <div class="act-now__panel px-0 py-4">
+      <div class="act-now__panel">
         <v-row no-gutters>
           <v-col
             cols="12"
@@ -577,11 +577,6 @@ const view = computed(() => {
   min-height: 2px;
   border-radius: 3px;
   background: rgb(var(--v-theme-primary));
-}
-
-.act-now__panel {
-  background: rgb(var(--v-theme-warning) / 0.08);
-  border-radius: 12px;
 }
 
 .act-list {

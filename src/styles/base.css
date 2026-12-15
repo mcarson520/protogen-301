@@ -72,7 +72,7 @@ a.v-card:hover {
 .top-nav-tabs {
   height: auto;
   padding-block: 10px;
-  margin-block: -10px;
+  margin-block: -10px 14px;
 }
 
 .top-nav-tabs,
