@@ -4,7 +4,9 @@
       flat
       density="comfortable"
     >
-      <v-app-bar-title>Morning Ops Board</v-app-bar-title>
+      <v-app-bar-title>
+        <span class="font-weight-bold">Florida Glass Coatings</span> Operations Board
+      </v-app-bar-title>
       <template #append>
         <v-btn
           variant="text"
@@ -17,6 +19,21 @@
     </v-app-bar>
     <v-main>
       <v-container>
+        <div
+          v-if="status === 'ready' && route.path === '/' && view"
+          class="d-flex flex-wrap justify-space-between align-start ga-3 mb-6"
+        >
+          <h1 class="text-h4 font-weight-regular">
+            Good morning David
+          </h1>
+          <v-chip
+            size="large"
+            variant="outlined"
+            class="num"
+          >
+            {{ formatDay(view.today) }}<span v-if="view.todayHighF !== null">&nbsp;|&nbsp;{{ view.todayHighF }}°F</span>
+          </v-chip>
+        </div>
         <div
           v-if="status === 'ready'"
           class="d-flex flex-wrap align-center ga-3 mb-2"
@@ -73,13 +90,27 @@
 
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useDemoData } from './data/useDemoData'
 import { navItems } from './router'
+import { formatDay } from './utils/dates'
 
-const { status, errorMessage, load, resetDemo } = useDemoData()
+const { status, errorMessage, load, resetDemo, data } = useDemoData()
+const route = useRoute()
 const { width } = useDisplay()
 const isPhone = computed(() => width.value < 768)
+
+// Greeting header shows only on Today, so it mirrors the Today view's date and high.
+const view = computed(() => {
+  const d = data.value
+  if (!d) return null
+  const today = d.company.demoNow.slice(0, 10)
+  return {
+    today,
+    todayHighF: d.weather.forecast.west?.find((f) => f.date === today)?.highF ?? null,
+  }
+})
 
 onMounted(load)
 </script>

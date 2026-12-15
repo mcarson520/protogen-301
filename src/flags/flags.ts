@@ -47,7 +47,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'people',
         title: `${job.id} has no one assigned`,
         detail: `${job.client} starts at ${job.start} with nobody on it.`,
-        action: 'Assign a person from the calendar.',
+        action: 'Assign an installer',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
@@ -58,7 +58,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'people',
         title: `${job.id} is short a person`,
         detail: `${job.client} needs ${job.minPeople}. ${present} available today.`,
-        action: 'Move someone from a job with slack or call on-call.',
+        action: 'Find a person',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })
@@ -73,7 +73,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
           type: 'film',
           title: `${sku.sku} not in stock for ${job.id}`,
           detail: `Needs ${need.rolls}, on hand ${sku.onHand}.`,
-          action: 'Get the film before the installers leave the shop.',
+          action: 'Get the film',
           market: job.market,
           target: { page: 'inventory', id: sku.sku },
         })
@@ -91,7 +91,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
       type: 'site',
       title: `${job.id} site not confirmed`,
       detail: job.accessNote || `${job.client} has not confirmed the site is ready for installers.`,
-      action: 'Call the site and mark Confirmed or Reschedule.',
+      action: 'Call to confirm',
       market: job.market,
       target: { page: 'jobs', id: job.id },
     })
@@ -121,7 +121,7 @@ export function computeFlags(data: DemoData, today: string): FlagResult {
         type: 'weather',
         title: `${job.id} exterior install is below freezing`,
         detail: `Forecast high ${day.highF}°F. Exterior work needs ${thresholds.exteriorMinGlassTempF}°F or warmer.`,
-        action: 'Reschedule or confirm the cold-weather plan.',
+        action: 'Reschedule',
         market: job.market,
         target: { page: 'jobs', id: job.id },
       })

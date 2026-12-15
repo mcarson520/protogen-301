@@ -1,27 +1,21 @@
 <template>
   <div v-if="view">
-    <h1 class="text-h5 mb-1">
-      Today · {{ formatDate(view.today) }}
-    </h1>
-    <p class="text-body-1 mb-6">
-      Good morning David
-    </p>
-
     <section
       aria-labelledby="act-now"
       class="act-now mb-8"
     >
       <h2
         id="act-now"
-        class="text-h6 mb-3"
+        class="text-h6 font-weight-regular mb-3"
       >
-        Act now
+        Top priorities
       </h2>
       <div class="act-now__panel pa-4">
         <v-row>
           <v-col
             cols="12"
             md="6"
+            order="2"
           >
             <v-sheet
               rounded="lg"
@@ -45,8 +39,14 @@
                 <li
                   v-for="row in blockerRows"
                   :key="row.flag.id"
-                  class="act-row"
+                  class="act-row act-row--blocker"
                 >
+                  <v-checkbox-btn
+                    class="act-row__check"
+                    :model-value="checkedBlockers.includes(row.flag.id)"
+                    :aria-label="`Mark ${row.title} as handled`"
+                    @update:model-value="toggleBlocker(row.flag.id)"
+                  />
                   <div class="act-row__text">
                     <div class="font-weight-medium">
                       {{ row.title }}
@@ -71,6 +71,7 @@
           <v-col
             cols="12"
             md="6"
+            order="1"
           >
             <v-sheet
               rounded="lg"
@@ -92,31 +93,50 @@
                 <li
                   v-for="ask in askRows"
                   :key="ask.id"
-                  class="act-row"
+                  class="act-row act-row--ask"
                 >
-                  <v-avatar
-                    :color="ask.from === 'owner' ? 'primary' : 'secondary'"
-                    size="40"
-                    class="act-row__avatar"
-                    :aria-label="ask.fromName"
-                  >
-                    <span class="text-body-2 font-weight-bold">{{ initials(ask.fromName) }}</span>
-                  </v-avatar>
-                  <div class="act-row__text">
-                    <div class="font-weight-medium">
-                      {{ ask.title }}
+                  <div class="act-row__main">
+                    <v-avatar
+                      :color="ask.from === 'owner' ? 'primary' : 'secondary'"
+                      size="40"
+                      class="act-row__avatar"
+                      :aria-label="ask.fromName"
+                    >
+                      <span class="text-body-2 font-weight-bold">{{ initials(ask.fromName) }}</span>
+                    </v-avatar>
+                    <div class="act-row__text">
+                      <div class="font-weight-medium">
+                        {{ ask.title }}
+                      </div>
+                      <div class="text-body-2 text-medium-emphasis">
+                        {{ ask.fromName }}, {{ ask.fromRole }} · {{ formatDueTime(ask.dueTime) }}
+                      </div>
                     </div>
-                    <div class="text-body-2 text-medium-emphasis">
-                      {{ ask.fromName }}, {{ ask.fromRole }} · {{ formatDueTime(ask.dueTime) }}
-                    </div>
+                    <v-btn
+                      variant="text"
+                      color="primary"
+                      class="act-row__action"
+                      :aria-expanded="openAsks.includes(ask.id)"
+                      @click="toggleAsk(ask.id)"
+                    >
+                      See details
+                    </v-btn>
                   </div>
-                  <v-btn
-                    variant="outlined"
-                    min-height="44"
-                    @click="markDone(ask.id)"
+                  <div
+                    v-if="openAsks.includes(ask.id)"
+                    class="act-row__details text-body-2"
                   >
-                    Done
-                  </v-btn>
+                    <p class="mb-2">
+                      {{ ask.detail }}
+                    </p>
+                    <v-btn
+                      variant="outlined"
+                      min-height="44"
+                      @click="markDone(ask.id)"
+                    >
+                      Done
+                    </v-btn>
+                  </div>
                 </li>
               </ul>
             </v-sheet>
@@ -343,7 +363,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useDemoData } from '../data/useDemoData'
 import { formatDueTime, isVisibleRequest, prioritizeRequests } from '../data/requests'
 import { computeFlags, type Flag } from '../flags/flags'
@@ -424,6 +444,22 @@ function initials(name: string): string {
 
 function markDone(id: string): void {
   updateRecord('requests', id, { status: 'done' })
+}
+
+// Checked blockers and expanded asks are for this visit only.
+const checkedBlockers = ref<string[]>([])
+const openAsks = ref<string[]>([])
+
+function toggleBlocker(id: string): void {
+  checkedBlockers.value = checkedBlockers.value.includes(id)
+    ? checkedBlockers.value.filter((x) => x !== id)
+    : [...checkedBlockers.value, id]
+}
+
+function toggleAsk(id: string): void {
+  openAsks.value = openAsks.value.includes(id)
+    ? openAsks.value.filter((x) => x !== id)
+    : [...openAsks.value, id]
 }
 
 // Today always shows every market.
@@ -576,14 +612,92 @@ const view = computed(() => {
   text-align: right;
 }
 
+.act-row--checked .act-row__text {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+/* Phones: action link sits under the text. Desktop: action on the right. */
+.act-row--blocker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.act-row--blocker .act-row__check {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.act-row--blocker .act-row__text {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.act-row--blocker .act-row__action {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  width: auto;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+@media (min-width: 600px) {
+  .act-row--blocker {
+    grid-template-columns: auto minmax(0, 1fr) fit-content(50%);
+  }
+
+  .act-row--blocker .act-row__check {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .act-row--blocker .act-row__action {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    padding-left: 16px;
+  }
+}
+
+.act-row--ask {
+  display: block;
+}
+
+.act-row__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.act-row--ask .act-row__text {
+  flex: 1 1 0;
+}
+
+.act-row__details {
+  padding: 4px 0 8px 52px;
+}
+
 @media (max-width: 599px) {
-  .act-row__action {
+  /* Ask rows: "See details" drops under the text, lined up with it. */
+  .act-row--ask .act-row__action {
+    flex: 0 0 auto;
+    margin-left: 52px;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .act-row--blocker .act-row__action {
     width: 100%;
     margin-left: 0;
     justify-content: flex-start;
   }
 
-  .act-row__action :deep(.v-btn__content) {
+  .act-row--blocker .act-row__action :deep(.v-btn__content) {
     text-align: left;
   }
 }

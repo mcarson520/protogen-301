@@ -91,3 +91,13 @@
 
 **Next**
 - Choose a treatment for Act now cards, then build the For review cards.
+
+## Today page matched to Figma (node 1:78)
+
+**Done**
+- Company renamed to Florida Glass Coatings (app bar and company.json).
+- Greeting is a large "Good morning David" heading, with the date and temperature chip at top right. The temperature comes from the West forecast in weather.json.
+- "Act now" is now "Top priorities." Blockers have checkboxes (checked state is local to the visit). "Who needs what" rows have "See details" toggles that reveal the detail and Done.
+- Blocker rows: checkbox, text, and action link. Action sits on the right on desktop and under the text on phones.
+- Icon font added (`@mdi/font`), so checkboxes and other icons render.
+- Lint, 38 tests, type check and build pass. Checked at 1440px and 375px.
