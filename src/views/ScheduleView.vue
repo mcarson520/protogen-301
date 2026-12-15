@@ -4,6 +4,14 @@
       Schedule · next 7 days
     </h1>
 
+    <v-alert
+      v-if="!view.hasJobs"
+      variant="tonal"
+      class="mb-4"
+      title="No installs in the next 7 days"
+      text="Booked installs show on this grid by day and time. Leads and quotes still waiting for a date are on All jobs."
+    />
+
     <div class="cal-scroll">
       <div class="cal">
         <div class="cal-corner" />
@@ -265,7 +273,7 @@ const view = computed(() => {
     return { date, isToday: date === today, blocks }
   })
 
-  return { days }
+  return { days, hasJobs: days.some((day) => day.blocks.length > 0) }
 })
 </script>
 

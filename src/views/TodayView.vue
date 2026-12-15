@@ -10,12 +10,13 @@
       >
         Top priorities
       </h2>
-      <div class="act-now__panel pa-4">
-        <v-row>
+      <div class="act-now__panel px-0 py-4">
+        <v-row no-gutters>
           <v-col
             cols="12"
             md="6"
             order="2"
+            class="ps-md-2"
           >
             <v-sheet
               rounded="lg"
@@ -28,9 +29,7 @@
                 v-if="blockerRows.length === 0"
                 class="text-body-2"
               >
-                All clear for today. Checked
-                <span class="num">{{ view.jobsChecked }}</span>
-                {{ view.jobsChecked === 1 ? 'job' : 'jobs' }} scheduled today.
+                All clear for today. Blockers show up here when a job needs an installer, site access confirmed, or a weather call.
               </p>
               <transition-group
                 v-else
@@ -75,6 +74,7 @@
             cols="12"
             md="6"
             order="1"
+            class="pb-4 pb-md-0 pe-md-2"
           >
             <v-sheet
               rounded="lg"
@@ -87,7 +87,7 @@
                 v-if="askRows.length === 0"
                 class="text-body-2"
               >
-                Nobody's waiting on you right now.
+                Nothing is waiting on you. Requests from your team show up here with a due time.
               </p>
               <ul
                 v-else
@@ -155,7 +155,7 @@
         v-if="view.jobRows.length === 0"
         variant="tonal"
         title="No installs scheduled today"
-        :text="view.nextDate ? `Next install is ${formatDate(view.nextDate)}.` : 'Nothing is scheduled ahead.'"
+        :text="view.nextDate ? `Today's installs list here. Next install is ${formatDate(view.nextDate)}. See Schedule for the full week.` : 'Today\'s installs list here once they are booked. See Schedule for the week ahead.'"
       />
       <v-table
         v-else
@@ -316,7 +316,8 @@
       <v-alert
         v-if="view.tomorrowFilm.length === 0"
         variant="tonal"
-        title="Nothing to pull for tomorrow."
+        title="No film to pull for tomorrow"
+        text="Each install's film list shows here the day before. With no installs tomorrow, there's nothing to pull. Film stock is on the Film inventory tab."
       />
       <v-table
         v-else
@@ -524,8 +525,7 @@ const view = computed(() => {
     today,
     thisWeek,
     flags: flagResult.flags,
-    jobsChecked: flagResult.jobsToday,
-    jobRows,
+      jobRows,
     nextDate,
     outPeople: d.people.filter((p) => p.todayStatus === 'out_sick' || p.todayStatus === 'unavailable'),
     tomorrowFilm,

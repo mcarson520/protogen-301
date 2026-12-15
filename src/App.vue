@@ -7,15 +7,6 @@
       <v-toolbar-title>
         <span class="font-weight-bold">Florida Glass Coatings</span> Operations Board
       </v-toolbar-title>
-      <template #append>
-        <v-btn
-          variant="text"
-          :disabled="status !== 'ready'"
-          @click="resetDemo"
-        >
-          Reset demo
-        </v-btn>
-      </template>
     </v-toolbar>
     <v-main>
       <v-container class="pt-10">
@@ -74,6 +65,25 @@
         <router-view v-else />
       </v-container>
     </v-main>
+    <v-footer
+      v-if="status === 'ready'"
+      class="justify-center ga-2 text-body-2 pb-16 pb-md-4"
+    >
+      <v-btn
+        variant="text"
+        size="small"
+        @click="toggleEmptyDay"
+      >
+        {{ isEmptyDay ? 'View sample day' : 'View empty day' }}
+      </v-btn>
+      <v-btn
+        variant="text"
+        size="small"
+        @click="resetDemo"
+      >
+        Reset demo
+      </v-btn>
+    </v-footer>
     <v-bottom-navigation
       v-if="isPhone && status === 'ready'"
       grow
@@ -96,20 +106,27 @@ import { useDemoData } from './data/useDemoData'
 import { navItems } from './router'
 import { formatDay } from './utils/dates'
 
-const { status, errorMessage, load, resetDemo, data } = useDemoData()
+const { status, errorMessage, load, resetDemo, data, scenario } = useDemoData()
 const route = useRoute()
 const { width } = useDisplay()
 const isPhone = computed(() => width.value < 768)
+const isEmptyDay = computed(() => scenario.value === 'empty')
+
+// Reloads on the same page with the scenario flipped, so every view loads the matching data.
+function toggleEmptyDay() {
+  const url = new URL(window.location.href)
+  if (isEmptyDay.value) url.searchParams.delete('scenario')
+  else url.searchParams.set('scenario', 'empty')
+  window.location.href = url.toString()
+}
 
 // Greeting header shows only on Today, so it mirrors the Today view's date and high.
-// Display value from the Figma design. The forecast for the day is still used by the weather flags.
-const displayTempF = 70
-
 const view = computed(() => {
   const d = data.value
   if (!d) return null
   const today = d.company.demoNow.slice(0, 10)
-  return { today, todayHighF: displayTempF }
+  const todayHighF = d.weather.forecast.west?.find((f) => f.date === today)?.highF ?? null
+  return { today, todayHighF }
 })
 
 onMounted(load)

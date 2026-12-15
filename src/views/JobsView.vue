@@ -93,17 +93,26 @@
       rounded="xl"
     >
       <h2 class="text-h6 mb-1">
-        {{ EMPTY_TITLE[filters.view] }}
+        {{ filters.view === 'all' && items.length === 0 ? 'No jobs yet' : EMPTY_TITLE[filters.view] }}
       </h2>
       <p class="text-body-2 text-medium-emphasis mb-4">
-        Nothing matches the current filters.
+        {{ activeFilterCount ? 'Nothing matches the current filters.' : EMPTY_HINT[filters.view] }}
       </p>
       <v-btn
+        v-if="activeFilterCount || filters.view !== 'all'"
         variant="outlined"
         min-height="44"
         @click="clearFilters"
       >
         Clear filters
+      </v-btn>
+      <v-btn
+        v-else
+        variant="outlined"
+        min-height="44"
+        to="/"
+      >
+        Back to Today
       </v-btn>
     </v-card>
 
@@ -265,6 +274,15 @@ const EMPTY_TITLE: Record<QuickView, string> = {
   sold: 'No sold jobs waiting for a date',
   unassigned: 'Nothing is unassigned',
   callbacks: 'No open callbacks',
+}
+
+// What would normally appear in each view, shown when it's empty.
+const EMPTY_HINT: Record<QuickView, string> = {
+  all: 'Leads, quotes, and sold jobs show here as they come in.',
+  quotes: 'Quotes with no reply in 10+ days, or expiring within 5 days, show here.',
+  sold: 'Sold jobs without an install date show here.',
+  unassigned: 'Jobs with no installer yet show here.',
+  callbacks: 'Callbacks logged on a job show here until they are closed.',
 }
 
 const STAGE_COLOR: Record<Stage, string | undefined> = {
