@@ -1,12 +1,12 @@
 <template>
   <v-app>
-    <v-app-bar
+    <v-toolbar
       flat
       density="comfortable"
     >
-      <v-app-bar-title>
+      <v-toolbar-title>
         <span class="font-weight-bold">Florida Glass Coatings</span> Operations Board
-      </v-app-bar-title>
+      </v-toolbar-title>
       <template #append>
         <v-btn
           variant="text"
@@ -16,9 +16,9 @@
           Reset demo
         </v-btn>
       </template>
-    </v-app-bar>
+    </v-toolbar>
     <v-main>
-      <v-container>
+      <v-container class="pt-10">
         <div
           v-if="status === 'ready' && route.path === '/' && view"
           class="d-flex flex-wrap justify-space-between align-start ga-3 mb-6"
@@ -102,14 +102,14 @@ const { width } = useDisplay()
 const isPhone = computed(() => width.value < 768)
 
 // Greeting header shows only on Today, so it mirrors the Today view's date and high.
+// Display value from the Figma design. The forecast for the day is still used by the weather flags.
+const displayTempF = 70
+
 const view = computed(() => {
   const d = data.value
   if (!d) return null
   const today = d.company.demoNow.slice(0, 10)
-  return {
-    today,
-    todayHighF: d.weather.forecast.west?.find((f) => f.date === today)?.highF ?? null,
-  }
+  return { today, todayHighF: displayTempF }
 })
 
 onMounted(load)

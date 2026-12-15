@@ -15,7 +15,9 @@ const KEY_FIELD: Record<Collection, string> = {
   requests: 'id',
 }
 
-export type Edits = Partial<Record<Collection, Record<string, Record<string, unknown>>>>
+export type Edits = Partial<Record<Collection, Record<string, Record<string, unknown>>>> & {
+  checkedBlockers?: string[]
+}
 
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 

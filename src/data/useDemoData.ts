@@ -29,11 +29,29 @@ function updateRecord(collection: Collection, id: string, patch: Record<string, 
   writeEdits(edits.value)
 }
 
+const checkedBlockers = computed(() => edits.value.checkedBlockers ?? [])
+
+function setBlockerChecked(flagId: string, checked: boolean): void {
+  const current = checkedBlockers.value.filter((id) => id !== flagId)
+  edits.value = { ...edits.value, checkedBlockers: checked ? [...current, flagId] : current }
+  writeEdits(edits.value)
+}
+
 function resetDemo(): void {
   clearEdits()
   edits.value = {}
 }
 
 export function useDemoData() {
-  return { status, data, scenario, errorMessage: LOAD_ERROR, load, updateRecord, resetDemo }
+  return {
+    status,
+    data,
+    scenario,
+    errorMessage: LOAD_ERROR,
+    load,
+    updateRecord,
+    checkedBlockers,
+    setBlockerChecked,
+    resetDemo,
+  }
 }

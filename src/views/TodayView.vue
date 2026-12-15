@@ -32,14 +32,17 @@
                 <span class="num">{{ view.jobsChecked }}</span>
                 {{ view.jobsChecked === 1 ? 'job' : 'jobs' }} scheduled today.
               </p>
-              <ul
+              <transition-group
                 v-else
+                tag="ul"
+                name="act-move"
                 class="act-list"
               >
                 <li
                   v-for="row in blockerRows"
                   :key="row.flag.id"
                   class="act-row act-row--blocker"
+                  :class="{ 'act-row--checked': checkedBlockers.includes(row.flag.id) }"
                 >
                   <v-checkbox-btn
                     class="act-row__check"
@@ -64,7 +67,7 @@
                     {{ row.flag.action }}
                   </v-btn>
                 </li>
-              </ul>
+              </transition-group>
             </v-sheet>
           </v-col>
 
@@ -126,16 +129,9 @@
                     v-if="openAsks.includes(ask.id)"
                     class="act-row__details text-body-2"
                   >
-                    <p class="mb-2">
+                    <p class="mb-0">
                       {{ ask.detail }}
                     </p>
-                    <v-btn
-                      variant="outlined"
-                      min-height="44"
-                      @click="markDone(ask.id)"
-                    >
-                      Done
-                    </v-btn>
                   </div>
                 </li>
               </ul>
@@ -368,7 +364,7 @@ import { useDemoData } from '../data/useDemoData'
 import { formatDueTime, isVisibleRequest, prioritizeRequests } from '../data/requests'
 import { computeFlags, type Flag } from '../flags/flags'
 
-const { data, updateRecord } = useDemoData()
+const { data, checkedBlockers, setBlockerChecked } = useDemoData()
 
 const DAY_MS = 86_400_000
 
@@ -414,14 +410,20 @@ function flagLink(flag: Flag) {
 
 const blockerRows = computed(() => {
   const jobs = data.value?.jobs ?? []
-  return (view.value?.flags ?? [])
+  const rows = (view.value?.flags ?? [])
     .filter((flag) => flag.severity === 'blocker')
     .map((flag) => {
       const job = flag.target.page === 'jobs' ? jobs.find((j) => j.id === flag.target.id) : undefined
       if (!job) return { flag, title: flag.title, detail: flag.detail }
       return { flag, title: job.client, detail: `${formatClock(job.start)} · ${flag.title}` }
     })
+  // Checked items sink to the bottom; the sort is stable, so the rest keep their order.
+  return rows.sort((a, b) => Number(isChecked(a.flag.id)) - Number(isChecked(b.flag.id)))
 })
+
+function isChecked(id: string): boolean {
+  return checkedBlockers.value.includes(id)
+}
 
 // Only asks due today or tomorrow, soonest first
 const askRows = computed(() => {
@@ -442,18 +444,11 @@ function initials(name: string): string {
     .toUpperCase()
 }
 
-function markDone(id: string): void {
-  updateRecord('requests', id, { status: 'done' })
-}
-
-// Checked blockers and expanded asks are for this visit only.
-const checkedBlockers = ref<string[]>([])
+// Expanded asks are for this visit only.
 const openAsks = ref<string[]>([])
 
 function toggleBlocker(id: string): void {
-  checkedBlockers.value = checkedBlockers.value.includes(id)
-    ? checkedBlockers.value.filter((x) => x !== id)
-    : [...checkedBlockers.value, id]
+  setBlockerChecked(id, !checkedBlockers.value.includes(id))
 }
 
 function toggleAsk(id: string): void {
@@ -612,9 +607,16 @@ const view = computed(() => {
   text-align: right;
 }
 
+.act-row--checked {
+  opacity: 0.55;
+}
+
 .act-row--checked .act-row__text {
-  opacity: 0.6;
   text-decoration: line-through;
+}
+
+.act-move-move {
+  transition: transform 0.25s ease;
 }
 
 /* Phones: action link sits under the text. Desktop: action on the right. */
