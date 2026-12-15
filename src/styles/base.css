@@ -57,13 +57,29 @@ a.v-card:hover {
 .toggle-scroll {
   max-width: 100%;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-block: 10px;
+  margin-block: -10px;
 }
 
 .toggle-scroll > .v-btn-group {
   flex: 0 0 auto;
   width: max-content;
   max-width: none;
+  overflow: visible;
+}
+
+/* Top nav tabs: leave room below so the hover state isn't clipped. */
+.top-nav-tabs {
+  height: auto;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+
+.top-nav-tabs,
+.top-nav-tabs .v-slide-group,
+.top-nav-tabs .v-slide-group__container,
+.top-nav-tabs .v-slide-group__content {
+  overflow: visible;
 }
 
 @media (max-width: 599px) {

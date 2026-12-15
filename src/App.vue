@@ -31,7 +31,7 @@
         >
           <v-tabs
             v-if="!isPhone"
-            class="flex-grow-1"
+            class="top-nav-tabs flex-grow-1"
             color="primary"
           >
             <v-tab
